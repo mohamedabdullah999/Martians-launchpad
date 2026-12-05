@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
+/* `dark:` / `light:` follow the visitor's chosen theme, not the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Brand colours are fixed; theme tokens switch with [data-theme].
+   To rebrand, change the four brand values and the derived ones below.
+------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --primary: #1f5bff;
+  --accent: #ff7a1a;
+  --emphasis: #e5383b;
+  --ink: #0b0d12;
+  /* Journey blends (primary → accent) */
+  --journey-1: #6965b3;
+  --journey-2: #c0715a;
+
+  /* Light theme (default for :root, overridden by dark below) */
+  --bg: #ffffff;
+  --bg-alt: #f7f8fb;
+  --surface: #ffffff;
+  --line: #e3e6ee;
+  --line-strong: #c9ceda;
+  --text: #0b0d12;
+  --muted: #4a5160;
+  --primary-text: #1a4cd6;
+  --chip-bg: #e9efff;
+  --chip-text: #1a4cd6;
+  --accent-soft: #ffe2cd;
+  --accent-chip-text: #0b0d12;
+  --accent-heading: #c75f14;
+  --input-bg: #ffffff;
+  --input-line: #d5d9e2;
+  --prefix-bg: #f7f8fb;
+  --error: #b42318;
+  --track: #eef0f5;
+  --hero-bg: var(--primary);
+  --badge-bg: rgba(255, 255, 255, 0.14);
+  --badge-line: rgba(255, 255, 255, 0.28);
+  --path-bg: rgba(255, 255, 255, 0.96);
+  --readiness-bg: var(--ink);
+  --readiness-check: var(--accent);
+  --readiness-fill: linear-gradient(90deg, var(--primary), var(--accent));
+  --avatar-bg: var(--primary);
+  --access-bg: var(--ink);
+  --access-icon: var(--accent);
+  --apply-bg: var(--ink);
+  --apply-eyebrow: var(--accent);
+  --apply-highlight: var(--accent);
+  --apply-muted: rgba(255, 255, 255, 0.82);
+  --form-bg: #ffffff;
+  --form-line: transparent;
+  --header-scrolled: rgba(255, 255, 255, 0.86);
+  --header-scrolled-text: var(--ink);
+  --network-start: #d6e4ff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --bg-alt: #111318;
+  --surface: #181a1f;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --text: #f3f5f9;
+  --muted: #a7aebd;
+  --primary-text: #6d94ff;
+  --chip-bg: rgba(31, 91, 255, 0.18);
+  --chip-text: #84a5ff;
+  --accent-soft: rgba(255, 122, 26, 0.18);
+  --accent-chip-text: var(--accent);
+  --accent-heading: var(--accent);
+  --input-bg: #15171b;
+  --input-line: rgba(255, 255, 255, 0.18);
+  --prefix-bg: #1f2025;
+  --error: #ff7a7a;
+  --track: rgba(255, 255, 255, 0.1);
+  --hero-bg: var(--ink);
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-line: rgba(255, 255, 255, 0.16);
+  --path-bg: rgba(21, 25, 34, 0.9);
+  --readiness-bg: var(--primary);
+  --readiness-check: #ffffff;
+  --readiness-fill: var(--accent);
+  --avatar-bg: rgba(255, 255, 255, 0.18);
+  --access-bg: var(--primary);
+  --access-icon: #ffffff;
+  --apply-bg: var(--primary);
+  --apply-eyebrow: rgba(255, 255, 255, 0.88);
+  --apply-highlight: #ffffff;
+  --apply-muted: rgba(255, 255, 255, 0.92);
+  --form-bg: var(--ink);
+  --form-line: rgba(255, 255, 255, 0.12);
+  --header-scrolled: rgba(11, 13, 18, 0.82);
+  --header-scrolled-text: #ffffff;
+  --network-start: #84a5ff;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-emphasis: var(--emphasis);
+  --color-ink: var(--ink);
+  --color-journey-1: var(--journey-1);
+  --color-journey-2: var(--journey-2);
+
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary-text: var(--primary-text);
+  --color-chip: var(--chip-bg);
+  --color-chip-text: var(--chip-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-chip-text: var(--accent-chip-text);
+  --color-accent-heading: var(--accent-heading);
+  --color-input: var(--input-bg);
+  --color-input-line: var(--input-line);
+  --color-prefix: var(--prefix-bg);
+  --color-error: var(--error);
+  --color-track: var(--track);
+  --color-hero: var(--hero-bg);
+  --color-badge: var(--badge-bg);
+  --color-badge-line: var(--badge-line);
+  --color-path: var(--path-bg);
+  --color-readiness: var(--readiness-bg);
+  --color-readiness-check: var(--readiness-check);
+  --color-avatar: var(--avatar-bg);
+  --color-access: var(--access-bg);
+  --color-access-icon: var(--access-icon);
+  --color-apply: var(--apply-bg);
+  --color-apply-eyebrow: var(--apply-eyebrow);
+  --color-apply-highlight: var(--apply-highlight);
+  --color-apply-muted: var(--apply-muted);
+  --color-form: var(--form-bg);
+  --color-form-line: var(--form-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary-text);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Motion (all disabled for reduced motion)
+------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-learn {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-line {
+  transform-origin: left center;
+  animation: draw 0.5s 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.hero-earn {
+  animation: rise 0.6s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-fade {
+  animation: rise 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Scroll-driven reveal: zero JS, falls back to fully visible */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .journey-fill {
+    transform-origin: left center;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

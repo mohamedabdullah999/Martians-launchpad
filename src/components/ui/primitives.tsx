@@ -1,0 +1,73 @@
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
+
+export function cn(...classes: Array<string | false | null | undefined>) {
+  return classes.filter(Boolean).join(" ");
+}
+
+export function Container({ className, ...props }: ComponentPropsWithoutRef<"div">) {
+  return <div className={cn("mx-auto w-full max-w-[1200px] px-6", className)} {...props} />;
+}
+
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={cn("font-mono text-[13px] tracking-[0.08em] uppercase text-primary-text", className)}>
+      {children}
+    </span>
+  );
+}
+
+export function SectionTitle({
+  children,
+  className,
+  as: Tag = "h2",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "h2" | "h3";
+}) {
+  return (
+    <Tag
+      className={cn(
+        "font-display text-[clamp(34px,4.2vw,56px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance",
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+const buttonBase =
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-px active:translate-y-0 disabled:pointer-events-none disabled:opacity-60";
+
+export const buttonStyles = {
+  /** Orange CTA. Always black text: white on orange fails contrast. */
+  primary: cn(
+    buttonBase,
+    "bg-accent text-ink shadow-[0_0_0_2px_rgba(11,13,18,0.14),0_10px_24px_rgba(11,13,18,0.18)] hover:shadow-[0_0_0_2px_rgba(11,13,18,0.14),0_14px_28px_rgba(11,13,18,0.24)]",
+  ),
+  outlineLight: cn(buttonBase, "border-[1.5px] border-white/70 text-white hover:bg-white/10"),
+  ghost: cn(buttonBase, "border-[1.5px] border-input-line text-text hover:bg-track"),
+  sizeLg: "min-h-[52px] px-7 text-[17px]",
+  sizeMd: "min-h-[48px] px-6 text-base",
+  sizeSm: "min-h-[44px] px-5 text-[15px]",
+};
+
+export function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
