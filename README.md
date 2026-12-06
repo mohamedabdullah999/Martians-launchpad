@@ -1,4 +1,4 @@
-# From Learn to Earn: landing page
+# Martians Launchpad: From Learn to Earn
 
 Landing page and student application system for an education and career company. Students learn practical skills, prepare for the job market, and get introduced to partner companies for internships.
 
@@ -73,7 +73,7 @@ drizzle/                    SQL migrations
 
 ## Before launch
 
-- [ ] Replace `[Brand]`, phone, email and address in `src/config/brand.ts`
+- [ ] Replace phone, email and address in `src/config/brand.ts`
 - [ ] Replace the sample programs and FAQ placeholders in `src/content/site.ts`
 - [ ] Have the privacy policy written or reviewed
 - [ ] Add at least 3 confirmed partner logos (or leave the section hidden)

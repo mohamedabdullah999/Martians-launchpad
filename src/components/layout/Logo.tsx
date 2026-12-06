@@ -10,7 +10,7 @@ export function Logo({ size = 32, className }: { size?: number; className?: stri
         <circle cx="22" cy="12" r="3.2" fill="var(--accent)" />
         <path d="M12.5 18.2 19.5 13.8" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="font-display text-xl font-bold tracking-[-0.01em]">{brand.name}</span>
+      <span className="font-display text-lg leading-[1.1] font-bold tracking-[-0.01em] sm:text-xl">{brand.name}</span>
     </span>
   );
 }

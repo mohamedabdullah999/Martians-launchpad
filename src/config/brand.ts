@@ -1,10 +1,9 @@
 /**
  * Brand configuration.
- * The company name is not decided yet: change `name` here and every
- * page, metadata tag and email picks it up.
+ * Change `name` here and every page, metadata tag and the admin area pick it up.
  */
 export const brand = {
-  name: "[Brand]",
+  name: "Martians Launchpad",
   slogan: "From Learn to Earn",
   description:
     "Practical courses, real job preparation, and access to internship opportunities with our partner companies. One clear path from studying to working.",
