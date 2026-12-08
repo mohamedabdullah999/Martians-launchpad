@@ -11,13 +11,13 @@
 ------------------------------------------------------------------- */
 :root {
   /* Brand */
-  --primary: #1f5bff;
+  --primary: #2a2fbf; /* Deep Space */
   --accent: #ff7a1a;
   --emphasis: #e5383b;
   --ink: #0b0d12;
   /* Journey blends (primary → accent) */
-  --journey-1: #6965b3;
-  --journey-2: #c0715a;
+  --journey-1: #704889;
+  --journey-2: #c36548;
 
   /* Light theme (default for :root, overridden by dark below) */
   --bg: #ffffff;
@@ -27,9 +27,10 @@
   --line-strong: #c9ceda;
   --text: #0b0d12;
   --muted: #4a5160;
-  --primary-text: #1a4cd6;
-  --chip-bg: #e9efff;
-  --chip-text: #1a4cd6;
+  --primary-text: #2a2fbf;
+  --chip-bg: #eaeaf9;
+  --chip-text: #2a2fbf;
+  --bot: var(--primary);
   --accent-soft: #ffe2cd;
   --accent-chip-text: #0b0d12;
   --accent-heading: #c75f14;
@@ -56,7 +57,7 @@
   --form-line: transparent;
   --header-scrolled: rgba(255, 255, 255, 0.86);
   --header-scrolled-text: var(--ink);
-  --network-start: #d6e4ff;
+  --network-start: #d9daf3;
   color-scheme: light;
 }
 
@@ -68,9 +69,11 @@
   --line-strong: rgba(255, 255, 255, 0.2);
   --text: #f3f5f9;
   --muted: #a7aebd;
-  --primary-text: #6d94ff;
-  --chip-bg: rgba(31, 91, 255, 0.18);
-  --chip-text: #84a5ff;
+  --primary-text: #8a8ddc; /* Nebula */
+  --chip-bg: rgba(42, 47, 191, 0.3);
+  --chip-text: #9fa1e2;
+  /* Deep Space is too dark for small shapes on Ink; the robot uses a lighter shade */
+  --bot: #5559cc;
   --accent-soft: rgba(255, 122, 26, 0.18);
   --accent-chip-text: var(--accent);
   --accent-heading: var(--accent);
@@ -97,7 +100,7 @@
   --form-line: rgba(255, 255, 255, 0.12);
   --header-scrolled: rgba(11, 13, 18, 0.82);
   --header-scrolled-text: #ffffff;
-  --network-start: #84a5ff;
+  --network-start: #8a8ddc;
   color-scheme: dark;
 }
 

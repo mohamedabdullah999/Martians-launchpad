@@ -18,11 +18,11 @@ type Props = {
 function Head({ happy }: { happy: boolean }) {
   return (
     <>
-      <line x1="32" y1="18" x2="32" y2="11" stroke="var(--primary)" strokeWidth="2.6" strokeLinecap="round" />
+      <line x1="32" y1="18" x2="32" y2="11" stroke="var(--bot)" strokeWidth="2.6" strokeLinecap="round" />
       <circle className="bot-antenna" cx="32" cy="9" r="3.2" fill="var(--accent)" />
-      <rect x="12" y="27" width="5" height="10" rx="2.5" fill="var(--primary)" opacity="0.75" />
-      <rect x="47" y="27" width="5" height="10" rx="2.5" fill="var(--primary)" opacity="0.75" />
-      <rect x="16" y="18" width="32" height="28" rx="13" fill="var(--primary)" />
+      <rect x="12" y="27" width="5" height="10" rx="2.5" fill="var(--bot)" opacity="0.75" />
+      <rect x="47" y="27" width="5" height="10" rx="2.5" fill="var(--bot)" opacity="0.75" />
+      <rect x="16" y="18" width="32" height="28" rx="13" fill="var(--bot)" />
       <rect x="21" y="25" width="22" height="12" rx="6" fill="var(--ink)" />
       {happy ? (
         <>
@@ -74,8 +74,8 @@ export function JourneyBot({ stage, size = 48, state = "done", className }: Prop
       {stage === 1 && (
         <>
           <line x1="12" y1="56" x2="52" y2="56" stroke="var(--line-strong)" strokeWidth="2" strokeLinecap="round" />
-          <rect x="23" y="44" width="6" height="11" rx="2.5" fill="var(--primary)" />
-          <rect x="35" y="44" width="6" height="11" rx="2.5" fill="var(--primary)" />
+          <rect x="23" y="44" width="6" height="11" rx="2.5" fill="var(--bot)" />
+          <rect x="35" y="44" width="6" height="11" rx="2.5" fill="var(--bot)" />
           <g className="bot-idle">
             <Head happy={false} />
           </g>

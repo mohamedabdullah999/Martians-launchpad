@@ -21,13 +21,13 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 32, fontWeight: 700 }}>
-          <div style={{ display: "flex", width: 48, height: 48, borderRadius: 14, background: "#1f5bff" }} />
+          <div style={{ display: "flex", width: 48, height: 48, borderRadius: 14, background: "#2a2fbf" }} />
           {brand.name}
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 120, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>
           <span>From Learn</span>
           <span style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            <span style={{ display: "flex", width: 140, height: 10, borderRadius: 10, background: "linear-gradient(90deg, #1f5bff, #ff7a1a)" }} />
+            <span style={{ display: "flex", width: 140, height: 10, borderRadius: 10, background: "linear-gradient(90deg, #2a2fbf, #ff7a1a)" }} />
             to <span style={{ color: "#ff7a1a" }}>Earn</span>
           </span>
         </div>
