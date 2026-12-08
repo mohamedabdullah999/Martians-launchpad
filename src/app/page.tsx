@@ -10,6 +10,7 @@ import { Partners } from "@/components/sections/Partners";
 import { Faq } from "@/components/sections/Faq";
 import { Apply } from "@/components/sections/Apply";
 import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
+import { CardGlow } from "@/components/ui/CardGlow";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,6 +31,7 @@ export default function Home() {
       >
         Skip to content
       </a>
+      <CardGlow />
       <Header />
       {/* The network background continues from the application form to the end of the page */}
       <div className="relative">

@@ -62,7 +62,7 @@ export function Internships() {
         </div>
 
         {/* Illustrative readiness card */}
-        <div className="reveal flex min-w-0 flex-[1_1_380px] flex-col gap-5.5 rounded-[28px] bg-readiness p-8 text-white" aria-label="Example of a candidate readiness card">
+        <div className="reveal card-glow flex min-w-0 flex-[1_1_380px] flex-col gap-5.5 rounded-[28px] bg-readiness p-8 text-white" aria-label="Example of a candidate readiness card">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs tracking-[0.08em] uppercase opacity-80">Candidate readiness</span>
             <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-ink">Ready to match</span>
@@ -85,7 +85,7 @@ export function Internships() {
             ))}
           </dl>
           <div className="h-2 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
-            <div className="size-full" style={{ background: "var(--readiness-fill)" }} />
+            <div className="journey-fill size-full" style={{ background: "var(--readiness-fill)" }} />
           </div>
           <p className="text-[13px] opacity-85">Next: introduction to matching partner companies</p>
         </div>

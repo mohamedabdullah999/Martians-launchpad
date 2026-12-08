@@ -17,24 +17,24 @@ export function WhyUs() {
         </div>
 
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-          <li className="reveal flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-8">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <li className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-8">
+            <svg className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2 8l10-5 10 5-10 5z" />
               <path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
             </svg>
             <h3 className="font-display text-2xl font-bold">Education</h3>
             <p className="leading-relaxed text-muted">Structured, practical programs taught through projects, not slides.</p>
           </li>
-          <li className="reveal flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-8">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <li className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-8">
+            <svg className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-text)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="7" width="18" height="13" rx="2" />
               <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
             </svg>
             <h3 className="font-display text-2xl font-bold">Preparation</h3>
             <p className="leading-relaxed text-muted">CV, portfolio, interviews and workplace skills, built into every track.</p>
           </li>
-          <li className="reveal flex flex-col gap-3.5 rounded-[20px] bg-access p-8 text-white">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--access-icon)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <li className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-transparent bg-access p-8 text-white">
+            <svg className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--access-icon)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="5" cy="17" r="2.5" />
               <circle cx="19" cy="7" r="2.5" />
               <circle cx="12" cy="12" r="2" />
