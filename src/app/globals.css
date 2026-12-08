@@ -48,10 +48,10 @@
   --avatar-bg: var(--primary);
   --access-bg: var(--ink);
   --access-icon: var(--accent);
-  --apply-bg: var(--ink);
-  --apply-eyebrow: var(--accent);
-  --apply-highlight: var(--accent);
-  --apply-muted: rgba(255, 255, 255, 0.82);
+  --apply-bg: var(--hero-bg);
+  --apply-eyebrow: rgba(255, 255, 255, 0.88);
+  --apply-highlight: #ffffff;
+  --apply-muted: rgba(255, 255, 255, 0.92);
   --form-bg: #ffffff;
   --form-line: transparent;
   --header-scrolled: rgba(255, 255, 255, 0.86);
@@ -89,7 +89,7 @@
   --avatar-bg: rgba(255, 255, 255, 0.18);
   --access-bg: var(--primary);
   --access-icon: #ffffff;
-  --apply-bg: var(--primary);
+  --apply-bg: var(--hero-bg);
   --apply-eyebrow: rgba(255, 255, 255, 0.88);
   --apply-highlight: #ffffff;
   --apply-muted: rgba(255, 255, 255, 0.92);
@@ -232,6 +232,53 @@ summary::-webkit-details-marker {
     animation-range: entry 20% cover 55%;
   }
 }
+
+/* Journey robot: standing → igniting → lifting off → flying */
+@keyframes bot-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+@keyframes bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes bot-rumble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-0.6px, 0.3px); }
+  75% { transform: translate(0.6px, -0.3px); }
+}
+@keyframes bot-flame {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.78); opacity: 0.85; }
+}
+@keyframes bot-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes bot-fly {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, -4px); }
+}
+@keyframes bot-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.6); }
+}
+@keyframes bot-spark {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.bot-idle { animation: bot-idle 3s ease-in-out infinite; }
+.bot-blink { transform-box: fill-box; transform-origin: center; animation: bot-blink 4s infinite; }
+.bot-rumble { animation: bot-rumble 0.18s linear infinite; }
+.bot-flame { animation: bot-flame 0.35s ease-in-out infinite; }
+.bot-hover { animation: bot-hover 2.2s ease-in-out infinite; }
+.bot-fly { animation: bot-fly 1.6s ease-in-out infinite; }
+.bot-star { transform-box: fill-box; transform-origin: center; animation: bot-twinkle 1.8s ease-in-out infinite; }
+.bot-star-2 { animation-delay: 0.6s; }
+.bot-spark { animation: bot-spark 0.9s ease-out infinite; }
+.bot-spark-2 { animation-delay: 0.45s; }
+.bot-antenna { animation: bot-twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

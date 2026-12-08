@@ -1,5 +1,6 @@
 import { internshipSteps } from "@/content/site";
 import { Container, Eyebrow, SectionTitle, cn } from "@/components/ui/primitives";
+import { JourneyBot } from "@/components/ui/JourneyBot";
 
 const readiness = [
   { label: "Program completed", value: "✓" },
@@ -30,14 +31,17 @@ export function Internships() {
                 <li key={s.title} className="flex gap-4">
                   <span
                     className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-[10px] font-mono text-[13px]",
-                      last ? "bg-accent-soft text-accent-chip-text" : "bg-chip text-chip-text",
+                      "relative flex size-12 shrink-0 items-center justify-center rounded-2xl",
+                      last ? "bg-accent-soft" : "bg-chip",
                     )}
                     aria-hidden="true"
                   >
-                    {i + 1}
+                    <JourneyBot stage={(i + 1) as 1 | 2 | 3 | 4} size={38} />
+                    <span className="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-bg font-mono text-[11px] text-muted ring-1 ring-line">
+                      {i + 1}
+                    </span>
                   </span>
-                  <div>
+                  <div className="pt-0.5">
                     <p className="text-[17px] font-semibold">{s.title}</p>
                     <p className="text-[15px] leading-normal text-muted">{s.text}</p>
                   </div>

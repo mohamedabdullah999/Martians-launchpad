@@ -9,8 +9,8 @@ const reassurance = [
 
 export function Apply() {
   return (
-    <section id="apply" aria-labelledby="apply-title" className="bg-apply text-white">
-      <Container className="flex flex-wrap items-start gap-14 py-28">
+    <section id="apply" aria-labelledby="apply-title" className="bg-hero text-white">
+      <Container className="relative flex flex-wrap items-start gap-14 py-28">
         <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-28">
           <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">Apply</span>
           <h2 id="apply-title" className="font-display text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance">

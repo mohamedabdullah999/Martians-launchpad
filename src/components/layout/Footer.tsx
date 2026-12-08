@@ -29,8 +29,8 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-white/10 bg-ink text-white/75">
-      <Container className="flex flex-col gap-12 pt-16 pb-10">
+    <footer id="contact" className="bg-hero text-white/75">
+      <Container className="relative flex flex-col gap-12 border-t border-white/10 pt-16 pb-10">
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[2_1_280px] flex-col gap-3.5">
             <Logo size={28} className="text-white" />

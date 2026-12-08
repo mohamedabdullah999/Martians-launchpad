@@ -1,12 +1,15 @@
 import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import { ArrowIcon, buttonStyles, cn, Container } from "@/components/ui/primitives";
+import { JourneyBot } from "@/components/ui/JourneyBot";
 
 const pillars = ["Learn practical skills", "Get job-ready", "Access partner internships"];
 
+// The robot powers up step by step: standing, igniting, lifting off, flying.
 const pathSteps = [
-  { title: "Learn", note: "Program completed", dot: "bg-primary", line: "bg-primary" },
-  { title: "Build Skills", note: "3 portfolio projects", dot: "bg-journey-1", line: "bg-linear-to-b from-journey-1 to-accent" },
-  { title: "Get Prepared", note: "Mock interview this week", dot: "bg-accent shadow-[0_0_0_6px_rgba(255,122,26,0.2)]", line: "bg-line" },
+  { title: "Learn", note: "Program completed", state: "done", line: "bg-primary" },
+  { title: "Build Skills", note: "3 portfolio projects", state: "done", line: "bg-linear-to-b from-primary to-accent" },
+  { title: "Get Prepared", note: "Mock interview this week", state: "current", line: "bg-line" },
+  { title: "Internship", note: "Introduction to partner companies", state: "upcoming", line: "" },
 ] as const;
 
 export function Hero() {
@@ -65,25 +68,25 @@ export function Hero() {
             <span className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold text-chip-text">Step 3 of 4</span>
           </div>
           <ol className="flex flex-col">
-            {pathSteps.map((s) => (
+            {pathSteps.map((s, i) => (
               <li key={s.title} className="flex items-start gap-3.5">
-                <span className="flex flex-col items-center" aria-hidden="true">
-                  <span className={cn("size-[22px] rounded-full", s.dot)} />
-                  <span className={cn("h-[30px] w-0.5", s.line)} />
+                <span className="flex w-12 shrink-0 flex-col items-center" aria-hidden="true">
+                  <span
+                    className={cn(
+                      "flex size-12 items-center justify-center rounded-2xl",
+                      s.state === "current" ? "bg-accent-soft ring-2 ring-accent/60" : "bg-chip",
+                    )}
+                  >
+                    <JourneyBot stage={(i + 1) as 1 | 2 | 3 | 4} size={40} state={s.state} />
+                  </span>
+                  {s.line && <span className={cn("h-4 w-0.5", s.line)} />}
                 </span>
-                <span>
+                <span className="pt-1.5">
                   <span className="block text-[15px] font-semibold">{s.title}</span>
                   <span className="block text-[13px] text-muted">{s.note}</span>
                 </span>
               </li>
             ))}
-            <li className="flex items-start gap-3.5">
-              <span className="size-[22px] shrink-0 rounded-full border-2 border-dashed border-line-strong" aria-hidden="true" />
-              <span>
-                <span className="block text-[15px] font-semibold">Internship</span>
-                <span className="block text-[13px] text-muted">Introduction to partner companies</span>
-              </span>
-            </li>
           </ol>
           <p className="border-t border-line pt-3.5 text-xs text-muted">Illustrative example of a student journey</p>
         </div>

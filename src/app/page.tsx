@@ -9,6 +9,7 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { Partners } from "@/components/sections/Partners";
 import { Faq } from "@/components/sections/Faq";
 import { Apply } from "@/components/sections/Apply";
+import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,18 +31,25 @@ export default function Home() {
         Skip to content
       </a>
       <Header />
-      <main id="main">
-        <Hero />
-        <HowItWorks />
-        <Programs />
-        <Internships />
-        <WhyUs />
-        <Partners />
-        <Faq />
-        <Apply />
-      </main>
-      <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* The network background continues from the application form to the end of the page */}
+      <div className="relative">
+        <SpaceBackdrop startId="apply" />
+        <main id="main">
+          <Hero />
+          <HowItWorks />
+          <Programs />
+          <Internships />
+          <WhyUs />
+          <Partners />
+          <Faq />
+          <Apply />
+        </main>
+        <Footer />
+      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }

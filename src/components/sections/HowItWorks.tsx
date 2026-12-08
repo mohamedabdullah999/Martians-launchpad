@@ -1,13 +1,10 @@
 import { journey } from "@/content/site";
 import { Container, Eyebrow, SectionTitle, cn } from "@/components/ui/primitives";
+import { JourneyBot } from "@/components/ui/JourneyBot";
 
-// Each stage moves one step from blue (learn) to orange (earn).
-const stageStyles = [
-  "bg-primary text-white",
-  "bg-journey-1 text-white",
-  "bg-journey-2 text-ink",
-  "bg-accent text-ink",
-];
+// Each stage moves one step from blue (learn) to orange (earn),
+// and the robot powers up: standing, igniting, lifting off, flying.
+const ringStyles = ["border-primary", "border-journey-1", "border-journey-2", "border-accent"];
 
 export function HowItWorks() {
   return (
@@ -29,7 +26,7 @@ export function HowItWorks() {
 
         <div className="relative">
           {/* Journey line fills blue → orange as it scrolls into view */}
-          <div className="absolute top-[26px] right-7 left-7 hidden h-1 overflow-hidden rounded-full bg-track md:block" aria-hidden="true">
+          <div className="absolute top-[46px] right-12 left-12 hidden h-1 overflow-hidden rounded-full bg-track md:block" aria-hidden="true">
             <div className="journey-fill size-full rounded-full bg-linear-to-r from-primary to-accent" />
           </div>
           <ol className="relative flex flex-wrap gap-8">
@@ -37,11 +34,14 @@ export function HowItWorks() {
               <li key={stage.title} className="reveal flex flex-[1_1_220px] flex-col gap-4">
                 <span
                   className={cn(
-                    "flex size-14 items-center justify-center rounded-full font-mono font-medium shadow-[0_0_0_8px_var(--bg)]",
-                    stageStyles[i],
+                    "flex size-24 items-center justify-center rounded-full border-[3px] bg-surface shadow-[0_0_0_8px_var(--bg)]",
+                    ringStyles[i],
                   )}
                   aria-hidden="true"
                 >
+                  <JourneyBot stage={(i + 1) as 1 | 2 | 3 | 4} size={64} />
+                </span>
+                <span className="font-mono text-[13px] text-muted" aria-hidden="true">
                   0{i + 1}
                 </span>
                 <h3 className="font-display text-2xl font-bold">
