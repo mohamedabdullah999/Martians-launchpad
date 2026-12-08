@@ -67,7 +67,7 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     let visible = true;
     let started = false;
     let start: [number, number, number] = [214, 228, 255];
-    let end: [number, number, number] = [255, 122, 26];
+    let end: [number, number, number] = [255, 90, 31];
     const pointer = { x: -9999, y: -9999, active: false };
 
     const readColors = () => {

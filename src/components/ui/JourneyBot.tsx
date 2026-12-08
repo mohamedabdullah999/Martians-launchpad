@@ -67,7 +67,7 @@ export function JourneyBot({ stage, size = 48, state = "done", className }: Prop
       className={className}
       style={{
         opacity: state === "upcoming" ? 0.55 : 1,
-        filter: state === "current" ? "drop-shadow(0 0 8px rgba(255, 122, 26, 0.45))" : undefined,
+        filter: state === "current" ? "drop-shadow(0 0 8px rgba(255, 90, 31, 0.45))" : undefined,
         overflow: "visible",
       }}
     >

@@ -19,15 +19,17 @@ export function Hero() {
       <Container className="relative flex flex-wrap items-center gap-14 pt-[168px] pb-28">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
           <span className="hero-fade inline-flex items-center gap-2.5 self-start rounded-full border border-badge-line bg-badge px-3.5 py-2 text-sm font-medium">
-            <span className="size-2 rounded-full bg-emphasis shadow-[0_0_0_4px_rgba(229,56,59,0.25)]" aria-hidden="true" />
+            <span className="size-2 rounded-full bg-emphasis shadow-[0_0_0_4px_rgba(200, 35, 58,0.25)]" aria-hidden="true" />
             Applications open
           </span>
 
           <h1 className="font-display text-[clamp(48px,7.4vw,104px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
-            <span className="hero-learn block font-medium">From Learn</span>
+            <span className="hero-learn block font-medium">
+              From <span className="font-extrabold text-[var(--learn-word)]">Learn</span>
+            </span>
             <span className="flex flex-wrap items-center gap-[0.18em]">
               <span
-                className="hero-line inline-block h-[0.09em] w-[1.4em] rounded-full bg-linear-to-r from-white/90 to-accent"
+                className="hero-line inline-block h-[0.09em] w-[1.4em] rounded-full bg-linear-to-r from-[var(--learn-word)] to-accent"
                 aria-hidden="true"
               />
               <span className="hero-earn">

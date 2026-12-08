@@ -12,12 +12,14 @@
 :root {
   /* Brand */
   --primary: #2a2fbf; /* Deep Space */
-  --accent: #ff7a1a;
-  --emphasis: #e5383b;
+  --accent: #ff5a1f; /* Mars Orange */
+  --emphasis: #c8233a; /* Flare Red */
   --ink: #0b0d12;
   /* Journey blends (primary → accent) */
-  --journey-1: #704889;
-  --journey-2: #c36548;
+  --journey-1: #703d8a;
+  --journey-2: #c34e4c;
+  /* Hero title: "Learn" in brand blue, "Earn" in Mars Orange */
+  --learn-word: #b8baf0; /* light mode: hero background is the brand blue itself */
 
   /* Light theme (default for :root, overridden by dark below) */
   --bg: #ffffff;
@@ -31,9 +33,9 @@
   --chip-bg: #eaeaf9;
   --chip-text: #2a2fbf;
   --bot: var(--primary);
-  --accent-soft: #ffe2cd;
+  --accent-soft: #ffdbce;
   --accent-chip-text: #0b0d12;
-  --accent-heading: #c75f14;
+  --accent-heading: #b23f16;
   --input-bg: #ffffff;
   --input-line: #d5d9e2;
   --prefix-bg: #f7f8fb;
@@ -74,7 +76,8 @@
   --chip-text: #9fa1e2;
   /* Deep Space is too dark for small shapes on Ink; the robot uses a lighter shade */
   --bot: #5559cc;
-  --accent-soft: rgba(255, 122, 26, 0.18);
+  --accent-soft: rgba(255, 90, 31, 0.18);
+  --learn-word: var(--primary);
   --accent-chip-text: var(--accent);
   --accent-heading: var(--accent);
   --input-bg: #15171b;
