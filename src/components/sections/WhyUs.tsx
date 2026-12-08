@@ -33,7 +33,7 @@ export function WhyUs() {
             <h3 className="font-display text-2xl font-bold">Preparation</h3>
             <p className="leading-relaxed text-muted">CV, portfolio, interviews and workplace skills, built into every track.</p>
           </li>
-          <li className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-transparent bg-access p-8 text-white">
+          <li className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white">
             <svg className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--access-icon)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="5" cy="17" r="2.5" />
               <circle cx="19" cy="7" r="2.5" />

@@ -89,11 +89,11 @@
   --badge-bg: rgba(255, 255, 255, 0.06);
   --badge-line: rgba(255, 255, 255, 0.16);
   --path-bg: rgba(21, 25, 34, 0.9);
-  --readiness-bg: var(--primary);
+  --readiness-bg: linear-gradient(160deg, #1d2185 0%, #14175c 100%);
   --readiness-check: #ffffff;
   --readiness-fill: var(--accent);
   --avatar-bg: rgba(255, 255, 255, 0.18);
-  --access-bg: var(--primary);
+  --access-bg: linear-gradient(160deg, #1d2185 0%, #14175c 100%);
   --access-icon: #ffffff;
   --apply-bg: var(--hero-bg);
   --apply-eyebrow: rgba(255, 255, 255, 0.88);
@@ -141,10 +141,8 @@
   --color-badge: var(--badge-bg);
   --color-badge-line: var(--badge-line);
   --color-path: var(--path-bg);
-  --color-readiness: var(--readiness-bg);
   --color-readiness-check: var(--readiness-check);
   --color-avatar: var(--avatar-bg);
-  --color-access: var(--access-bg);
   --color-access-icon: var(--access-icon);
   --color-apply: var(--apply-bg);
   --color-apply-eyebrow: var(--apply-eyebrow);
