@@ -367,7 +367,30 @@ details[open]::details-content {
 .bot-spark-2 { animation-delay: 0.45s; }
 .bot-antenna { animation: bot-twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
+
+/* ---------- Brand marks (animated logos) ---------- */
+.mb-float { animation: mb-float 3.2s ease-in-out infinite; }
+@keyframes mb-float { 50% { transform: translateY(-3px); } }
+.mb-ring { transform-origin: 60px 72px; animation: mb-ring 5s ease-in-out infinite; }
+@keyframes mb-ring { 50% { transform: rotate(7deg); } }
+.mb-eyes, .lp-eyes { transform-box: fill-box; transform-origin: center; animation: mark-blink 4.6s ease-in-out infinite; }
+@keyframes mark-blink { 0%, 90%, 100% { transform: scaleY(1); } 93%, 95% { transform: scaleY(0.12); } }
+.mb-antenna { transform-box: fill-box; transform-origin: center; animation: mb-antenna 1.6s ease-in-out infinite; }
+@keyframes mb-antenna { 50% { transform: scale(1.25); fill: #ffb08f; } }
+.mb-glint { animation: mark-twinkle 2.4s ease-in-out infinite; }
+@keyframes mark-twinkle { 50% { opacity: 0.2; } }
+.lp-lift { animation: lp-lift 1.4s ease-in-out infinite; }
+@keyframes lp-lift { 50% { transform: translateY(-0.45px); } }
+.lp-flame-a { animation: lp-flame 0.32s steps(1) infinite; }
+.lp-flame-b { animation: lp-flame 0.32s steps(1) infinite reverse; }
+@keyframes lp-flame { 0% { opacity: 1; } 50% { opacity: 0; } }
+.lp-antenna { animation: lp-antenna 1.1s steps(2) infinite; }
+@keyframes lp-antenna { 50% { opacity: 0.45; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .lp-flame-b {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }
