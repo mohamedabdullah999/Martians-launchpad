@@ -21,27 +21,137 @@
     "youtube": ""
   },
   "services": [
-    { "title": "Web & mobile development", "summary": "Websites, web apps and mobile apps built to scale with your business.", "icon": "code" },
-    { "title": "UI/UX & product design", "summary": "Research, interfaces and prototypes that people understand on first use.", "icon": "pen" },
-    { "title": "IT solutions & consulting", "summary": "Choosing, setting up and running the right systems for your team.", "icon": "server" },
-    { "title": "Talent & training", "summary": "Junior talent trained on real projects, ready to join your team.", "icon": "rocket" }
+    {
+      "title": "Web & mobile development",
+      "summary": "Websites, web apps and mobile apps built to scale with your business.",
+      "icon": "code",
+      "slug": "web-mobile-development",
+      "details": "[Placeholder] We plan, design and build websites, web apps and mobile apps, then keep them running. Replace this with how Martians works on development projects: process, technologies, timelines and examples."
+    },
+    {
+      "title": "UI/UX & product design",
+      "summary": "Research, interfaces and prototypes that people understand on first use.",
+      "icon": "pen",
+      "slug": "ui-ux-product-design",
+      "details": "[Placeholder] From user research to clickable prototypes and design systems. Replace this with Martians' design process and examples."
+    },
+    {
+      "title": "IT solutions & consulting",
+      "summary": "Choosing, setting up and running the right systems for your team.",
+      "icon": "server",
+      "slug": "it-solutions-consulting",
+      "details": "[Placeholder] We help companies pick, set up and run the right systems. Replace this with the IT services Martians offers."
+    },
+    {
+      "title": "Talent & training",
+      "summary": "Junior talent trained on real projects, ready to join your team.",
+      "icon": "rocket",
+      "slug": "talent-training",
+      "details": "[Placeholder] Through Martians Launchpad we train juniors on real client projects. Companies can meet them ready for day one. Replace this with the offer for companies."
+    }
   ],
   "launchpad": {
     "programs": [
-      { "code": "FE", "name": "Frontend Development", "level": "Beginner", "description": "Build responsive websites and web apps with modern tools.", "skills": ["HTML", "CSS", "JavaScript", "React"], "duration": "Duration TBA" },
-      { "code": "DA", "name": "Data Analysis", "level": "Beginner", "description": "Turn raw data into clear answers and reports.", "skills": ["Excel", "SQL", "Power BI", "Python"], "duration": "Duration TBA" },
-      { "code": "UX", "name": "UI/UX Design", "level": "Beginner", "description": "Design usable digital products from research to prototype.", "skills": ["Research", "Figma", "Prototyping"], "duration": "Duration TBA" },
-      { "code": "DM", "name": "Digital Marketing", "level": "Beginner", "description": "Plan campaigns, create content and measure results.", "skills": ["Content", "Ads", "Analytics"], "duration": "Duration TBA" },
-      { "code": "BE", "name": "Backend Development", "level": "Intermediate", "description": "Build APIs and databases that power real products.", "skills": ["APIs", "Databases", "Auth"], "duration": "Duration TBA" },
-      { "code": "CS", "name": "Career Essentials", "level": "All levels", "description": "Communication, teamwork and interview skills for any field.", "skills": ["CV", "Interviews", "English"], "duration": "Duration TBA" }
+      {
+        "code": "FE",
+        "name": "Frontend Development",
+        "level": "Beginner",
+        "description": "Build responsive websites and web apps with modern tools.",
+        "skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React"
+        ],
+        "duration": "Duration TBA"
+      },
+      {
+        "code": "DA",
+        "name": "Data Analysis",
+        "level": "Beginner",
+        "description": "Turn raw data into clear answers and reports.",
+        "skills": [
+          "Excel",
+          "SQL",
+          "Power BI",
+          "Python"
+        ],
+        "duration": "Duration TBA"
+      },
+      {
+        "code": "UX",
+        "name": "UI/UX Design",
+        "level": "Beginner",
+        "description": "Design usable digital products from research to prototype.",
+        "skills": [
+          "Research",
+          "Figma",
+          "Prototyping"
+        ],
+        "duration": "Duration TBA"
+      },
+      {
+        "code": "DM",
+        "name": "Digital Marketing",
+        "level": "Beginner",
+        "description": "Plan campaigns, create content and measure results.",
+        "skills": [
+          "Content",
+          "Ads",
+          "Analytics"
+        ],
+        "duration": "Duration TBA"
+      },
+      {
+        "code": "BE",
+        "name": "Backend Development",
+        "level": "Intermediate",
+        "description": "Build APIs and databases that power real products.",
+        "skills": [
+          "APIs",
+          "Databases",
+          "Auth"
+        ],
+        "duration": "Duration TBA"
+      },
+      {
+        "code": "CS",
+        "name": "Career Essentials",
+        "level": "All levels",
+        "description": "Communication, teamwork and interview skills for any field.",
+        "skills": [
+          "CV",
+          "Interviews",
+          "English"
+        ],
+        "duration": "Duration TBA"
+      }
     ],
     "faqs": [
-      { "q": "How do I get the internship?", "a": "Internship places inside Martians are earned. After your program you are evaluated on your work and the CV you built with us. Those who pass join real client projects at Martians." },
-      { "q": "What comes after the internship?", "a": "Interns who pass every stage and perform well are recommended to large companies. Our recommendation carries weight because we only recommend people who proved themselves." },
-      { "q": "Who can apply?", "a": "University students, recent graduates, and anyone serious about building practical skills for the job market." },
-      { "q": "How much does it cost?", "a": "[Pricing to be confirmed.] We will share the details when we contact you." },
-      { "q": "Is it online or in person?", "a": "[Format to be confirmed per program.]" },
-      { "q": "What happens after I apply?", "a": "Our team reviews your application and contacts you by phone, WhatsApp or email to discuss the next steps." }
+      {
+        "q": "How do I get the internship?",
+        "a": "Internship places inside Martians are earned. After your program you are evaluated on your work and the CV you built with us. Those who pass join real client projects at Martians."
+      },
+      {
+        "q": "What comes after the internship?",
+        "a": "Interns who pass every stage and perform well are recommended to large companies. Our recommendation carries weight because we only recommend people who proved themselves."
+      },
+      {
+        "q": "Who can apply?",
+        "a": "University students, recent graduates, and anyone serious about building practical skills for the job market."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "[Pricing to be confirmed.] We will share the details when we contact you."
+      },
+      {
+        "q": "Is it online or in person?",
+        "a": "[Format to be confirmed per program.]"
+      },
+      {
+        "q": "What happens after I apply?",
+        "a": "Our team reviews your application and contacts you by phone, WhatsApp or email to discuss the next steps."
+      }
     ]
   }
 }

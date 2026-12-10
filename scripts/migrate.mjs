@@ -54,9 +54,10 @@ if (!done.has("seed_v1")) {
   const [{ n }] = await sql.query('SELECT count(*)::int AS n FROM "services"');
   if (n === 0) {
     for (const [i, s] of seed.services.entries()) {
-      await sql.query('INSERT INTO "services" ("title", "summary", "icon", "sort") VALUES ($1, $2, $3, $4)', [
-        s.title, s.summary, s.icon, i,
-      ]);
+      await sql.query(
+        'INSERT INTO "services" ("slug", "title", "summary", "details", "icon", "sort") VALUES ($1, $2, $3, $4, $5, $6)',
+        [s.slug, s.title, s.summary, s.details, s.icon, i],
+      );
     }
   }
   const [lp] = await sql.query('SELECT "id" FROM "solutions" WHERE "slug" = $1', ["launchpad"]);
@@ -74,6 +75,18 @@ if (!done.has("seed_v1")) {
   }
   await sql.query('INSERT INTO "_migrations" ("name") VALUES ($1)', ["seed_v1"]);
   console.log("[migrate] seeded starting content");
+}
+// seed_v2: placeholder long descriptions for the starting services.
+if (!done.has("seed_v2")) {
+  const seed = JSON.parse(await readFile(path.join(process.cwd(), "db", "seed", "defaults.json"), "utf8"));
+  for (const s of seed.services) {
+    await sql.query(
+      'UPDATE "services" SET "details" = $1 WHERE "title" = $2 AND "details" = \'\'',
+      [s.details, s.title],
+    );
+  }
+  await sql.query('INSERT INTO "_migrations" ("name") VALUES ($1)', ["seed_v2"]);
+  console.log("[migrate] added starting service descriptions");
 }
 console.log("[migrate] up to date");
 await sql.end?.();

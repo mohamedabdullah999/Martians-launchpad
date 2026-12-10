@@ -103,28 +103,54 @@ export function About({ site }: { site: SiteSettings }) {
   );
 }
 
+export function ServiceCards({ services }: { services: Service[] }) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s) => (
+        <li key={s.id} className="card-in">
+          <Link
+            href={`/services/${s.slug}`}
+            className="card-glow card-lift group flex h-full flex-col gap-4 rounded-[20px] border border-line bg-surface p-7"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6">
+              <Icon name={s.icon} />
+            </span>
+            <h3 className="font-display text-xl font-bold">{s.title}</h3>
+            <p className="leading-relaxed text-muted">{s.summary}</p>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
+              Details
+              <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                →
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Home page: only the services the admin marked "Show on home page". */
 export function Services({ services }: { services: Service[] }) {
-  if (services.length === 0) return null;
+  const featured = services.filter((s) => s.featured);
+  if (featured.length === 0) return null;
   return (
     <section id="services" aria-labelledby="services-title" className="bg-bg-alt">
       <Container className="flex flex-col gap-12 py-28">
-        <div className="reveal flex max-w-[720px] flex-col gap-4">
-          <Eyebrow>Services</Eyebrow>
-          <SectionTitle>
-            <span id="services-title">What we do for companies</span>
-          </SectionTitle>
+        <div className="reveal flex flex-wrap items-end justify-between gap-6">
+          <div className="flex max-w-[720px] flex-col gap-4">
+            <Eyebrow>Services</Eyebrow>
+            <SectionTitle>
+              <span id="services-title">What we do for companies</span>
+            </SectionTitle>
+          </div>
+          {services.length > featured.length && (
+            <Link href="/services" className="font-semibold text-primary-text hover:underline">
+              All services →
+            </Link>
+          )}
         </div>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <li key={s.id} className="card-in card-glow card-lift group flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-7">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6">
-                <Icon name={s.icon} />
-              </span>
-              <h3 className="font-display text-xl font-bold">{s.title}</h3>
-              <p className="leading-relaxed text-muted">{s.summary}</p>
-            </li>
-          ))}
-        </ul>
+        <ServiceCards services={featured} />
       </Container>
     </section>
   );
@@ -204,7 +230,54 @@ export function SolutionsGrid({ solutions, heading = true }: { solutions: Soluti
   );
 }
 
+export function PartnerGrid({ partners, detailed = false }: { partners: Partner[]; detailed?: boolean }) {
+  if (partners.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-muted">
+        Our first partner companies will appear here soon.
+      </p>
+    );
+  }
+  return (
+    <ul className={detailed ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"}>
+      {partners.map((p) => {
+        const logo = p.logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- admin-provided logo URL
+          <img src={p.logoUrl} alt={p.name} loading="lazy" className="max-h-12 w-auto max-w-full object-contain" />
+        ) : (
+          <span className="font-display text-lg font-bold">{p.name}</span>
+        );
+        return (
+          <li key={p.id} className="card-in">
+            <Link
+              href={`/partners/${p.slug}`}
+              title={p.description || p.name}
+              className={cn(
+                "card-glow card-lift flex h-full rounded-2xl border border-line bg-surface",
+                detailed ? "flex-col gap-4 p-6" : "h-24 items-center justify-center px-5 text-center",
+              )}
+            >
+              {detailed ? (
+                <>
+                  <span className="flex h-16 items-center">{logo}</span>
+                  {p.logoUrl && <span className="font-display text-xl font-bold">{p.name}</span>}
+                  {p.description && <span className="text-sm leading-relaxed text-muted">{p.description}</span>}
+                  <span className="mt-auto text-sm font-semibold text-primary-text">Details →</span>
+                </>
+              ) : (
+                logo
+              )}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Home page: only the partners the admin marked "Show on home page". */
 export function PartnersSection({ partners, email }: { partners: Partner[]; email: string }) {
+  const featured = partners.filter((p) => p.featured);
   return (
     <section id="partners" aria-labelledby="partners-title" className="bg-bg-alt">
       <Container className="flex flex-col gap-10 py-24">
@@ -215,39 +288,18 @@ export function PartnersSection({ partners, email }: { partners: Partner[]; emai
               <span id="partners-title">Companies we work with</span>
             </SectionTitle>
           </div>
-          <a href={`mailto:${email}?subject=Partnership`} className={cn(buttonStyles.ghost, buttonStyles.sizeMd)}>
-            Become a partner
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            {partners.length > 0 && (
+              <Link href="/partners" className="font-semibold text-primary-text hover:underline">
+                All partners →
+              </Link>
+            )}
+            <a href={`mailto:${email}?subject=Partnership`} className={cn(buttonStyles.ghost, buttonStyles.sizeMd)}>
+              Become a partner
+            </a>
+          </div>
         </div>
-        {partners.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {partners.map((p) => {
-              const logo = p.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- admin-provided logo URL
-                <img src={p.logoUrl} alt={p.name} loading="lazy" className="max-h-12 w-auto max-w-full object-contain" />
-              ) : (
-                <span className="font-display text-lg font-bold">{p.name}</span>
-              );
-              const cls =
-                "card-glow card-lift flex h-24 items-center justify-center rounded-2xl border border-line bg-surface px-5 text-center";
-              return (
-                <li key={p.id} className="card-in" title={p.description || p.name}>
-                  {p.websiteUrl ? (
-                    <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className={cls}>
-                      {logo}
-                    </a>
-                  ) : (
-                    <div className={cls}>{logo}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-muted">
-            Our first partner companies will appear here soon.
-          </p>
-        )}
+        <PartnerGrid partners={featured} />
       </Container>
     </section>
   );

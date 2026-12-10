@@ -65,7 +65,23 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   );
 }
 
-const fallbackServices: Service[] = defaultContent.services.map((s, i) => ({ id: `default-${i}`, ...s }));
+const fallbackServices: Service[] = defaultContent.services.map((s, i) => ({
+  id: `default-${i}`,
+  imageUrl: "",
+  featured: true,
+  ...s,
+}));
+
+const serviceColumns = {
+  id: services.id,
+  slug: services.slug,
+  title: services.title,
+  summary: services.summary,
+  details: services.details,
+  imageUrl: services.imageUrl,
+  icon: services.icon,
+  featured: services.featured,
+};
 
 export async function getServices(): Promise<Service[]> {
   "use cache";
@@ -76,12 +92,33 @@ export async function getServices(): Promise<Service[]> {
     "services",
     () =>
       db
-        .select({ id: services.id, title: services.title, summary: services.summary, icon: services.icon })
+        .select(serviceColumns)
         .from(services)
         .where(eq(services.published, true))
         .orderBy(asc(services.sort), asc(services.createdAt)),
     fallbackServices,
   );
+}
+
+const partnerColumns = {
+  id: partners.id,
+  slug: partners.slug,
+  name: partners.name,
+  logoUrl: partners.logoUrl,
+  websiteUrl: partners.websiteUrl,
+  description: partners.description,
+  details: partners.details,
+  featured: partners.featured,
+};
+
+/** One service by page address (published only). Reuses the cached list. */
+export async function getService(slug: string): Promise<Service | null> {
+  return (await getServices()).find((s) => s.slug === slug) ?? null;
+}
+
+/** One partner by page address (published only). Reuses the cached list. */
+export async function getPartner(slug: string): Promise<Partner | null> {
+  return (await getPartners()).find((p) => p.slug === slug) ?? null;
 }
 
 export async function getPartners(): Promise<Partner[]> {
@@ -93,13 +130,7 @@ export async function getPartners(): Promise<Partner[]> {
     "partners",
     () =>
       db
-        .select({
-          id: partners.id,
-          name: partners.name,
-          logoUrl: partners.logoUrl,
-          websiteUrl: partners.websiteUrl,
-          description: partners.description,
-        })
+        .select(partnerColumns)
         .from(partners)
         .where(eq(partners.published, true))
         .orderBy(asc(partners.sort), asc(partners.createdAt)),

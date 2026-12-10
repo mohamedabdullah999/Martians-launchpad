@@ -24,12 +24,19 @@ export const services = pgTable(
   "services",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** Page address: /services/<slug>. */
+    slug: text("slug").notNull().unique(),
     title: text("title").notNull(),
     summary: text("summary").notNull().default(""),
+    /** Long text for the service's own page. */
+    details: text("details").notNull().default(""),
+    imageUrl: text("image_url").notNull().default(""),
     /** Name of an icon from the built-in set (see components/ui/Icon.tsx). */
     icon: text("icon").notNull().default("code"),
     sort: integer("sort").notNull().default(0),
+    /** published = has a page and is listed; featured = also shown on the home page. */
     published: boolean("published").notNull().default(true),
+    featured: boolean("featured").notNull().default(true),
     ...timestamps,
   },
   (t) => [index("services_sort_idx").on(t.sort)],
@@ -39,12 +46,16 @@ export const partners = pgTable(
   "partners",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** Page address: /partners/<slug>. */
+    slug: text("slug").notNull().unique(),
     name: text("name").notNull(),
     logoUrl: text("logo_url").notNull().default(""),
     websiteUrl: text("website_url").notNull().default(""),
     description: text("description").notNull().default(""),
+    details: text("details").notNull().default(""),
     sort: integer("sort").notNull().default(0),
     published: boolean("published").notNull().default(true),
+    featured: boolean("featured").notNull().default(true),
     ...timestamps,
   },
   (t) => [index("partners_sort_idx").on(t.sort)],

@@ -12,7 +12,9 @@ One website for **Martians**, the parent company. Every Martians product ("solut
 
 | URL | What it is |
 |---|---|
-| `/` | Martians home: hero, about, services, solutions, partners, latest media, contact |
+| `/` | Martians home: hero, about, services, solutions, partners, latest media, contact. Services and partners show only items marked **Show on home page** |
+| `/services`, `/services/<slug>` | All services, and each service's own page (full details, image, contact box, other services) |
+| `/partners`, `/partners/<slug>` | All partners, and each partner's own page (logo, details, website) |
 | `/solutions` | All solutions |
 | `/solutions/launchpad` | **Martians Launchpad** landing page (first solution, custom design, application form) |
 | `/solutions/<slug>` | Any other solution created from the admin (generic page: hero, features, FAQ) |
@@ -98,8 +100,8 @@ All tables use UUID primary keys and `created_at` / `updated_at` timestamps (Lar
 | Table | Purpose | Key columns |
 |---|---|---|
 | `settings` | Site-wide texts and contacts | `key` (PK, currently only `site`), `value` JSONB |
-| `services` | What Martians does for companies | `title`, `summary`, `icon`, `sort`, `published` |
-| `partners` | Partner companies | `name`, `logo_url`, `website_url`, `description`, `sort`, `published` |
+| `services` | What Martians does for companies | `slug` (unique, page address), `title`, `summary`, `details` (long text), `image_url`, `icon`, `sort`, `published` (has a page), `featured` (also on home page) |
+| `partners` | Partner companies | `slug` (unique), `name`, `logo_url`, `website_url`, `description`, `details`, `sort`, `published`, `featured` |
 | `solutions` | Products/solutions; each = a page | `slug` (unique), `name`, `tagline`, `summary`, `logo_url`, `status` (`live`/`soon`), `content` JSONB (reserved), `sort`, `published` |
 | `solution_items` | Repeating lists inside a solution page | `solution_id` FK (cascade), `kind` (`program`, `faq`, `feature`), `data` JSONB, `sort`, `published` |
 | `media_posts` | Media page | `kind` (`image`/`video`/`text`), `title`, `body`, `media_url`, `published_at`, `published` |
@@ -165,6 +167,10 @@ Target: **Laravel 11/12 + Blade + Livewire (or Inertia/Vue) + MySQL or PostgreSQ
 
 ```
 GET  /                         HomeController
+GET  /services                 ServiceController@index
+GET  /services/{slug}          ServiceController@show
+GET  /partners                 PartnerController@index
+GET  /partners/{slug}          PartnerController@show
 GET  /solutions                SolutionController@index
 GET  /solutions/launchpad      SolutionController@launchpad   (before the {slug} route)
 GET  /solutions/{slug}         SolutionController@show        (404 unless live + published)
@@ -193,6 +199,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 |---|---|
 | 2026-12-05 | Launchpad landing page, application form, Neon DB, Basic Auth admin |
 | 2026-12-08 | New identity colours (Deep Space #2A2FBF, Mars Orange #FF5A1F), robot journey steps, card animations |
+| 2026-12-10 | Services and partners get their own pages (`/services/<slug>`, `/partners/<slug>`) and index pages. Migration `0002_detail_pages.sql` adds `slug`, `details`, `featured` (+ `image_url` for services). Admin: page address, full details, cover image, and a **Show on home page** toggle next to **Show on site**. Slugs auto-generate from the title (random for non-Latin titles). |
 | 2026-12-10 | Twinkling star field added to every network background (`NetworkCanvas`). Martians pages now have the starry background behind the footer too (home: from the Contact section; other pages: from the footer) via `MartiansShell starsFrom`. |
 | 2026-12-10 | Animated logos chosen by the owner: Martians = Mission Bot, Launchpad = Pixel Head M with a live pixel flame (`src/components/brand/BrandMarks.tsx`, CSS under "Brand marks" in `globals.css`); favicons `src/app/icon.svg` and `src/app/solutions/launchpad/icon.svg`. Laravel: copy the SVG markup into Blade components and the CSS as-is. |
 | 2026-12-10 | **Restructure into the Martians parent site.** Launchpad moved to `/solutions/launchpad`. New tables (settings, services, partners, solutions, solution_items, media_posts), `applications.solution_slug`. Full admin dashboard with login replaces Basic Auth. Cached CMS reads with tag invalidation. SQL migrations run on build. Launchpad copy updated to the internship-inside-Martians model. |

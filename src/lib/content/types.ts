@@ -2,8 +2,26 @@ import defaults from "../../../db/seed/defaults.json";
 
 export type SiteSettings = typeof defaults.site;
 
-export type Service = { id: string; title: string; summary: string; icon: string };
-export type Partner = { id: string; name: string; logoUrl: string; websiteUrl: string; description: string };
+export type Service = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  details: string;
+  imageUrl: string;
+  icon: string;
+  featured: boolean;
+};
+export type Partner = {
+  id: string;
+  slug: string;
+  name: string;
+  logoUrl: string;
+  websiteUrl: string;
+  description: string;
+  details: string;
+  featured: boolean;
+};
 export type Solution = {
   id: string;
   slug: string;

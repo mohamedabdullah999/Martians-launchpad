@@ -101,16 +101,31 @@ export async function saveSettings(_: ActionResult, form: FormData): Promise<Act
   });
 }
 
+/** Page address from a title: latin letters/digits joined by dashes; random if none (e.g. Arabic titles). */
+function slugify(value: string, prefix: string) {
+  const base = value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+  return base || `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
+}
+
 /* ---------------- Services ---------------- */
 
 export async function saveService(_: ActionResult, form: FormData): Promise<ActionResult> {
   return run(async () => {
+    const title = required("Title").parse(str(form, "title"));
     const values = {
-      title: required("Title").parse(str(form, "title")),
+      title,
+      slug: slugSchema.parse(str(form, "slug") || slugify(title, "service")),
       summary: str(form, "summary"),
+      details: str(form, "details"),
+      imageUrl: optionalUrl.parse(await resolveImage(form, "imageUrl")),
       icon: str(form, "icon") || "code",
       sort: int(form, "sort"),
       published: bool(form, "published"),
+      featured: bool(form, "featured"),
       updatedAt: new Date(),
     };
     const id = str(form, "id");
@@ -133,8 +148,12 @@ export async function deleteService(id: string) {
 
 export async function savePartner(_: ActionResult, form: FormData): Promise<ActionResult> {
   return run(async () => {
+    const name = required("Name").parse(str(form, "name"));
     const values = {
-      name: required("Name").parse(str(form, "name")),
+      name,
+      slug: slugSchema.parse(str(form, "slug") || slugify(name, "partner")),
+      details: str(form, "details"),
+      featured: bool(form, "featured"),
       logoUrl: optionalUrl.parse(await resolveImage(form, "logoUrl")),
       websiteUrl: optionalUrl.parse(str(form, "websiteUrl")),
       description: str(form, "description"),
