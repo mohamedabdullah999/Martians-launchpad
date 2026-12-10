@@ -43,7 +43,7 @@ export async function Footer({ name, tagline, links }: { name?: string; tagline:
   const social = socialKeys.filter((k) => site[k]);
 
   return (
-    <footer className="bg-hero text-white/75">
+    <footer id="site-footer" className="bg-hero text-white/75">
       <Container className="relative flex flex-col gap-12 border-t border-white/10 pt-16 pb-10">
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[2_1_280px] flex-col gap-3.5">

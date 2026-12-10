@@ -30,7 +30,7 @@ export default async function Home() {
   };
 
   return (
-    <MartiansShell>
+    <MartiansShell starsFrom="contact">
       <MartiansHero site={site} solutions={solutions} />
       <About site={site} />
       <Services services={services} />

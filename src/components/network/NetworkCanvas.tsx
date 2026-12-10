@@ -17,9 +17,12 @@ import { useEffect, useRef } from "react";
  *  - starts after first paint (requestIdleCallback) so it never delays LCP
  *  - colours read from CSS variables, so it follows the light/dark theme
  *  - gentle pointer attraction on fine pointers only
+ *  - a field of small twinkling stars behind the network
  */
 
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hub: boolean };
+/** Background star: fixed position, twinkles on its own rhythm. */
+type Star = { x: number; y: number; r: number; base: number; phase: number; speed: number };
 
 type Props = {
   /** "hero": full energy. "calm": fewer, slower nodes for secondary sections. */
@@ -63,6 +66,8 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     let width = 0;
     let height = 0;
     let nodes: Node[] = [];
+    let stars: Star[] = [];
+    let time = 0;
     let raf = 0;
     let visible = true;
     let started = false;
@@ -91,6 +96,21 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       }));
     };
 
+    const makeStars = () => {
+      const count = Math.max(40, Math.min(calm ? 160 : 220, Math.round((width * height) / (calm ? 9000 : 6500))));
+      stars = Array.from({ length: count }, () => {
+        const big = Math.random() < 0.08;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: big ? 1.3 + Math.random() * 0.7 : 0.5 + Math.random() * 0.8,
+          base: big ? 0.95 : 0.4 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.6 + Math.random() * 1.6,
+        };
+      });
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -100,6 +120,7 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       makeNodes();
+      makeStars();
       draw();
     };
 
@@ -142,6 +163,13 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
+      for (const st of stars) {
+        const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.phase);
+        ctx.fillStyle = `rgba(255,255,255,${(st.base * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.lineWidth = 1;
       const maxAlpha = calm ? 0.28 : 0.42;
       const d2max = LINK_DISTANCE * LINK_DISTANCE;
@@ -179,6 +207,7 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     }
 
     const loop = () => {
+      time += 1 / 60;
       step();
       draw();
       raf = requestAnimationFrame(loop);

@@ -193,5 +193,6 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 |---|---|
 | 2026-12-05 | Launchpad landing page, application form, Neon DB, Basic Auth admin |
 | 2026-12-08 | New identity colours (Deep Space #2A2FBF, Mars Orange #FF5A1F), robot journey steps, card animations |
+| 2026-12-10 | Twinkling star field added to every network background (`NetworkCanvas`). Martians pages now have the starry background behind the footer too (home: from the Contact section; other pages: from the footer) via `MartiansShell starsFrom`. |
 | 2026-12-10 | Animated logos chosen by the owner: Martians = Mission Bot, Launchpad = Pixel Head M with a live pixel flame (`src/components/brand/BrandMarks.tsx`, CSS under "Brand marks" in `globals.css`); favicons `src/app/icon.svg` and `src/app/solutions/launchpad/icon.svg`. Laravel: copy the SVG markup into Blade components and the CSS as-is. |
 | 2026-12-10 | **Restructure into the Martians parent site.** Launchpad moved to `/solutions/launchpad`. New tables (settings, services, partners, solutions, solution_items, media_posts), `applications.solution_slug`. Full admin dashboard with login replaces Basic Auth. Cached CMS reads with tag invalidation. SQL migrations run on build. Launchpad copy updated to the internship-inside-Martians model. |
