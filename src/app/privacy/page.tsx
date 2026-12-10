@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@/config/brand";
+import { martians as brand } from "@/config/brand";
+import { getSiteSettings } from "@/lib/content/queries";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
  * PLACEHOLDER. Have this text reviewed by someone qualified before collecting
  * real applications.
  */
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const site = await getSiteSettings();
   return (
     <main className="mx-auto flex max-w-[720px] flex-col gap-6 px-6 py-24 leading-relaxed">
       <Link href="/" className="text-sm font-semibold text-primary-text hover:underline">← Back to home</Link>
@@ -31,7 +33,7 @@ export default function PrivacyPage() {
       </p>
       <h2 className="font-display text-2xl font-bold">Your choices</h2>
       <p className="text-muted">
-        You can ask us to see, correct or delete your information at any time by contacting {brand.contact.email}.
+        You can ask us to see, correct or delete your information at any time by contacting {site.email}.
       </p>
     </main>
   );

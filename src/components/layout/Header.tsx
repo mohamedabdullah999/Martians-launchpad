@@ -1,12 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { nav } from "@/content/site";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { buttonStyles, cn } from "@/components/ui/primitives";
 
-export function Header() {
+export type NavLink = { label: string; href: string };
+
+/** Shared header for the Martians site and every solution page. */
+export function Header({
+  name,
+  homeHref = "/",
+  links,
+  cta,
+}: {
+  name?: string;
+  homeHref?: string;
+  links: NavLink[];
+  cta: NavLink;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -36,15 +49,15 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-6 px-6">
-        <a href="#top" className="rounded-lg" aria-label="Back to top">
-          <Logo />
-        </a>
+        <Link href={homeHref} className="rounded-lg" aria-label={`${name ?? "Martians"} home`}>
+          <Logo name={name} />
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium md:flex">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="opacity-90 transition-opacity hover:opacity-100">
+          {links.map((item) => (
+            <Link key={item.href} href={item.href} className="opacity-90 transition-opacity hover:opacity-100">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -52,9 +65,9 @@ export function Header() {
           <ThemeToggle
             className={solid ? "border-line-strong hover:bg-track" : "border-white/25 bg-white/5 hover:bg-white/15"}
           />
-          <a href="#apply" className={cn(buttonStyles.primary, buttonStyles.sizeSm, "whitespace-nowrap max-sm:hidden")}>
-            Apply now
-          </a>
+          <Link href={cta.href} className={cn(buttonStyles.primary, buttonStyles.sizeSm, "whitespace-nowrap max-sm:hidden")}>
+            {cta.label}
+          </Link>
           <button
             type="button"
             className={cn(
@@ -76,17 +89,17 @@ export function Header() {
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line px-6 pb-6 md:hidden">
           <ul className="flex flex-col py-2">
-            {nav.map((item) => (
+            {links.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={() => setOpen(false)} className="block py-3.5 text-lg font-medium">
+                <Link href={item.href} onClick={() => setOpen(false)} className="block py-3.5 text-lg font-medium">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <a href="#apply" onClick={() => setOpen(false)} className={cn(buttonStyles.primary, buttonStyles.sizeMd, "w-full")}>
-            Apply now
-          </a>
+          <Link href={cta.href} onClick={() => setOpen(false)} className={cn(buttonStyles.primary, buttonStyles.sizeMd, "w-full")}>
+            {cta.label}
+          </Link>
         </nav>
       )}
     </header>

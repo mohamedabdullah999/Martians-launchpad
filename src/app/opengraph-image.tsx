@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { brand } from "@/config/brand";
+import { martians } from "@/config/brand";
 
-export const alt = `${brand.name}: ${brand.slogan}`;
+export const alt = `${martians.name}: tech solutions and the talent behind them`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,18 +20,15 @@ export default function OpengraphImage() {
           color: "#ffffff",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 32, fontWeight: 700 }}>
-          <div style={{ display: "flex", width: 48, height: 48, borderRadius: 14, background: "#2a2fbf" }} />
-          {brand.name}
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 36, fontWeight: 700 }}>
+          <div style={{ display: "flex", width: 52, height: 52, borderRadius: 26, background: "#2a2fbf" }} />
+          {martians.name}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 120, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>
-          <span>From Learn</span>
-          <span style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            <span style={{ display: "flex", width: 140, height: 10, borderRadius: 10, background: "linear-gradient(90deg, #2a2fbf, #ff5a1f)" }} />
-            to <span style={{ color: "#ff5a1f" }}>Earn</span>
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 104, fontWeight: 800, lineHeight: 1.02, letterSpacing: -4 }}>
+          <span>We build technology,</span>
+          <span style={{ color: "#ff5a1f" }}>and the talent behind it</span>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#a7aebd" }}>Learn practical skills · Get job-ready · Access partner internships</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#a7aebd" }}>Services · Solutions · Partners · Media</div>
       </div>
     ),
     size,

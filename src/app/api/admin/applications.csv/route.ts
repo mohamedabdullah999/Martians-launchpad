@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+import { connection, type NextRequest } from "next/server";
 import { listApplications } from "@/lib/applications/store";
 
 const columns = [
@@ -28,10 +28,11 @@ function cell(value: unknown): string {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** Protected by src/proxy.ts (Basic Auth). */
-export async function GET() {
+/** Protected by src/proxy.ts (admin session). ?solution=<slug>, default launchpad. */
+export async function GET(request: NextRequest) {
   await connection();
-  const rows = await listApplications(10_000);
+  const solution = (request.nextUrl.searchParams.get("solution") ?? "launchpad").replace(/[^a-z0-9-]/g, "");
+  const rows = await listApplications(solution);
   if (rows === null) return new Response("Database not configured", { status: 503 });
 
   const lines = [columns.map(([, label]) => label).join(",")];
@@ -41,7 +42,7 @@ export async function GET() {
   return new Response("﻿" + lines.join("\r\n"), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="applications-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="${solution}-applications-${new Date().toISOString().slice(0, 10)}.csv"`,
       "Cache-Control": "no-store",
     },
   });

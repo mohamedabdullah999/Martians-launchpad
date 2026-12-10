@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { brand, siteUrl } from "@/config/brand";
+import { martians, siteUrl } from "@/config/brand";
 import "./globals.css";
 
 const bricolage = localFont({
@@ -12,21 +12,21 @@ const bricolage = localFont({
   display: "swap",
 });
 
-const title = `${brand.name} | ${brand.slogan}`;
+const title = `${martians.name} | Tech solutions and talent`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: `%s | ${brand.name}` },
-  description: brand.description,
+  title: { default: title, template: `%s | ${martians.name}` },
+  description: martians.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title,
-    description: brand.description,
-    siteName: brand.name,
+    description: martians.description,
+    siteName: martians.name,
     locale: "en_EG",
   },
-  twitter: { card: "summary_large_image", title, description: brand.description },
+  twitter: { card: "summary_large_image", title, description: martians.description },
 };
 
 export const viewport: Viewport = {

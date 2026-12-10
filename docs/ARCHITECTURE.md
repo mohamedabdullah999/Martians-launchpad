@@ -1,0 +1,195 @@
+# Martians site — architecture and Laravel migration guide
+
+> **Keep this file up to date.** Every change to the front end, back end, database or deployment must be reflected here in the same commit. It is the hand-over document for rebuilding the site in PHP / Laravel on Hostinger.
+
+Last updated: 2026-12-10
+
+---
+
+## 1. What this is
+
+One website for **Martians**, the parent company. Every Martians product ("solution") is a **page of this site**, not a separate website, so everything lives on one domain.
+
+| URL | What it is |
+|---|---|
+| `/` | Martians home: hero, about, services, solutions, partners, latest media, contact |
+| `/solutions` | All solutions |
+| `/solutions/launchpad` | **Martians Launchpad** landing page (first solution, custom design, application form) |
+| `/solutions/<slug>` | Any other solution created from the admin (generic page: hero, features, FAQ) |
+| `/media` | Photos, videos and news posted by the owner |
+| `/privacy` | Privacy policy (placeholder text) |
+| `/admin/login` | Admin sign-in |
+| `/admin` | Dashboard: overview, site settings, services, solutions (with their lists and applications), partners, media |
+| `POST /api/applications` | Launchpad application form endpoint |
+| `GET /api/admin/applications.csv?solution=<slug>` | CSV export of one solution's applications (admin only) |
+
+**Everything visible is editable from the dashboard**, except the fixed marketing copy of the Launchpad page (how it works, internship steps, comparison table), which lives in `src/content/launchpad.ts`.
+
+## 2. Current stack (prototype on Vercel, free tier)
+
+- **Next.js 16.5** App Router, TypeScript, React 19, Tailwind CSS v4, `cacheComponents` on.
+- **Postgres** on Neon (free, Frankfurt), accessed with **Drizzle ORM**. Neon HTTP driver on Vercel; `DATABASE_DRIVER=pg` switches to a pooled TCP connection (local Postgres or a normal server).
+- **Vercel** hosting, functions pinned to `fra1` (next to the database).
+- Forms: React Hook Form + Zod (shared schema client/server).
+- Optional image uploads: **Vercel Blob** (turns on when `BLOB_READ_WRITE_TOKEN` exists; otherwise the admin pastes image links).
+- No other services. No paid dependencies.
+
+### Environment variables
+
+| Name | Needed for | Notes |
+|---|---|---|
+| `DATABASE_URL` | Everything dynamic | Without it the public site renders defaults and the form says "applications open soon" |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Dashboard | If either is missing, `/admin` returns 404 |
+| `SESSION_SECRET` | Optional | Signs the admin cookie. Defaults to a value derived from the admin credentials |
+| `BLOB_READ_WRITE_TOKEN` | Optional | Enables image upload in the dashboard |
+| `DATABASE_DRIVER` | Optional | `pg` = pooled TCP driver instead of Neon HTTP |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL for SEO; falls back to the Vercel production domain |
+
+## 3. Folder structure
+
+```
+db/
+  migrations/           Plain SQL, run in order once each (0000_…, 0001_…)
+  seed/defaults.json    Starting content; also the fallback when there is no DB
+scripts/migrate.mjs     Runs migrations + one-time seed; runs before every `next build`
+docs/ARCHITECTURE.md    This file
+src/
+  app/
+    page.tsx                          Martians home
+    solutions/page.tsx                Solutions list
+    solutions/launchpad/              Launchpad page + its OG image
+    solutions/[slug]/page.tsx         Generic solution page
+    media/page.tsx                    Media page
+    admin/login/                      Login page + form
+    admin/(panel)/                    Dashboard (layout = sidebar + session guard)
+      page.tsx, settings/, services/, partners/, media/, solutions/, solutions/[slug]/, solutions/[slug]/applications/
+    api/applications/route.ts         Form endpoint (validation, spam checks, rate limit)
+    api/admin/applications.csv/       CSV export
+  components/
+    layout/      Header, Footer, Logo, ThemeToggle (shared by every page)
+    martians/    Home sections, Shell (header+footer frame), PageHero, MediaCard, nav
+    launchpad/   Launchpad sections (Hero, HowItWorks, Programs, Internships, WhyUs, Faq, Apply)
+    admin/       Dashboard form controls and layout pieces
+    application-form/  The 3-step application form
+    network/     Animated network background (canvas, no library)
+    ui/          Primitives, icons, robot illustration, card glow, skip link
+  config/brand.ts         Martians + Launchpad names, slugs, descriptions
+  content/launchpad.ts    Fixed Launchpad copy
+  lib/
+    db/schema.ts, db/client.ts       Drizzle schema + connection
+    content/queries.ts               Cached public reads (see §5)
+    content/types.ts                 Content types
+    content/solution-kinds.ts        Which lists a solution page has and their fields
+    admin/actions.ts                 All dashboard writes (server actions)
+    admin/queries.ts                 Dashboard reads (uncached)
+    admin/guard.ts, auth/session.ts  Admin session
+    admin/upload.ts                  Image upload
+    applications/store.ts            Saving / listing applications
+    validation/application.ts        Shared form schema
+    rate-limit.ts                    In-memory limiter
+  proxy.ts               Guards /admin and /api/admin
+```
+
+## 4. Database
+
+All tables use UUID primary keys and `created_at` / `updated_at` timestamps (Laravel-friendly).
+
+| Table | Purpose | Key columns |
+|---|---|---|
+| `settings` | Site-wide texts and contacts | `key` (PK, currently only `site`), `value` JSONB |
+| `services` | What Martians does for companies | `title`, `summary`, `icon`, `sort`, `published` |
+| `partners` | Partner companies | `name`, `logo_url`, `website_url`, `description`, `sort`, `published` |
+| `solutions` | Products/solutions; each = a page | `slug` (unique), `name`, `tagline`, `summary`, `logo_url`, `status` (`live`/`soon`), `content` JSONB (reserved), `sort`, `published` |
+| `solution_items` | Repeating lists inside a solution page | `solution_id` FK (cascade), `kind` (`program`, `faq`, `feature`), `data` JSONB, `sort`, `published` |
+| `media_posts` | Media page | `kind` (`image`/`video`/`text`), `title`, `body`, `media_url`, `published_at`, `published` |
+| `applications` | Form submissions | `solution_slug` (which solution's form), personal + education fields, `skills` JSONB, `consent_at`, `review_status` (`new`/`contacted`/`accepted`/`declined`) |
+| `_migrations` | Applied migration files | `name`, `applied_at` |
+
+`settings.value` (`site`) keys: `companyName, tagline, heroEyebrow, heroTitle, heroHighlight, heroText, aboutTitle, aboutText, contactTitle, contactText, phone, whatsapp, email, address, facebook, instagram, linkedin, tiktok, youtube`.
+
+`solution_items.data` shapes (see `solution-kinds.ts`):
+- `program`: `{ code, name, level, description, skills: string[], duration }`
+- `faq`: `{ q, a }`
+- `feature`: `{ title, text }`
+
+Indexes: sort columns, `solution_items(solution_id, kind, sort)`, `media_posts(published_at)`, `applications(created_at)`, `applications(email)`, `applications(solution_slug, created_at)`.
+
+**Adding a migration:** create `db/migrations/000N_name.sql` (statements separated by `--> statement-breakpoint`, written to be safe if re-run), mirror the change in `src/lib/db/schema.ts`, deploy. The build applies it.
+
+## 5. How performance and scale work
+
+- **Public pages are static and cached.** Every public read (`lib/content/queries.ts`) uses `"use cache"` with a tag (`site`, `services`, `partners`, `solutions`, `solution:<slug>`, `media`). Visitors get prerendered HTML from the CDN; the database is not touched per visit.
+- **Edits show immediately.** Each dashboard action calls `updateTag(<tag>)`, so the next request rebuilds only the affected data. A one-day `cacheLife` is only a safety net.
+- **The form is the only per-visitor write.** `POST /api/applications`: 20 KB body cap → per-IP rate limit (5 per 10 min) → honeypot + minimum fill time (bots get a fake success, nothing stored) → Zod validation → one INSERT. Neon's HTTP driver has no connection pool to exhaust, so spikes do not break it.
+- **Dashboard lists are paginated** (applications 50 per page) and indexed.
+- Animations are CSS (scroll-driven) or a single canvas, all off with `prefers-reduced-motion`.
+
+Known limits of the prototype: the rate limiter is per server instance (use Redis for a strict global limit); Neon free tier sleeps when idle (first request after a pause is slower); Vercel Blob free tier has storage limits.
+
+## 6. Admin security
+
+- `src/proxy.ts` blocks `/admin/*` and `/api/admin/*` without a valid session (pages redirect to login, APIs get 401) and returns 404 when no admin credentials are configured.
+- Session = signed cookie (`HMAC-SHA256`, 12 h, `HttpOnly`, `Secure`, `SameSite=Lax`). Changing the admin password logs everyone out.
+- Every server action re-checks the session (`requireAdmin`), validates input with Zod, and only accepts `http(s)` links.
+- Login is rate-limited (8 attempts / 15 min per IP) and uses constant-time comparison.
+- Admin pages send `noindex` and `no-store`.
+- CSV export neutralises spreadsheet formulas.
+
+## 7. Laravel migration plan (Hostinger, PHP)
+
+Target: **Laravel 11/12 + Blade + Livewire (or Inertia/Vue) + MySQL or PostgreSQL**, admin with **Filament 3** (fastest way to a polished CRUD dashboard) or hand-built Blade.
+
+### 7.1 Mapping
+
+| Next.js piece | Laravel equivalent |
+|---|---|
+| `db/migrations/*.sql` | `database/migrations/*` (one per table, same columns; use `uuid('id')->primary()` or switch to auto-increment ids) |
+| `db/seed/defaults.json` | `database/seeders/ContentSeeder.php` reading the same JSON |
+| `schema.ts` tables | Eloquent models: `Setting`, `Service`, `Partner`, `Solution` (hasMany `SolutionItem`), `SolutionItem` (`$casts = ['data' => 'array']`), `MediaPost`, `Application` (`$casts = ['skills' => 'array']`) |
+| `lib/content/queries.ts` (`use cache` + tags) | `Cache::tags([...])->rememberForever()` (Redis/Memcached) or `Cache::rememberForever('services', …)` + `Cache::forget()` in model `saved`/`deleted` observers |
+| `lib/admin/actions.ts` | Filament Resources (or controllers + Form Requests) with the same validation rules |
+| `proxy.ts` + `auth/session.ts` | `auth` middleware + a `users` table with an `is_admin` flag (Laravel session guard, bcrypt passwords) |
+| `api/applications/route.ts` | `ApplicationController@store` + `StoreApplicationRequest`, `throttle:5,10` middleware, honeypot field + timestamp check |
+| `rate-limit.ts` | `RateLimiter` / `throttle` middleware |
+| `admin/upload.ts` (Vercel Blob) | `Storage::disk('public')->putFile('uploads', $file)` + `php artisan storage:link` |
+| CSV route | Controller streaming `response()->streamDownload()` with `fputcsv` (keep the BOM and formula escaping) |
+| Pages (`app/**/page.tsx`) | Blade views: `home`, `solutions.index`, `solutions.launchpad`, `solutions.show`, `media.index`, `privacy` |
+| React components | Blade components (`<x-header>`, `<x-footer>`, `<x-solution-card>`…) |
+| Application form (React Hook Form) | Livewire multi-step component, or keep a small Alpine.js script; same Zod rules → Laravel validation rules |
+| Network background, theme toggle, card glow, scroll animations | Copy as-is: plain JS (`NetworkCanvas` logic) + the CSS in `globals.css` |
+| Tailwind v4 tokens in `globals.css` | Same file via Vite (`laravel-vite-plugin` + `@tailwindcss/vite`) |
+| `sitemap.ts`, `robots.ts`, OG image | `spatie/laravel-sitemap`, static `robots.txt`, static OG PNGs |
+
+### 7.2 Routes to recreate
+
+```
+GET  /                         HomeController
+GET  /solutions                SolutionController@index
+GET  /solutions/launchpad      SolutionController@launchpad   (before the {slug} route)
+GET  /solutions/{slug}         SolutionController@show        (404 unless live + published)
+GET  /media                    MediaController@index
+GET  /privacy                  view
+POST /api/applications         ApplicationController@store    (throttle)
+/admin/*                       Filament panel (auth + is_admin)
+GET  /admin/solutions/{slug}/applications.csv   ApplicationExportController
+```
+
+### 7.3 Performance on shared hosting
+
+- Turn on `php artisan config:cache route:cache view:cache` and OPcache.
+- Cache every public query (above) and clear on save — same behaviour as now.
+- Use the `database` or `redis` queue for any e-mail notifications so form submits stay fast.
+- Serve `/build` assets with long cache headers; enable Hostinger's CDN / LiteSpeed cache for public pages, excluded for `/admin` and `POST`.
+- Keep the indexes listed in §4.
+
+### 7.4 Data move
+
+Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per table) and import. If moving to MySQL, JSONB columns become `json`, `timestamptz` becomes `timestamp` (store UTC), UUIDs stay `char(36)`.
+
+## 8. Change log
+
+| Date | Change |
+|---|---|
+| 2026-12-05 | Launchpad landing page, application form, Neon DB, Basic Auth admin |
+| 2026-12-08 | New identity colours (Deep Space #2A2FBF, Mars Orange #FF5A1F), robot journey steps, card animations |
+| 2026-12-10 | **Restructure into the Martians parent site.** Launchpad moved to `/solutions/launchpad`. New tables (settings, services, partners, solutions, solution_items, media_posts), `applications.solution_slug`. Full admin dashboard with login replaces Basic Auth. Cached CMS reads with tag invalidation. SQL migrations run on build. Launchpad copy updated to the internship-inside-Martians model. |

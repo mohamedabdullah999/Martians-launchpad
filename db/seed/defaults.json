@@ -1,0 +1,47 @@
+{
+  "site": {
+    "companyName": "Martians",
+    "tagline": "Technology and the people who build it",
+    "heroEyebrow": "Martians · Tech solutions",
+    "heroTitle": "We build technology,",
+    "heroHighlight": "and the talent behind it",
+    "heroText": "[Placeholder] Martians builds digital products for companies and prepares new talent to work on them. Edit this text from the admin dashboard.",
+    "aboutTitle": "One company, two missions",
+    "aboutText": "[Placeholder] We deliver software and IT solutions for our clients, and through our solutions like Launchpad we train students and graduates on real client work. Replace this with the company story.",
+    "contactTitle": "Let's talk about your project",
+    "contactText": "Tell us what you need. We usually reply within one working day.",
+    "phone": "[PHONE]",
+    "whatsapp": "",
+    "email": "[EMAIL]",
+    "address": "[ADDRESS], Egypt",
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "tiktok": "",
+    "youtube": ""
+  },
+  "services": [
+    { "title": "Web & mobile development", "summary": "Websites, web apps and mobile apps built to scale with your business.", "icon": "code" },
+    { "title": "UI/UX & product design", "summary": "Research, interfaces and prototypes that people understand on first use.", "icon": "pen" },
+    { "title": "IT solutions & consulting", "summary": "Choosing, setting up and running the right systems for your team.", "icon": "server" },
+    { "title": "Talent & training", "summary": "Junior talent trained on real projects, ready to join your team.", "icon": "rocket" }
+  ],
+  "launchpad": {
+    "programs": [
+      { "code": "FE", "name": "Frontend Development", "level": "Beginner", "description": "Build responsive websites and web apps with modern tools.", "skills": ["HTML", "CSS", "JavaScript", "React"], "duration": "Duration TBA" },
+      { "code": "DA", "name": "Data Analysis", "level": "Beginner", "description": "Turn raw data into clear answers and reports.", "skills": ["Excel", "SQL", "Power BI", "Python"], "duration": "Duration TBA" },
+      { "code": "UX", "name": "UI/UX Design", "level": "Beginner", "description": "Design usable digital products from research to prototype.", "skills": ["Research", "Figma", "Prototyping"], "duration": "Duration TBA" },
+      { "code": "DM", "name": "Digital Marketing", "level": "Beginner", "description": "Plan campaigns, create content and measure results.", "skills": ["Content", "Ads", "Analytics"], "duration": "Duration TBA" },
+      { "code": "BE", "name": "Backend Development", "level": "Intermediate", "description": "Build APIs and databases that power real products.", "skills": ["APIs", "Databases", "Auth"], "duration": "Duration TBA" },
+      { "code": "CS", "name": "Career Essentials", "level": "All levels", "description": "Communication, teamwork and interview skills for any field.", "skills": ["CV", "Interviews", "English"], "duration": "Duration TBA" }
+    ],
+    "faqs": [
+      { "q": "How do I get the internship?", "a": "Internship places inside Martians are earned. After your program you are evaluated on your work and the CV you built with us. Those who pass join real client projects at Martians." },
+      { "q": "What comes after the internship?", "a": "Interns who pass every stage and perform well are recommended to large companies. Our recommendation carries weight because we only recommend people who proved themselves." },
+      { "q": "Who can apply?", "a": "University students, recent graduates, and anyone serious about building practical skills for the job market." },
+      { "q": "How much does it cost?", "a": "[Pricing to be confirmed.] We will share the details when we contact you." },
+      { "q": "Is it online or in person?", "a": "[Format to be confirmed per program.]" },
+      { "q": "What happens after I apply?", "a": "Our team reviews your application and contacts you by phone, WhatsApp or email to discuss the next steps." }
+    ]
+  }
+}

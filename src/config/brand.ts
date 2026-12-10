@@ -1,25 +1,23 @@
 /**
  * Brand configuration.
- * Change `name` here and every page, metadata tag and the admin area pick it up.
+ * Martians is the parent company and the main site. Each solution (Launchpad
+ * first) is a page of this site under /solutions/<slug>, sharing one identity
+ * and one domain. Contact details and social links are edited from the admin
+ * dashboard (settings), not here.
  */
-export const brand = {
+export const martians = {
+  name: "Martians",
+  description:
+    "Martians builds digital products and IT solutions for companies, and prepares new talent through solutions like Launchpad.",
+} as const;
+
+export const launchpad = {
+  slug: "launchpad",
   name: "Martians Launchpad",
   slogan: "From Learn to Earn",
   description:
-    "Practical courses, real job preparation, and access to internship opportunities with our partner companies. One clear path from studying to working.",
-  contact: {
-    phone: "[PHONE / WHATSAPP]",
-    /** Digits only with country code, e.g. "201012345678". Empty = hide WhatsApp links. */
-    whatsapp: "",
-    email: "[EMAIL]",
-    address: "[ADDRESS], Egypt",
-  },
-  social: [
-    { label: "Facebook", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "TikTok", href: "#" },
-  ],
+    "Technical courses, career preparation and an evaluated internship on real Martians client projects. Strong performers are recommended to large companies.",
+  href: "/solutions/launchpad",
 } as const;
 
 export const siteUrl =

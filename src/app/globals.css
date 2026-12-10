@@ -40,6 +40,7 @@
   --input-line: #d5d9e2;
   --prefix-bg: #f7f8fb;
   --error: #b42318;
+  --success: #157f3b;
   --track: #eef0f5;
   --hero-bg: var(--primary);
   --badge-bg: rgba(255, 255, 255, 0.14);
@@ -84,6 +85,7 @@
   --input-line: rgba(255, 255, 255, 0.18);
   --prefix-bg: #1f2025;
   --error: #ff7a7a;
+  --success: #5ee08f;
   --track: rgba(255, 255, 255, 0.1);
   --hero-bg: var(--ink);
   --badge-bg: rgba(255, 255, 255, 0.06);
@@ -136,6 +138,7 @@
   --color-input-line: var(--input-line);
   --color-prefix: var(--prefix-bg);
   --color-error: var(--error);
+  --color-success: var(--success);
   --color-track: var(--track);
   --color-hero: var(--hero-bg);
   --color-badge: var(--badge-bg);

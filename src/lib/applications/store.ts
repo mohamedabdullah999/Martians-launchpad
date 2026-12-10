@@ -1,5 +1,5 @@
 import "server-only";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { applications, type ApplicationRow } from "@/lib/db/schema";
 import type { Application } from "@/lib/validation/application";
@@ -11,7 +11,7 @@ export type SaveResult = { ok: true; id: string } | { ok: false; reason: "not_co
  * move to another backend, change this file only; the API route and the
  * form stay the same.
  */
-export async function saveApplication(data: Application): Promise<SaveResult> {
+export async function saveApplication(data: Application, solutionSlug = "launchpad"): Promise<SaveResult> {
   const db = getDb();
   if (!db) return { ok: false, reason: "not_configured" };
 
@@ -20,6 +20,7 @@ export async function saveApplication(data: Application): Promise<SaveResult> {
     const [row] = await db
       .insert(applications)
       .values({
+        solutionSlug,
         fullName: data.fullName,
         phone: data.phone,
         email: data.email,
@@ -44,8 +45,14 @@ export async function saveApplication(data: Application): Promise<SaveResult> {
   }
 }
 
-export async function listApplications(limit = 500): Promise<ApplicationRow[] | null> {
+/** All applications of one solution, newest first (CSV export). */
+export async function listApplications(solutionSlug: string, limit = 50_000): Promise<ApplicationRow[] | null> {
   const db = getDb();
   if (!db) return null;
-  return db.select().from(applications).orderBy(desc(applications.createdAt)).limit(limit);
+  return db
+    .select()
+    .from(applications)
+    .where(eq(applications.solutionSlug, solutionSlug))
+    .orderBy(desc(applications.createdAt))
+    .limit(limit);
 }

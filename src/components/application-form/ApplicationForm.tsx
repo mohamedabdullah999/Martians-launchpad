@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { brand } from "@/config/brand";
-import { programs } from "@/content/site";
 import { ACADEMIC_YEARS, GOVERNORATES, graduationYears } from "@/lib/data/governorates";
 import {
   applicationSchema,
@@ -16,7 +14,7 @@ import {
 } from "@/lib/validation/application";
 import { submitApplication, type SubmitResult } from "@/lib/applications/contract";
 import { ArrowIcon, buttonStyles, cn } from "@/components/ui/primitives";
-import { SELECT_PROGRAM_EVENT } from "@/components/sections/ProgramApplyLink";
+import { SELECT_PROGRAM_EVENT } from "@/components/launchpad/ProgramApplyLink";
 import { Field, FieldError, inputClass } from "./Field";
 import { SkillsInput } from "./SkillsInput";
 
@@ -74,7 +72,7 @@ type Phase =
   | { kind: "success"; email: string }
   | { kind: "error"; code: Exclude<SubmitResult, { ok: true }>["code"] };
 
-export function ApplicationForm() {
+export function ApplicationForm({ fields, contact }: { fields: string[]; contact: string }) {
   const [step, setStep] = useState(0);
   const stepRef = useRef(0);
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
@@ -260,7 +258,7 @@ export function ApplicationForm() {
 
       {/* Server / network errors */}
       <div ref={errorRef} aria-live="polite" className="empty:-mt-7">
-        {phase.kind === "error" && <SubmitError code={phase.code} />}
+        {phase.kind === "error" && <SubmitError code={phase.code} contact={contact} />}
       </div>
 
       {/* Honeypot: invisible to people and screen readers */}
@@ -390,9 +388,9 @@ export function ApplicationForm() {
               {(a) => (
                 <select {...a} {...register("fieldOfInterest")} className={inputClass}>
                   <option value="">Select a field</option>
-                  {programs.map((p) => (
-                    <option key={p.code} value={p.name}>
-                      {p.name}
+                  {fields.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
                     </option>
                   ))}
                   <option value="Other">Other / not sure yet</option>
@@ -434,7 +432,7 @@ export function ApplicationForm() {
                   className="mt-0.5 size-5 shrink-0 accent-[var(--primary)]"
                 />
                 <span>
-                  I agree that {brand.name} may use the information I provide to review my application and contact me
+                  I agree that Martians may use the information I provide to review my application and contact me
                   about it by phone, WhatsApp or email. See our{" "}
                   <a href="/privacy" target="_blank" className="font-semibold text-primary-text underline-offset-2 hover:underline">
                     Privacy Policy
@@ -487,8 +485,7 @@ export function ApplicationForm() {
   );
 }
 
-function SubmitError({ code }: { code: Exclude<SubmitResult, { ok: true }>["code"] }) {
-  const contact = `${brand.contact.phone} or ${brand.contact.email}`;
+function SubmitError({ code, contact }: { code: Exclude<SubmitResult, { ok: true }>["code"]; contact: string }) {
   const content =
     code === "not_configured"
       ? {

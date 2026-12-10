@@ -1,47 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { adminConfigured, SESSION_COOKIE, verifySessionValue } from "@/lib/auth/session";
 
 /**
- * Protects the admin area with HTTP Basic Auth.
- * Set ADMIN_USERNAME and ADMIN_PASSWORD in Vercel. If they are missing,
- * the admin area is disabled (404) rather than left open.
+ * Guards the admin dashboard and admin APIs.
+ * - No ADMIN_USERNAME / ADMIN_PASSWORD set → the admin area does not exist (404).
+ * - No valid session → pages redirect to /admin/login, APIs answer 401.
+ * Server actions re-check the session too (requireAdmin), this is the first gate.
  */
-export function proxy(request: NextRequest) {
-  const user = process.env.ADMIN_USERNAME;
-  const pass = process.env.ADMIN_PASSWORD;
-  if (!user || !pass) {
-    return new NextResponse("Not found", { status: 404 });
+export async function proxy(request: NextRequest) {
+  if (!adminConfigured()) return new NextResponse("Not found", { status: 404 });
+
+  const { pathname } = request.nextUrl;
+  const isLogin = pathname === "/admin/login";
+  const ok = await verifySessionValue(request.cookies.get(SESSION_COOKIE)?.value);
+
+  if (!ok && !isLogin) {
+    if (pathname.startsWith("/api/")) return new NextResponse("Unauthorized", { status: 401 });
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+  if (ok && isLogin) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin";
+    return NextResponse.redirect(url);
   }
 
-  const header = request.headers.get("authorization") ?? "";
-  const [scheme, encoded] = header.split(" ");
-  if (scheme === "Basic" && encoded) {
-    let decoded = "";
-    try {
-      decoded = atob(encoded);
-    } catch {
-      decoded = "";
-    }
-    const sep = decoded.indexOf(":");
-    if (sep > -1 && safeEqual(decoded.slice(0, sep), user) && safeEqual(decoded.slice(sep + 1), pass)) {
-      const res = NextResponse.next();
-      res.headers.set("X-Robots-Tag", "noindex, nofollow");
-      res.headers.set("Cache-Control", "no-store");
-      return res;
-    }
-  }
-
-  return new NextResponse("Authentication required", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Admin", charset="UTF-8"' },
-  });
-}
-
-/** Constant-time string comparison to avoid leaking the password through timing. */
-function safeEqual(a: string, b: string) {
-  const len = Math.max(a.length, b.length);
-  let diff = a.length ^ b.length;
-  for (let i = 0; i < len; i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-  return diff === 0;
+  const res = NextResponse.next();
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  res.headers.set("Cache-Control", "no-store");
+  return res;
 }
 
 export const config = {
