@@ -81,7 +81,7 @@ export function Internships({
         {/* Illustrative readiness card */}
         {s.showCard && (
           <div
-            className="reveal card-glow flex min-w-0 flex-[1_1_380px] flex-col gap-5.5 rounded-[28px] [background:var(--readiness-bg)] p-8 text-white"
+            className="reveal flex min-w-0 flex-[1_1_380px] flex-col gap-5.5 rounded-[28px] [background:var(--readiness-bg)] p-8 text-white"
             aria-label="Example of a candidate readiness card"
           >
             <div className="flex items-center justify-between">

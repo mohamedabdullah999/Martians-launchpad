@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { getSection, getSiteSettings } from "@/lib/content/queries";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CardGlow } from "@/components/ui/CardGlow";
 import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
 import { SiteBackdrop } from "@/components/network/SiteBackdrop";
 import { SkipLink } from "@/components/ui/SkipLink";
@@ -44,7 +43,6 @@ export async function MartiansShell({
   return (
     <>
       <SkipLink />
-      <CardGlow />
       <SiteBackdrop />
       <Header name={site.companyName} links={links} cta={cta} />
       <div className="relative">

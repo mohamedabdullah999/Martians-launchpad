@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { shown, type SectionData } from "@/lib/content/sections";
 import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
 
@@ -79,9 +78,9 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               card.index === 2 ? (
                 <li
                   key={card.index}
-                  className="card-in card-glow card-lift border-sweep border-sweep-on group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white"
+                  className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white"
                 >
-                  <span className="card-shimmer" aria-hidden="true" />
+                  
                   <CardIcon index={card.index} />
                   <h3 className="font-display text-2xl font-bold">
                     {card.title}
@@ -91,12 +90,9 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               ) : (
                 <li
                   key={card.index}
-                  className="card-in card-glow card-lift border-sweep border-sweep-on group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
-                  style={
-                    { "--fx-delay": `${card.index * -1.1}s` } as CSSProperties
-                  }
+                  className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
                 >
-                  <span className="card-shimmer" aria-hidden="true" />
+                  
                   <CardIcon index={card.index} />
                   <h3 className="font-display text-2xl font-bold">
                     {card.title}
@@ -130,7 +126,7 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
                   </th>
                   <th
                     scope="col"
-                    className="us-head relative w-[22%] bg-chip px-7 py-5 font-bold text-chip-text"
+                    className="relative w-[22%] bg-chip px-7 py-5 font-bold text-chip-text"
                   >
                     {s.colUs}
                   </th>

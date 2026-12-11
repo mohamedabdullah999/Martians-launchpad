@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <ul className="grid gap-5 md:grid-cols-3">
             {others.map((s) => (
               <li key={s.id}>
-                <Link href={`/services/${s.slug}`} className="card-glow card-lift group flex h-full flex-col gap-3 rounded-[20px] border border-line bg-surface p-6">
+                <Link href={`/services/${s.slug}`} className="card-lift group flex h-full flex-col gap-3 rounded-[20px] border border-line bg-surface p-6">
                   <span className="flex size-11 items-center justify-center rounded-xl bg-chip text-chip-text">
                     <Icon name={s.icon} />
                   </span>

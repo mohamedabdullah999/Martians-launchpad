@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import {
@@ -11,6 +10,7 @@ import {
 } from "@/components/ui/primitives";
 import { Icon } from "@/components/ui/Icon";
 import { JourneyBot } from "@/components/ui/JourneyBot";
+import { MartiansMark } from "@/components/brand/BrandMarks";
 import type {
   MediaPost,
   Partner,
@@ -21,13 +21,7 @@ import type {
 import { shown, type SectionData } from "@/lib/content/sections";
 import { MediaCard } from "./MediaCard";
 
-export function MartiansHero({
-  s,
-  solutions,
-}: {
-  s: SectionData<"martians.hero">;
-  solutions: Solution[];
-}) {
+export function MartiansHero({ s }: { s: SectionData<"martians.hero"> }) {
   if (!s.visible) return null;
   return (
     <section
@@ -37,13 +31,7 @@ export function MartiansHero({
       <NetworkCanvas />
       <Container className="relative flex flex-wrap items-center gap-14 pt-[168px] pb-28">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
-          <span className="hero-fade inline-flex items-center gap-2.5 self-start rounded-full border border-badge-line bg-badge px-3.5 py-2 text-sm font-medium">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            {s.eyebrow}
-          </span>
+          <Eyebrow className="hero-fade text-white">{s.eyebrow}</Eyebrow>
           <h1 className="font-display text-[clamp(36px,4.2vw,60px)] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance">
             <span className="hero-learn block">{s.title}</span>
             <span className="hero-earn block text-accent">{s.highlight}</span>
@@ -72,55 +60,10 @@ export function MartiansHero({
           </div>
         </div>
 
-        {/* Mission board: the solutions Martians runs today */}
+        {/* The Martians mark, large and alive */}
         {s.showMissionCard && (
-          <div className="float-slow hidden max-w-[380px] flex-[1_1_320px] md:block">
-            <div className="hero-fade card-glow flex flex-col gap-4 rounded-3xl border border-line bg-path p-7 text-text shadow-[0_30px_60px_rgba(0,0,0,0.3)] backdrop-blur">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
-                  {s.missionLabel}
-                </span>
-                <span className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold text-chip-text">
-                  {solutions.filter((s) => s.status === "live").length} live
-                </span>
-              </div>
-              <ul className="flex flex-col gap-3">
-                {solutions.slice(0, 3).map((s, i) => (
-                  <li key={s.id}>
-                    <Link
-                      href={
-                        s.status === "live"
-                          ? `/solutions/${s.slug}`
-                          : "#solutions"
-                      }
-                      className="flex items-center gap-3.5 rounded-2xl border border-line p-3 transition-colors hover:border-accent"
-                    >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-chip">
-                        <JourneyBot
-                          stage={s.status === "live" ? 4 : 1}
-                          size={40}
-                          state={i === 0 ? "current" : "upcoming"}
-                        />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[15px] font-semibold">
-                          {s.name}
-                        </span>
-                        <span className="block truncate text-[13px] text-muted">
-                          {s.status === "live" ? s.tagline : "Coming soon"}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-                <li className="flex items-center gap-3.5 rounded-2xl border border-dashed border-line-strong p-3 text-muted">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-chip">
-                    <JourneyBot stage={1} size={40} state="upcoming" />
-                  </span>
-                  <span className="text-[13px]">{s.missionNext}</span>
-                </li>
-              </ul>
-            </div>
+          <div className="hero-fade hidden flex-[1_1_300px] justify-center md:flex" aria-hidden="true">
+            <MartiansMark size={360} className="hero-mark drop-shadow-[0_30px_70px_rgba(42,47,191,0.45)]" />
           </div>
         )}
       </Container>
@@ -150,10 +93,9 @@ export function About({ s }: { s: SectionData<"martians.about"> }) {
             {missions.map((m, i) => (
               <li
                 key={i}
-                className="card-in card-glow card-lift border-sweep border-sweep-on group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
-                style={{ "--fx-delay": `${i * -1.4}s` } as CSSProperties}
+                className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
               >
-                <span className="card-shimmer" aria-hidden="true" />
+                
                 <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-rotate-6">
                   <Icon name={missionIcons[i % missionIcons.length]} />
                 </span>
@@ -168,28 +110,26 @@ export function About({ s }: { s: SectionData<"martians.about"> }) {
   );
 }
 
+/** Services as an editorial list: one row each, icon, name, line, arrow. */
 export function ServiceCards({ services }: { services: Service[] }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="border-b border-line">
       {services.map((s) => (
-        <li key={s.id} className="card-in">
+        <li key={s.id} className="card-in border-t border-line">
           <Link
             href={`/services/${s.slug}`}
-            className="card-glow card-lift group flex h-full flex-col gap-4 rounded-[20px] border border-line bg-surface p-7"
+            className="group grid grid-cols-[48px_1fr_auto] items-center gap-x-6 gap-y-1 py-7 transition-colors hover:text-accent md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.3fr)_auto]"
           >
-            <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-colors group-hover:bg-accent group-hover:text-ink md:size-14">
               <Icon name={s.icon} />
             </span>
-            <h3 className="font-display text-xl font-bold">{s.title}</h3>
-            <p className="leading-relaxed text-muted">{s.summary}</p>
-            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
-              Details
-              <span
-                className="transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              >
-                →
-              </span>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.01em] md:text-[28px]">{s.title}</h3>
+            <p className="col-start-2 leading-relaxed text-muted md:col-start-3 md:row-start-1">{s.summary}</p>
+            <span
+              className="col-start-3 row-start-1 text-2xl transition-transform duration-300 group-hover:translate-x-1.5 md:col-start-4"
+              aria-hidden="true"
+            >
+              →
             </span>
           </Link>
         </li>
@@ -338,7 +278,7 @@ export function SolutionsGrid({
               </>
             );
             const cls = cn(
-              "card-glow card-lift group flex h-full flex-col gap-5 rounded-[24px] border p-8",
+              "card-lift group flex h-full flex-col gap-5 rounded-[24px] border p-8",
               featured
                 ? "border-transparent [background:var(--access-bg)] text-white"
                 : "border-line bg-surface",
@@ -403,7 +343,7 @@ export function PartnerGrid({
               href={`/partners/${p.slug}`}
               title={p.description || p.name}
               className={cn(
-                "card-glow card-lift flex h-full rounded-2xl border border-line bg-surface",
+                "card-lift flex h-full rounded-2xl border border-line bg-surface",
                 detailed
                   ? "flex-col gap-4 p-6"
                   : "h-24 items-center justify-center px-5 text-center",
@@ -555,9 +495,7 @@ export function Contact({
     >
       <Container className="relative flex flex-wrap items-start gap-14 py-28">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
-          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">
-            {s.eyebrow}
-          </span>
+          <Eyebrow className="text-apply-eyebrow">{s.eyebrow}</Eyebrow>
           <h2
             id="contact-title"
             className="font-display text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance"
@@ -609,7 +547,7 @@ export function Contact({
               </>
             );
             const cls =
-              "card-glow flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur";
+              "flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur";
             return (
               <li key={it.label}>
                 {it.href ? (

@@ -8,9 +8,23 @@ export function Container({ className, ...props }: ComponentPropsWithoutRef<"div
   return <div className={cn("mx-auto w-full max-w-[1200px] px-6", className)} {...props} />;
 }
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+/** Pixel marker borrowed from the Launchpad mark: two antenna lights on a head. */
+export function PixelMark({ className }: { className?: string }) {
   return (
-    <span className={cn("font-mono text-[13px] tracking-[0.08em] uppercase text-primary-text", className)}>
+    <svg className={cn("shrink-0", className)} width="14" height="12" viewBox="0 0 7 6" aria-hidden="true" shapeRendering="crispEdges">
+      <rect x="0" y="0" width="2" height="2" fill="var(--accent)" />
+      <rect x="5" y="0" width="2" height="2" fill="var(--accent)" />
+      <rect x="0" y="2" width="7" height="4" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Small section label: pixel marker + plain text (no shouty mono caps). */
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  if (!children) return null;
+  return (
+    <span className={cn("inline-flex items-center gap-2.5 text-[15px] font-semibold text-primary-text", className)}>
+      <PixelMark />
       {children}
     </span>
   );

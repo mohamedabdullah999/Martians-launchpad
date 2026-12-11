@@ -106,9 +106,7 @@ const defs = {
       ta("text", "Intro text"),
       t("primaryCta", "Main button"),
       t("secondaryCta", "Second button"),
-      tg("showMissionCard", "Show the “Mission control” card"),
-      t("missionLabel", "Card label"),
-      t("missionNext", "Card last line"),
+      tg("showMissionCard", "Show the large robot illustration"),
     ],
     defaults: {
       visible: true,
@@ -119,8 +117,6 @@ const defs = {
       primaryCta: "Explore our solutions",
       secondaryCta: "Talk to us",
       showMissionCard: true,
-      missionLabel: "Mission control",
-      missionNext: "Next solution on the launch pad",
     },
   },
   "martians.about": {
@@ -220,14 +216,10 @@ const defs = {
       ta("text", "Intro text"),
       t("primaryCta", "Main button"),
       t("secondaryCta", "Second button"),
-      tg("showCard", "Show the “Your path” card"),
-      t("cardLabel", "Card label"),
-      t("cardChip", "Card badge"),
-      t("cardNote", "Card footnote"),
+      tg("showCard", "Show the large Launchpad illustration"),
     ],
     lists: [
       { name: "pillars", label: "Points under the buttons", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] },
-      { name: "path", label: "“Your path” card steps", itemLabel: "Step", titleField: "title", fixed: true, fields: [t("title", "Title"), t("note", "Note")] },
     ],
     defaults: {
       visible: true,
@@ -241,16 +233,7 @@ const defs = {
       primaryCta: "Start Your Journey",
       secondaryCta: "Explore Opportunities",
       showCard: true,
-      cardLabel: "Your path",
-      cardChip: "Step 3 of 4",
-      cardNote: "Illustrative example of a student journey",
       pillars: rows([{ text: "Learn practical skills" }, { text: "Get job-ready" }, { text: "Intern on real projects" }]),
-      path: rows([
-        { title: "Learn", note: "Program completed" },
-        { title: "Build Skills", note: "3 portfolio projects" },
-        { title: "Get Prepared", note: "Mock interview this week" },
-        { title: "Internship", note: "Real client projects at Martians" },
-      ]),
     },
   },
   "launchpad.how": {

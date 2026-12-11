@@ -19,7 +19,6 @@ import { Faq } from "@/components/launchpad/Faq";
 import { Apply } from "@/components/launchpad/Apply";
 import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
 import { SiteBackdrop } from "@/components/network/SiteBackdrop";
-import { CardGlow } from "@/components/ui/CardGlow";
 import { SkipLink } from "@/components/ui/SkipLink";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -89,7 +88,6 @@ export default async function LaunchpadPage() {
   return (
     <>
       <SkipLink />
-      <CardGlow />
       <SiteBackdrop />
       <Header
         name={launchpad.name}

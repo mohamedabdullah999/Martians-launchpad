@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/primitives";
 import { ApplicationForm } from "@/components/application-form/ApplicationForm";
 import { Container } from "@/components/ui/primitives";
 import { shown, type SectionData } from "@/lib/content/sections";
@@ -9,7 +10,7 @@ export function Apply({ fields, contact, s }: { fields: string[]; contact: strin
     <section id="apply" aria-labelledby="apply-title" className="bg-hero text-white">
       <Container className="relative flex flex-wrap items-start gap-14 py-28">
         <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-28">
-          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">{s.eyebrow}</span>
+          <Eyebrow className="text-apply-eyebrow">{s.eyebrow}</Eyebrow>
           <h2
             id="apply-title"
             className="font-display text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance"

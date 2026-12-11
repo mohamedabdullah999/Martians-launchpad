@@ -37,7 +37,7 @@ export function Programs({
           {programs.map((p, i) => (
             <li
               key={p.id}
-              className="card-in card-glow card-lift group flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
+              className="card-in card-lift group flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
             >
               <span
                 className={`absolute inset-x-0 top-0 h-1 transition-[height] duration-300 group-hover:h-1.5 ${i < programs.length / 2 ? "bg-primary" : "bg-accent"}`}
