@@ -289,7 +289,7 @@ summary::-webkit-details-marker {
   isolation: isolate;
   transition:
     border-color 0.35s ease,
-    translate 0.45s var(--spring),
+    scale 0.45s var(--spring),
     box-shadow 0.45s ease;
 }
 .card-lift::after {
@@ -310,7 +310,7 @@ summary::-webkit-details-marker {
 .card-lift:hover,
 .card-lift:focus-within {
   border-color: var(--card-hover-border);
-  translate: 0 -4px;
+  scale: 1.02;
   box-shadow: 0 22px 50px -18px var(--card-hover-shadow);
 }
 .card-lift:hover::after,
@@ -320,9 +320,35 @@ summary::-webkit-details-marker {
 }
 @media (prefers-reduced-motion: reduce) {
   .card-lift:hover,
-  .card-lift:focus-within { translate: none; }
+  .card-lift:focus-within { scale: none; }
   .card-lift::after { transition: opacity 0.2s ease; }
 }
+
+/* Idle float: cards hover in place like a small spaceship (slow bob and a
+   slight wobble). Uses the separate `translate`/`rotate` properties so it
+   runs on the compositor and never fights the scroll entrance (`transform`)
+   or the hover (`scale`). Each card gets its own timing so they don't move
+   together. Off with reduced motion. */
+@keyframes card-float {
+  0%   { translate: 0 0;     rotate: 0deg; }
+  20%  { translate: 0 -5px;  rotate: -0.35deg; }
+  40%  { translate: 0 -2px;  rotate: 0.2deg; }
+  60%  { translate: 0 -7px;  rotate: 0.4deg; }
+  80%  { translate: 0 -3px;  rotate: -0.15deg; }
+  100% { translate: 0 0;     rotate: 0deg; }
+}
+.card-lift {
+  --float-time: 6.5s;
+  --float-delay: 0s;
+  animation: card-float var(--float-time) ease-in-out var(--float-delay) infinite;
+}
+.card-lift:nth-child(4n + 2) { --float-time: 7.2s; --float-delay: -2.1s; }
+.card-lift:nth-child(4n + 3) { --float-time: 5.9s; --float-delay: -3.7s; }
+.card-lift:nth-child(4n + 4) { --float-time: 6.8s; --float-delay: -1.2s; }
+/* Cards wrapped in a list item: stagger by the item */
+li:nth-child(4n + 2) > .card-lift { --float-time: 7.2s; --float-delay: -2.1s; }
+li:nth-child(4n + 3) > .card-lift { --float-time: 5.9s; --float-delay: -3.7s; }
+li:nth-child(4n + 4) > .card-lift { --float-time: 6.8s; --float-delay: -1.2s; }
 
 /* Staggered entrance for grids of cards (scroll-driven, falls back to visible) */
 @keyframes card-in {
@@ -337,6 +363,16 @@ summary::-webkit-details-marker {
   }
   .card-in:nth-child(3n + 2) { animation-range: entry 15% entry 65%; }
   .card-in:nth-child(3n + 3) { animation-range: entry 25% entry 75%; }
+  /* Cards that also float: scroll entrance + idle float together */
+  .card-in.card-lift {
+    animation:
+      card-in linear both,
+      card-float var(--float-time) ease-in-out var(--float-delay) infinite;
+    animation-timeline: view(), auto;
+    animation-range: entry 5% entry 55%, normal;
+  }
+  .card-in.card-lift:nth-child(3n + 2) { animation-range: entry 15% entry 65%, normal; }
+  .card-in.card-lift:nth-child(3n + 3) { animation-range: entry 25% entry 75%, normal; }
 }
 
 /* FAQ answers open smoothly where the browser supports it */
