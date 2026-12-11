@@ -10,7 +10,9 @@ import { SectionEditor } from "@/components/admin/SectionEditor";
 
 export const metadata: Metadata = { title: "Edit section" };
 
-export default async function SectionPage({ params }: PageProps<"/admin/pages/[key]">) {
+export default async function SectionPage({
+  params,
+}: PageProps<"/admin/pages/[key]">) {
   if (!dbReady()) return <DbMissing />;
   const { key } = await params;
   if (!isSectionKey(key)) notFound();
@@ -20,26 +22,39 @@ export default async function SectionPage({ params }: PageProps<"/admin/pages/[k
 
   return (
     <>
-      <Link href="/admin/pages" className="text-sm font-semibold text-primary-text hover:underline">
+      <Link
+        href="/admin/pages"
+        className="text-sm font-semibold text-primary-text hover:underline"
+      >
         ← Pages
       </Link>
       <PageHeader
         title={`${def.label}`}
         text={
           <>
-            {page.label}.{" "}
-            {def.description ? `${def.description} ` : ""}
-            <Link href={page.href} target="_blank" className="font-semibold text-primary-text hover:underline">
+            {page.label}. {def.description ? `${def.description} ` : ""}
+            <Link
+              href={page.href}
+              target="_blank"
+              className="font-semibold text-primary-text hover:underline"
+            >
               View page ↗
             </Link>
           </>
         }
       />
       {/* key: reload the editor with fresh values after a reset */}
-      <SectionEditor key={saved ? "saved" : "default"} def={def} initial={value} />
+      <SectionEditor
+        key={saved ? "saved" : "default"}
+        def={def}
+        initial={value}
+      />
       {saved && (
         <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6 text-sm text-muted">
-          <DeleteButton onDelete={resetSection.bind(null, key)} label="Reset to default text" />
+          <DeleteButton
+            onDelete={resetSection.bind(null, key)}
+            label="Reset to default text"
+          />
           Puts back the original texts and shows the section again.
         </div>
       )}

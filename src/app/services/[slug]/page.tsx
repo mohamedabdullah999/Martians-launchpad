@@ -5,7 +5,12 @@ import { getSection, getService, getServices } from "@/lib/content/queries";
 import { MartiansShell } from "@/components/martians/Shell";
 import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import { Prose } from "@/components/martians/Prose";
-import { ArrowIcon, buttonStyles, cn, Container } from "@/components/ui/primitives";
+import {
+  ArrowIcon,
+  buttonStyles,
+  cn,
+  Container,
+} from "@/components/ui/primitives";
 
 const PLACEHOLDER = "_";
 
@@ -15,15 +20,27 @@ export async function generateStaticParams() {
   return slugs.length ? slugs : [{ slug: PLACEHOLDER }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/services/[slug]">): Promise<Metadata> {
   const s = await getService((await params).slug);
   if (!s) return {};
-  return { title: s.title, description: s.summary, alternates: { canonical: `/services/${s.slug}` } };
+  return {
+    title: s.title,
+    description: s.summary,
+    alternates: { canonical: `/services/${s.slug}` },
+  };
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+export default async function ServicePage({
+  params,
+}: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [service, all, pages] = await Promise.all([getService(slug), getServices(), getSection("martians.pages")]);
+  const [service, all, pages] = await Promise.all([
+    getService(slug),
+    getServices(),
+    getSection("martians.pages"),
+  ]);
   if (!service) notFound();
   const others = all.filter((s) => s.id !== service.id).slice(0, 3);
 
@@ -32,13 +49,20 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="relative overflow-hidden border-b border-line bg-hero text-white">
         <NetworkCanvas />
         <Container className="relative flex flex-col gap-6 pt-16 pb-20">
-          <Link href="/services" className="self-start text-sm font-semibold text-white/80 hover:text-white">
+          <Link
+            href="/services"
+            className="self-start text-sm font-semibold text-white/80 hover:text-white"
+          >
             ← All services
           </Link>
           <h1 className="max-w-[860px] font-serif text-[clamp(40px,5.6vw,76px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance">
             {service.title}
           </h1>
-          {service.summary && <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">{service.summary}</p>}
+          {service.summary && (
+            <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">
+              {service.summary}
+            </p>
+          )}
         </Container>
       </section>
 
@@ -49,7 +73,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-4 self-start rounded-[24px] border border-line bg-surface p-7 lg:sticky lg:top-28">
           <h2 className="text-2xl font-semibold">{pages.serviceBoxTitle}</h2>
           <p className="text-muted">{pages.serviceBoxText}</p>
-          <Link href="/#contact" className={cn(buttonStyles.primary, buttonStyles.sizeMd, "self-start")}>
+          <Link
+            href="/#contact"
+            className={cn(
+              buttonStyles.primary,
+              buttonStyles.sizeMd,
+              "self-start",
+            )}
+          >
             {pages.serviceBoxButton}
             <ArrowIcon />
           </Link>
@@ -62,7 +93,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <ul className="grid gap-5 md:grid-cols-3">
             {others.map((s) => (
               <li key={s.id}>
-                <Link href={`/services/${s.slug}`} className="card-lift group flex h-full flex-col gap-3 rounded-[20px] border border-line bg-surface p-6">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="card-lift card-bar group flex h-full flex-col gap-3 rounded-[20px] border border-line bg-surface p-6"
+                >
                   <span className="text-lg font-semibold">{s.title}</span>
                   <span className="text-sm text-muted">{s.summary}</span>
                 </Link>

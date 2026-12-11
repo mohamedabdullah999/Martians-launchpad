@@ -15,13 +15,21 @@ export async function generateStaticParams() {
   return slugs.length ? slugs : [{ slug: PLACEHOLDER }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/partners/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/partners/[slug]">): Promise<Metadata> {
   const p = await getPartner((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: p.description, alternates: { canonical: `/partners/${p.slug}` } };
+  return {
+    title: p.name,
+    description: p.description,
+    alternates: { canonical: `/partners/${p.slug}` },
+  };
 }
 
-export default async function PartnerPage({ params }: PageProps<"/partners/[slug]">) {
+export default async function PartnerPage({
+  params,
+}: PageProps<"/partners/[slug]">) {
   const { slug } = await params;
   const partner = await getPartner(slug);
   if (!partner) notFound();
@@ -31,21 +39,41 @@ export default async function PartnerPage({ params }: PageProps<"/partners/[slug
       <section className="relative overflow-hidden border-b border-line bg-hero text-white">
         <NetworkCanvas />
         <Container className="relative flex flex-col gap-6 pt-16 pb-20">
-          <Link href="/partners" className="self-start text-sm font-semibold text-white/80 hover:text-white">
+          <Link
+            href="/partners"
+            className="self-start text-sm font-semibold text-white/80 hover:text-white"
+          >
             ← All partners
           </Link>
           {partner.logoUrl && (
             <span className="flex h-24 w-48 items-center justify-center rounded-2xl bg-white p-4">
               {/* eslint-disable-next-line @next/next/no-img-element -- admin-provided logo URL */}
-              <img src={partner.logoUrl} alt={`${partner.name} logo`} className="max-h-full max-w-full object-contain" />
+              <img
+                src={partner.logoUrl}
+                alt={`${partner.name} logo`}
+                className="max-h-full max-w-full object-contain"
+              />
             </span>
           )}
           <h1 className="font-serif text-[clamp(40px,5.6vw,76px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance">
             {partner.name}
           </h1>
-          {partner.description && <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">{partner.description}</p>}
+          {partner.description && (
+            <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">
+              {partner.description}
+            </p>
+          )}
           {partner.websiteUrl && (
-            <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonStyles.outlineLight, buttonStyles.sizeMd, "self-start")}>
+            <a
+              href={partner.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonStyles.outlineLight,
+                buttonStyles.sizeMd,
+                "self-start",
+              )}
+            >
               Visit website ↗
             </a>
           )}

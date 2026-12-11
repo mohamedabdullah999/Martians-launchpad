@@ -36,7 +36,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           </Link>
           <ThemeToggle className="border-line-strong hover:bg-track" />
         </div>
-        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto md:flex-col">
+        <nav
+          aria-label="Admin"
+          className="flex gap-1 overflow-x-auto md:flex-col"
+        >
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -48,17 +51,27 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto hidden flex-col gap-2 md:flex">
-          <Link href="/" target="_blank" className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-primary-text hover:bg-bg-alt">
+          <Link
+            href="/"
+            target="_blank"
+            className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-primary-text hover:bg-bg-alt"
+          >
             View site ↗
           </Link>
           <form action={logout}>
-            <button type="submit" className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-muted hover:bg-bg-alt hover:text-text">
+            <button
+              type="submit"
+              className="w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-muted hover:bg-bg-alt hover:text-text"
+            >
               Log out
             </button>
           </form>
         </div>
       </aside>
-      <main id="main" className="flex min-w-0 flex-1 flex-col gap-8 p-5 md:p-10">
+      <main
+        id="main"
+        className="flex min-w-0 flex-1 flex-col gap-8 p-5 md:p-10"
+      >
         <Suspense fallback={<p className="text-muted">Loading…</p>}>
           <Guard>{children}</Guard>
         </Suspense>

@@ -105,7 +105,7 @@ export default async function SolutionPage({
               {features.map((f) => (
                 <li
                   key={f.id}
-                  className="card-in card-lift flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-7"
+                  className="card-in card-lift card-bar flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-7"
                 >
                   <h3 className="text-xl font-semibold">{f.title}</h3>
                   <p className="leading-relaxed text-muted">{f.text}</p>

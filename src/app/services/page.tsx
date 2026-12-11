@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const [services, pages, sec] = await Promise.all([getServices(), getSection("martians.pages"), getSection("martians.services")]);
+  const [services, pages, sec] = await Promise.all([
+    getServices(),
+    getSection("martians.pages"),
+    getSection("martians.services"),
+  ]);
   return (
     <MartiansShell>
       <PageHero eyebrow={sec.eyebrow} title={pages.servicesTitle} />

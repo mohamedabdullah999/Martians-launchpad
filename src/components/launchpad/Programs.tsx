@@ -34,15 +34,11 @@ export function Programs({
         </div>
 
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-6">
-          {programs.map((p, i) => (
+          {programs.map((p) => (
             <li
               key={p.id}
-              className="card-in card-lift group flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
+              className="card-in card-lift card-bar group flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
             >
-              <span
-                className={`absolute inset-x-0 top-0 h-1 transition-[height] duration-300 group-hover:h-1.5 ${i < programs.length / 2 ? "bg-primary" : "bg-accent"}`}
-                aria-hidden="true"
-              />
               <div className="flex items-center justify-between gap-3">
                 <span
                   className="flex size-11 items-center justify-center rounded-xl bg-chip font-mono text-sm font-medium text-chip-text transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"

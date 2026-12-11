@@ -46,15 +46,24 @@ export default async function Home() {
   };
 
   return (
-    <MartiansShell starsFrom={sec["martians.contact"].visible ? "contact" : "site-footer"}>
+    <MartiansShell
+      starsFrom={sec["martians.contact"].visible ? "contact" : "site-footer"}
+    >
       <MartiansHero s={sec["martians.hero"]} />
       <About s={sec["martians.about"]} />
       <Services services={services} s={sec["martians.services"]} />
       <SolutionsGrid solutions={solutions} s={sec["martians.solutions"]} />
-      <PartnersSection partners={partners} email={site.email} s={sec["martians.partners"]} />
+      <PartnersSection
+        partners={partners}
+        email={site.email}
+        s={sec["martians.partners"]}
+      />
       <MediaHighlights posts={media} s={sec["martians.media"]} />
       <Contact site={site} s={sec["martians.contact"]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </MartiansShell>
   );
 }

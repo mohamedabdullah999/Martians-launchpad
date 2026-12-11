@@ -1,8 +1,20 @@
-import { ImageInput, Select, Text, TextArea, Toggle } from "@/components/admin/forms";
+import {
+  ImageInput,
+  Select,
+  Text,
+  TextArea,
+  Toggle,
+} from "@/components/admin/forms";
 import { Grid } from "@/components/admin/layout";
 import type { SolutionRow } from "@/lib/db/schema";
 
-export function SolutionFields({ s, uploads }: { s?: SolutionRow; uploads: boolean }) {
+export function SolutionFields({
+  s,
+  uploads,
+}: {
+  s?: SolutionRow;
+  uploads: boolean;
+}) {
   return (
     <>
       {s && <input type="hidden" name="id" value={s.id} />}
@@ -26,13 +38,31 @@ export function SolutionFields({ s, uploads }: { s?: SolutionRow; uploads: boole
           ]}
         />
       </Grid>
-      <TextArea label="Short description" name="summary" defaultValue={s?.summary} />
-      <ImageInput label="Logo" name="logoUrl" defaultValue={s?.logoUrl} uploads={uploads} />
+      <TextArea
+        label="Short description"
+        name="summary"
+        defaultValue={s?.summary}
+      />
+      <ImageInput
+        label="Logo"
+        name="logoUrl"
+        defaultValue={s?.logoUrl}
+        uploads={uploads}
+      />
       <div className="flex flex-wrap items-end gap-6">
         <div className="w-32">
-          <Text label="Order" name="sort" type="number" defaultValue={s?.sort ?? 0} />
+          <Text
+            label="Order"
+            name="sort"
+            type="number"
+            defaultValue={s?.sort ?? 0}
+          />
         </div>
-        <Toggle label="Show on site" name="published" defaultChecked={s?.published ?? true} />
+        <Toggle
+          label="Show on site"
+          name="published"
+          defaultChecked={s?.published ?? true}
+        />
       </div>
     </>
   );

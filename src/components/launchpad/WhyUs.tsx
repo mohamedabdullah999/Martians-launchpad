@@ -39,19 +39,16 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
 
         {cards.length > 0 && (
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-            {cards.map((card, i) => (
+            {cards.map((card) => (
               <li
                 key={card.index}
-                className="card-in card-lift group relative flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
+                className="card-in card-lift card-bar group relative flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
               >
-                {/* Same top bar as the program cards: blue, then orange for the last */}
-                <span
-                  className={`absolute inset-x-0 top-0 h-1 transition-[height] duration-300 group-hover:h-1.5 ${i < cards.length - 1 ? "bg-primary" : "bg-accent"}`}
-                  aria-hidden="true"
-                />
                 <CardIcon index={card.index} />
                 <h3 className="text-[22px] font-semibold">{card.title}</h3>
-                <p className="text-[15px] leading-relaxed text-muted">{card.text}</p>
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {card.text}
+                </p>
               </li>
             ))}
           </ul>

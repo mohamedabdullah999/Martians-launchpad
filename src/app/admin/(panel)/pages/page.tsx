@@ -33,12 +33,20 @@ export default async function PagesAdmin() {
       {(Object.keys(pages) as PageKey[]).map((page) => (
         <Panel key={page} title={pages[page].label}>
           <div className="-mt-2 flex flex-wrap items-center gap-3 text-sm">
-            <Link href={pages[page].href} target="_blank" className="font-semibold text-primary-text hover:underline">
+            <Link
+              href={pages[page].href}
+              target="_blank"
+              className="font-semibold text-primary-text hover:underline"
+            >
               View page ↗
             </Link>
             <span className="text-muted">Lists edited elsewhere:</span>
             {managed[page].map((m) => (
-              <Link key={m.href} href={m.href} className="font-semibold text-primary-text hover:underline">
+              <Link
+                key={m.href}
+                href={m.href}
+                className="font-semibold text-primary-text hover:underline"
+              >
                 {m.label}
               </Link>
             ))}
@@ -51,14 +59,31 @@ export default async function PagesAdmin() {
                 const edited = states.has(d.key);
                 return (
                   <li key={d.key}>
-                    <Link href={`/admin/pages/${d.key}`} className="flex min-h-14 items-center justify-between gap-4 py-3 hover:text-primary-text">
+                    <Link
+                      href={`/admin/pages/${d.key}`}
+                      className="flex min-h-14 items-center justify-between gap-4 py-3 hover:text-primary-text"
+                    >
                       <span className="flex flex-col">
                         <span className="font-semibold">{d.label}</span>
-                        {d.description && <span className="text-sm text-muted">{d.description}</span>}
+                        {d.description && (
+                          <span className="text-sm text-muted">
+                            {d.description}
+                          </span>
+                        )}
                       </span>
                       <span className="flex shrink-0 items-center gap-2 text-xs font-semibold">
-                        {!edited && <span className="rounded-full border border-line-strong px-2.5 py-1 text-muted">Default</span>}
-                        <span className={visible ? "rounded-full bg-success/15 px-2.5 py-1 text-success" : "rounded-full bg-error/10 px-2.5 py-1 text-error"}>
+                        {!edited && (
+                          <span className="rounded-full border border-line-strong px-2.5 py-1 text-muted">
+                            Default
+                          </span>
+                        )}
+                        <span
+                          className={
+                            visible
+                              ? "rounded-full bg-success/15 px-2.5 py-1 text-success"
+                              : "rounded-full bg-error/10 px-2.5 py-1 text-error"
+                          }
+                        >
                           {visible ? "Shown" : "Hidden"}
                         </span>
                         <span className="text-primary-text">Edit →</span>

@@ -31,7 +31,7 @@ export function embedUrl(url: string): string | null {
 export function MediaCard({ post }: { post: MediaPost }) {
   const embed = post.kind === "video" ? embedUrl(post.mediaUrl) : null;
   return (
-    <article className="card-in card-lift flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+    <article className="card-in card-lift card-bar flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
       {post.kind === "image" && post.mediaUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs from any host
         <img

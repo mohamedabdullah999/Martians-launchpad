@@ -25,7 +25,10 @@ export function StatusSelect({ id, value }: { id: string; value: string }) {
         setCurrent(next);
         start(() => setApplicationStatus(id, next));
       }}
-      className={cn("rounded-full border-0 px-3 py-1.5 text-sm font-semibold capitalize", tone[current])}
+      className={cn(
+        "rounded-full border-0 px-3 py-1.5 text-sm font-semibold capitalize",
+        tone[current],
+      )}
     >
       {options.map((o) => (
         <option key={o} value={o}>

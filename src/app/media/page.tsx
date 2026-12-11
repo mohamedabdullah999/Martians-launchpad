@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function MediaPage() {
-  const [posts, pages, sec] = await Promise.all([getMediaPosts(), getSection("martians.pages"), getSection("martians.media")]);
+  const [posts, pages, sec] = await Promise.all([
+    getMediaPosts(),
+    getSection("martians.pages"),
+    getSection("martians.media"),
+  ]);
   return (
     <MartiansShell>
       <PageHero eyebrow={sec.eyebrow} title={pages.mediaTitle} />

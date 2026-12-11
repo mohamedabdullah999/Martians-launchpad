@@ -34,7 +34,11 @@ export const metadata: Metadata = {
     siteName: martians.name,
     locale: "en_EG",
   },
-  twitter: { card: "summary_large_image", title, description: martians.description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: martians.description,
+  },
 };
 
 export const viewport: Viewport = {

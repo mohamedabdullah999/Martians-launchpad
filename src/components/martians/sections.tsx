@@ -107,13 +107,15 @@ export function About({ s }: { s: SectionData<"martians.about"> }) {
             {missions.map((m, i) => (
               <li
                 key={i}
-                className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
+                className="card-in card-lift card-bar group relative flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-7"
               >
-                <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <MissionIcon index={i} />
                 </span>
-                <h3 className="text-2xl font-semibold">{m.title}</h3>
-                <p className="leading-relaxed text-muted">{m.text}</p>
+                <h3 className="text-[22px] font-semibold">{m.title}</h3>
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {m.text}
+                </p>
               </li>
             ))}
           </ul>
@@ -292,7 +294,7 @@ export function SolutionsGrid({
               </>
             );
             const cls = cn(
-              "card-lift group flex h-full flex-col gap-5 rounded-[24px] border p-8",
+              "card-lift card-bar group flex h-full flex-col gap-5 rounded-[24px] border p-8",
               featured
                 ? "border-transparent [background:var(--access-bg)] text-white"
                 : "border-line bg-surface",
@@ -357,7 +359,7 @@ export function PartnerGrid({
               href={`/partners/${p.slug}`}
               title={p.description || p.name}
               className={cn(
-                "card-lift flex h-full rounded-2xl border border-line bg-surface",
+                "card-lift card-bar flex h-full rounded-2xl border border-line bg-surface",
                 detailed
                   ? "flex-col gap-4 p-6"
                   : "h-24 items-center justify-center px-5 text-center",
@@ -559,17 +561,11 @@ export function Contact({
               </>
             );
             const cls =
-              "card-lift flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur";
+              "card-lift card-bar flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur";
             return (
               <li key={it.label}>
                 {it.href ? (
-                  <a
-                    href={it.href}
-                    className={cn(
-                      cls,
-                      
-                    )}
-                  >
+                  <a href={it.href} className={cn(cls)}>
                     {body}
                   </a>
                 ) : (

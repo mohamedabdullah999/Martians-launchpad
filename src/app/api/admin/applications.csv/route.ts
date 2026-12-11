@@ -22,7 +22,12 @@ const columns = [
 
 function cell(value: unknown): string {
   if (value === null || value === undefined) return "";
-  let s = value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join("; ") : String(value);
+  let s =
+    value instanceof Date
+      ? value.toISOString()
+      : Array.isArray(value)
+        ? value.join("; ")
+        : String(value);
   // Stop spreadsheet formula injection.
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -31,12 +36,16 @@ function cell(value: unknown): string {
 /** Protected by src/proxy.ts (admin session). ?solution=<slug>, default launchpad. */
 export async function GET(request: NextRequest) {
   await connection();
-  const solution = (request.nextUrl.searchParams.get("solution") ?? "launchpad").replace(/[^a-z0-9-]/g, "");
+  const solution = (
+    request.nextUrl.searchParams.get("solution") ?? "launchpad"
+  ).replace(/[^a-z0-9-]/g, "");
   const rows = await listApplications(solution);
-  if (rows === null) return new Response("Database not configured", { status: 503 });
+  if (rows === null)
+    return new Response("Database not configured", { status: 503 });
 
   const lines = [columns.map(([, label]) => label).join(",")];
-  for (const r of rows) lines.push(columns.map(([key]) => cell(r[key])).join(","));
+  for (const r of rows)
+    lines.push(columns.map(([key]) => cell(r[key])).join(","));
 
   // BOM so Excel opens Arabic names correctly.
   return new Response("﻿" + lines.join("\r\n"), {
