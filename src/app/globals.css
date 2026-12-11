@@ -44,11 +44,11 @@
   --badge-bg: rgba(255, 255, 255, 0.14);
   --badge-line: rgba(255, 255, 255, 0.28);
   --path-bg: rgba(255, 255, 255, 0.96);
-  --readiness-bg: linear-gradient(150deg, #262092 0%, #2f1b72 55%, #3d1a63 100%); /* deep space blue easing into purple */
+  --readiness-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%); /* same tone as the robot chips: Deep Space 30% on Ink (#1B1E4A) */
   --readiness-check: var(--accent);
   --readiness-fill: var(--accent);
   --avatar-bg: var(--primary);
-  --access-bg: linear-gradient(150deg, #262092 0%, #2f1b72 55%, #3d1a63 100%);
+  --access-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
   --access-icon: var(--accent);
   --apply-bg: var(--hero-bg);
   --apply-eyebrow: rgba(255, 255, 255, 0.88);
@@ -89,11 +89,11 @@
   --badge-bg: rgba(255, 255, 255, 0.06);
   --badge-line: rgba(255, 255, 255, 0.16);
   --path-bg: rgba(21, 25, 34, 0.9);
-  --readiness-bg: linear-gradient(150deg, #262092 0%, #2f1b72 55%, #3d1a63 100%);
+  --readiness-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
   --readiness-check: #ffffff;
   --readiness-fill: var(--accent);
   --avatar-bg: rgba(255, 255, 255, 0.18);
-  --access-bg: linear-gradient(150deg, #262092 0%, #2f1b72 55%, #3d1a63 100%);
+  --access-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
   --access-icon: #ffffff;
   --apply-bg: var(--hero-bg);
   --apply-eyebrow: rgba(255, 255, 255, 0.88);
