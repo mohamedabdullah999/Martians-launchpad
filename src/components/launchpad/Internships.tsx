@@ -44,9 +44,6 @@ export function Internships({
                     aria-hidden="true"
                   >
                     <JourneyBot stage={step.stage} size={38} />
-                    <span className="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-bg font-mono text-[11px] text-muted ring-1 ring-line">
-                      {i + 1}
-                    </span>
                   </span>
                   <div className="pt-0.5">
                     <p className="text-[17px] font-semibold">{step.title}</p>

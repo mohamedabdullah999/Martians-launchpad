@@ -85,8 +85,8 @@ export function Hero({ s }: { s: SectionData<"launchpad.hero"> }) {
           {pillars.length > 0 && (
             <ul className="hero-fade flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-3 text-[15px] font-medium">
               {pillars.map((p, i) => (
-                <li key={i} className="flex items-baseline gap-2">
-                  <span className="font-mono text-xs opacity-75">0{i + 1}</span>
+                <li key={i} className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                   {p.text}
                 </li>
               ))}

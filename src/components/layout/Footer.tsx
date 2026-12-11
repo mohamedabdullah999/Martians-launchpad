@@ -91,7 +91,7 @@ export async function Footer({ name, tagline, links }: { name?: string; tagline:
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-[13px]">
           <span>
-            © <CopyrightYear /> {site.companyName}. All rights reserved.
+            © {site.copyrightYear || <CopyrightYear />} {site.companyName}. All rights reserved.
           </span>
           <Link href="/privacy" className="hover:text-white">
             Privacy Policy

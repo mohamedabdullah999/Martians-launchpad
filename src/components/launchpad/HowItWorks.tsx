@@ -69,12 +69,6 @@ export function HowItWorks({ s }: { s: SectionData<"launchpad.how"> }) {
                 >
                   <JourneyBot stage={stage.stage} size={64} />
                 </span>
-                <span
-                  className="font-mono text-[13px] text-muted"
-                  aria-hidden="true"
-                >
-                  0{stage.stage}
-                </span>
                 <h3 className="font-display text-2xl font-bold">
                   <span className="sr-only">Stage {stage.stage}: </span>
                   {stage.title}

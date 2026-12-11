@@ -18,6 +18,7 @@ export default async function SettingsPage() {
           <Grid>
             <Text label="Company name" name="companyName" defaultValue={s.companyName} required />
             <Text label="Tagline (footer)" name="tagline" defaultValue={s.tagline} />
+            <Text label="Copyright year (footer)" name="copyrightYear" defaultValue={s.copyrightYear} hint="Empty = current year." />
           </Grid>
         </Panel>
         <Panel title="Contact">
