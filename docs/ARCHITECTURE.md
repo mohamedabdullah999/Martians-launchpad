@@ -197,6 +197,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | Martians home hero title smaller (`clamp(36px, 4.2vw, 60px)`) so it sits on two bold lines on desktop. |
 | 2026-12-05 | Launchpad landing page, application form, Neon DB, Basic Auth admin |
 | 2026-12-08 | New identity colours (Deep Space #2A2FBF, Mars Orange #FF5A1F), robot journey steps, card animations |
 | 2026-12-10 | Services and partners get their own pages (`/services/<slug>`, `/partners/<slug>`) and index pages. Migration `0002_detail_pages.sql` adds `slug`, `details`, `featured` (+ `image_url` for services). Admin: page address, full details, cover image, and a **Show on home page** toggle next to **Show on site**. Slugs auto-generate from the title (random for non-Latin titles). |

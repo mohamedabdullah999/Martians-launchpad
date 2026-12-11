@@ -16,7 +16,7 @@ export function MartiansHero({ site, solutions }: { site: SiteSettings; solution
             <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
             {site.heroEyebrow}
           </span>
-          <h1 className="font-display text-[clamp(44px,6.6vw,92px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">
+          <h1 className="font-display text-[clamp(36px,4.2vw,60px)] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance">
             <span className="hero-learn block">{site.heroTitle}</span>
             <span className="hero-earn block text-accent">{site.heroHighlight}</span>
           </h1>
