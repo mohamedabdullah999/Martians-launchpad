@@ -4,9 +4,11 @@ import { ArrowIcon, buttonStyles, cn, Container, Eyebrow, SectionTitle } from "@
 import { Icon } from "@/components/ui/Icon";
 import { JourneyBot } from "@/components/ui/JourneyBot";
 import type { MediaPost, Partner, Service, SiteSettings, Solution } from "@/lib/content/types";
+import { shown, type SectionData } from "@/lib/content/sections";
 import { MediaCard } from "./MediaCard";
 
-export function MartiansHero({ site, solutions }: { site: SiteSettings; solutions: Solution[] }) {
+export function MartiansHero({ s, solutions }: { s: SectionData<"martians.hero">; solutions: Solution[] }) {
+  if (!s.visible) return null;
   return (
     <section id="top" className="relative overflow-hidden border-b border-line bg-hero text-white">
       <NetworkCanvas />
@@ -14,29 +16,30 @@ export function MartiansHero({ site, solutions }: { site: SiteSettings; solution
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
           <span className="hero-fade inline-flex items-center gap-2.5 self-start rounded-full border border-badge-line bg-badge px-3.5 py-2 text-sm font-medium">
             <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-            {site.heroEyebrow}
+            {s.eyebrow}
           </span>
           <h1 className="font-display text-[clamp(36px,4.2vw,60px)] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance">
-            <span className="hero-learn block">{site.heroTitle}</span>
-            <span className="hero-earn block text-accent">{site.heroHighlight}</span>
+            <span className="hero-learn block">{s.title}</span>
+            <span className="hero-earn block text-accent">{s.highlight}</span>
           </h1>
-          <p className="hero-fade max-w-[580px] text-[19px] leading-relaxed text-white/95">{site.heroText}</p>
+          <p className="hero-fade max-w-[580px] text-[19px] leading-relaxed text-white/95">{s.text}</p>
           <div className="hero-fade flex flex-wrap gap-3.5">
             <a href="#solutions" className={cn(buttonStyles.primary, buttonStyles.sizeLg, "font-bold")}>
-              Explore our solutions
+              {s.primaryCta}
               <ArrowIcon />
             </a>
             <a href="#contact" className={cn(buttonStyles.outlineLight, buttonStyles.sizeLg)}>
-              Talk to us
+              {s.secondaryCta}
             </a>
           </div>
         </div>
 
         {/* Mission board: the solutions Martians runs today */}
+        {s.showMissionCard && (
         <div className="float-slow hidden max-w-[380px] flex-[1_1_320px] md:block">
           <div className="hero-fade card-glow flex flex-col gap-4 rounded-3xl border border-line bg-path p-7 text-text shadow-[0_30px_60px_rgba(0,0,0,0.3)] backdrop-blur">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">Mission control</span>
+              <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">{s.missionLabel}</span>
               <span className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold text-chip-text">
                 {solutions.filter((s) => s.status === "live").length} live
               </span>
@@ -62,42 +65,45 @@ export function MartiansHero({ site, solutions }: { site: SiteSettings; solution
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-chip">
                   <JourneyBot stage={1} size={40} state="upcoming" />
                 </span>
-                <span className="text-[13px]">Next solution on the launch pad</span>
+                <span className="text-[13px]">{s.missionNext}</span>
               </li>
             </ul>
           </div>
         </div>
+        )}
       </Container>
     </section>
   );
 }
 
-export function About({ site }: { site: SiteSettings }) {
-  const missions = [
-    { icon: "code", title: "Build", text: "Software and IT solutions for companies, delivered by a hands-on team." },
-    { icon: "rocket", title: "Grow", text: "Solutions like Launchpad that train new talent on our real client work." },
-  ];
+const missionIcons = ["code", "rocket", "users", "chart"];
+
+export function About({ s }: { s: SectionData<"martians.about"> }) {
+  if (!s.visible) return null;
+  const missions = shown(s.missions);
   return (
     <section id="about" aria-labelledby="about-title">
       <Container className="flex flex-wrap items-start gap-14 py-28">
         <div className="reveal flex min-w-0 flex-[1_1_420px] flex-col gap-5">
-          <Eyebrow>About {site.companyName}</Eyebrow>
+          <Eyebrow>{s.eyebrow}</Eyebrow>
           <SectionTitle>
-            <span id="about-title">{site.aboutTitle}</span>
+            <span id="about-title">{s.title}</span>
           </SectionTitle>
-          <p className="max-w-[560px] text-[17px] leading-relaxed whitespace-pre-line text-muted">{site.aboutText}</p>
+          <p className="max-w-[560px] text-[17px] leading-relaxed whitespace-pre-line text-muted">{s.text}</p>
         </div>
-        <ul className="grid min-w-0 flex-[1_1_420px] gap-5 sm:grid-cols-2">
-          {missions.map((m) => (
-            <li key={m.title} className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-7">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-rotate-6">
-                <Icon name={m.icon} />
-              </span>
-              <h3 className="font-display text-2xl font-bold">{m.title}</h3>
-              <p className="leading-relaxed text-muted">{m.text}</p>
-            </li>
-          ))}
-        </ul>
+        {missions.length > 0 && (
+          <ul className="grid min-w-0 flex-[1_1_420px] gap-5 sm:grid-cols-2">
+            {missions.map((m, i) => (
+              <li key={i} className="card-in card-glow card-lift group flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-7">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-rotate-6">
+                  <Icon name={missionIcons[i % missionIcons.length]} />
+                </span>
+                <h3 className="font-display text-2xl font-bold">{m.title}</h3>
+                <p className="leading-relaxed text-muted">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </Container>
     </section>
   );
@@ -131,22 +137,22 @@ export function ServiceCards({ services }: { services: Service[] }) {
 }
 
 /** Home page: only the services the admin marked "Show on home page". */
-export function Services({ services }: { services: Service[] }) {
-  const featured = services.filter((s) => s.featured);
-  if (featured.length === 0) return null;
+export function Services({ services, s }: { services: Service[]; s: SectionData<"martians.services"> }) {
+  const featured = services.filter((x) => x.featured);
+  if (!s.visible || featured.length === 0) return null;
   return (
     <section id="services" aria-labelledby="services-title" className="bg-section-alt">
       <Container className="flex flex-col gap-12 py-28">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[720px] flex-col gap-4">
-            <Eyebrow>Services</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <SectionTitle>
-              <span id="services-title">What we do for companies</span>
+              <span id="services-title">{s.title}</span>
             </SectionTitle>
           </div>
           {services.length > featured.length && (
             <Link href="/services" className="font-semibold text-primary-text hover:underline">
-              All services →
+              {s.allLabel}
             </Link>
           )}
         </div>
@@ -156,17 +162,19 @@ export function Services({ services }: { services: Service[] }) {
   );
 }
 
-export function SolutionsGrid({ solutions, heading = true }: { solutions: Solution[]; heading?: boolean }) {
+export function SolutionsGrid({ solutions, s }: { solutions: Solution[]; s?: SectionData<"martians.solutions"> }) {
+  if (s && !s.visible) return null;
+  const heading = Boolean(s);
   return (
     <section id="solutions" aria-labelledby="solutions-title">
       <Container className={cn("flex flex-col gap-12", heading ? "py-28" : "pb-28")}>
-        {heading && (
+        {s && (
           <div className="reveal flex max-w-[720px] flex-col gap-4">
-            <Eyebrow>Solutions</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <SectionTitle>
-              <span id="solutions-title">Products we run under the Martians name</span>
+              <span id="solutions-title">{s.title}</span>
             </SectionTitle>
-            <p className="text-[17px] leading-relaxed text-muted">Each solution has its own page on this site.</p>
+            {s.text && <p className="text-[17px] leading-relaxed text-muted">{s.text}</p>}
           </div>
         )}
         <ul className="grid gap-6 md:grid-cols-2">
@@ -230,11 +238,19 @@ export function SolutionsGrid({ solutions, heading = true }: { solutions: Soluti
   );
 }
 
-export function PartnerGrid({ partners, detailed = false }: { partners: Partner[]; detailed?: boolean }) {
+export function PartnerGrid({
+  partners,
+  detailed = false,
+  emptyText = "Our first partner companies will appear here soon.",
+}: {
+  partners: Partner[];
+  detailed?: boolean;
+  emptyText?: string;
+}) {
   if (partners.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-muted">
-        Our first partner companies will appear here soon.
+        {emptyText}
       </p>
     );
   }
@@ -276,16 +292,17 @@ export function PartnerGrid({ partners, detailed = false }: { partners: Partner[
 }
 
 /** Home page: only the partners the admin marked "Show on home page". */
-export function PartnersSection({ partners, email }: { partners: Partner[]; email: string }) {
+export function PartnersSection({ partners, email, s }: { partners: Partner[]; email: string; s: SectionData<"martians.partners"> }) {
+  if (!s.visible) return null;
   const featured = partners.filter((p) => p.featured);
   return (
     <section id="partners" aria-labelledby="partners-title" className="bg-section-alt">
       <Container className="flex flex-col gap-10 py-24">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[640px] flex-col gap-4">
-            <Eyebrow>Partners</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <SectionTitle>
-              <span id="partners-title">Companies we work with</span>
+              <span id="partners-title">{s.title}</span>
             </SectionTitle>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -294,31 +311,33 @@ export function PartnersSection({ partners, email }: { partners: Partner[]; emai
                 All partners →
               </Link>
             )}
-            <a href={`mailto:${email}?subject=Partnership`} className={cn(buttonStyles.ghost, buttonStyles.sizeMd)}>
-              Become a partner
-            </a>
+            {s.showBecome && (
+              <a href={`mailto:${email}?subject=Partnership`} className={cn(buttonStyles.ghost, buttonStyles.sizeMd)}>
+                {s.becomeLabel}
+              </a>
+            )}
           </div>
         </div>
-        <PartnerGrid partners={featured} />
+        <PartnerGrid partners={featured} emptyText={s.emptyText} />
       </Container>
     </section>
   );
 }
 
-export function MediaHighlights({ posts }: { posts: MediaPost[] }) {
-  if (posts.length === 0) return null;
+export function MediaHighlights({ posts, s }: { posts: MediaPost[]; s: SectionData<"martians.media"> }) {
+  if (!s.visible || posts.length === 0) return null;
   return (
     <section id="media" aria-labelledby="media-title">
       <Container className="flex flex-col gap-12 py-28">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[640px] flex-col gap-4">
-            <Eyebrow>Media</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <SectionTitle>
-              <span id="media-title">Latest from Martians</span>
+              <span id="media-title">{s.title}</span>
             </SectionTitle>
           </div>
           <Link href="/media" className="font-semibold text-primary-text hover:underline">
-            See all media →
+            {s.allLabel}
           </Link>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -331,7 +350,8 @@ export function MediaHighlights({ posts }: { posts: MediaPost[] }) {
   );
 }
 
-export function Contact({ site }: { site: SiteSettings }) {
+export function Contact({ site, s }: { site: SiteSettings; s: SectionData<"martians.contact"> }) {
+  if (!s.visible) return null;
   const wa = site.whatsapp.replace(/\D/g, "");
   const items = [
     { icon: "phone", label: "Phone", value: site.phone, href: site.phone.startsWith("[") ? "" : `tel:${site.phone}` },
@@ -342,21 +362,21 @@ export function Contact({ site }: { site: SiteSettings }) {
     <section id="contact" aria-labelledby="contact-title" className="bg-hero text-white">
       <Container className="relative flex flex-wrap items-start gap-14 py-28">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
-          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">Contact</span>
+          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">{s.eyebrow}</span>
           <h2 id="contact-title" className="font-display text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance">
-            {site.contactTitle}
+            {s.title}
           </h2>
-          <p className="text-lg leading-relaxed text-apply-muted">{site.contactText}</p>
+          <p className="text-lg leading-relaxed text-apply-muted">{s.text}</p>
           <div className="flex flex-wrap gap-3.5">
             {!site.email.startsWith("[") && (
               <a href={`mailto:${site.email}`} className={cn(buttonStyles.primary, buttonStyles.sizeLg, "font-bold")}>
-                Email us
+                {s.emailLabel}
                 <ArrowIcon />
               </a>
             )}
             {wa && (
               <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={cn(buttonStyles.outlineLight, buttonStyles.sizeLg)}>
-                WhatsApp
+                {s.whatsappLabel}
               </a>
             )}
           </div>

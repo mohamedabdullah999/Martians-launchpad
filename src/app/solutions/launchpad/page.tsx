@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { launchpad, siteUrl } from "@/config/brand";
 import { nav } from "@/content/launchpad";
-import { getLaunchpadFaqs, getLaunchpadPrograms, getSiteSettings, getSolution } from "@/lib/content/queries";
+import {
+  getLaunchpadFaqs,
+  getLaunchpadPrograms,
+  getSections,
+  getSiteSettings,
+  getSolution,
+} from "@/lib/content/queries";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/launchpad/Hero";
@@ -29,7 +35,41 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LaunchpadPage() {
-  const [programs, faqs, site] = await Promise.all([getLaunchpadPrograms(), getLaunchpadFaqs(), getSiteSettings()]);
+  const [programs, faqs, site, sec] = await Promise.all([
+    getLaunchpadPrograms(),
+    getLaunchpadFaqs(),
+    getSiteSettings(),
+    getSections([
+      "launchpad.hero",
+      "launchpad.how",
+      "launchpad.programs",
+      "launchpad.internships",
+      "launchpad.why",
+      "launchpad.faq",
+      "launchpad.apply",
+      "launchpad.footer",
+      "launchpad.header",
+    ]),
+  ]);
+  // Menu links only for sections that are shown.
+  const hidden = new Set(
+    [
+      !sec["launchpad.how"].visible && "#how",
+      !sec["launchpad.programs"].visible && "#programs",
+      !sec["launchpad.internships"].visible && "#internships",
+      (!sec["launchpad.faq"].visible || faqs.length === 0) && "#faq",
+    ].filter(Boolean),
+  );
+  const head = sec["launchpad.header"];
+  const links = nav
+    .map((l, i) => ({
+      ...l,
+      label: head.links[i]?.label || l.label,
+      visible: head.links[i]?.visible !== false,
+    }))
+    .filter((l) => l.visible && !hidden.has(l.href))
+    .map(({ label, href }) => ({ label, href }));
+  const applyOpen = sec["launchpad.apply"].visible;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -38,7 +78,11 @@ export default async function LaunchpadPage() {
     slogan: launchpad.slogan,
     description: launchpad.description,
     url: `${siteUrl}${launchpad.href}`,
-    parentOrganization: { "@type": "Organization", name: site.companyName, url: siteUrl },
+    parentOrganization: {
+      "@type": "Organization",
+      name: site.companyName,
+      url: siteUrl,
+    },
     areaServed: "EG",
   };
 
@@ -47,33 +91,67 @@ export default async function LaunchpadPage() {
       <SkipLink />
       <CardGlow />
       <SiteBackdrop />
-      <Header name={launchpad.name} homeHref={launchpad.href} links={[...nav]} cta={{ label: "Apply now", href: "#apply" }} />
+      <Header
+        name={launchpad.name}
+        homeHref={launchpad.href}
+        links={links}
+        cta={
+          applyOpen
+            ? { label: head.applyLabel || "Apply now", href: "#apply" }
+            : { label: "Contact us", href: "/#contact" }
+        }
+      />
       {/* The network background continues from the application form to the end of the page */}
       <div className="relative">
-        <SpaceBackdrop startId="apply" />
+        <SpaceBackdrop startId={applyOpen ? "apply" : "site-footer"} />
         <main id="main">
-          <Hero />
-          <HowItWorks />
-          <Programs programs={programs} />
-          <Internships />
-          <WhyUs />
-          <Faq faqs={faqs} />
-          <Apply fields={programs.map((p) => p.name)} contact={`${site.phone} or ${site.email}`} />
+          <Hero s={sec["launchpad.hero"]} />
+          <HowItWorks s={sec["launchpad.how"]} />
+          <Programs programs={programs} s={sec["launchpad.programs"]} />
+          <Internships s={sec["launchpad.internships"]} />
+          <WhyUs s={sec["launchpad.why"]} />
+          {sec["launchpad.faq"].visible && (
+            <Faq
+              faqs={faqs}
+              title={sec["launchpad.faq"].title}
+              ctaPrefix={sec["launchpad.faq"].ctaPrefix}
+              ctaLabel={sec["launchpad.faq"].ctaLabel}
+              ctaHref={applyOpen ? "#apply" : "/#contact"}
+            />
+          )}
+          <Apply
+            fields={programs.map((p) => p.name)}
+            contact={`${site.phone} or ${site.email}`}
+            s={sec["launchpad.apply"]}
+          />
         </main>
         <Footer
           name={launchpad.name}
           tagline={
             <>
-              <p className="font-display text-[22px] text-white">
-                From Learn to <span className="text-accent">Earn</span>
-              </p>
-              <p className="mt-2">A solution by {site.companyName}. Courses, career preparation and real project experience.</p>
+              {sec["launchpad.footer"].slogan && (
+                <p className="font-display text-[22px] text-white">
+                  {sec["launchpad.footer"].slogan}
+                </p>
+              )}
+              {sec["launchpad.footer"].text && (
+                <p className="mt-2">{sec["launchpad.footer"].text}</p>
+              )}
             </>
           }
-          links={[...nav.slice(1), { label: "Apply", href: "#apply" }, { label: `${site.companyName} home`, href: "/" }]}
+          links={[
+            ...links.filter((l) => l.href !== "/"),
+            ...(applyOpen
+              ? [{ label: head.applyLabel || "Apply", href: "#apply" }]
+              : []),
+            { label: `${site.companyName} home`, href: "/" },
+          ]}
         />
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }

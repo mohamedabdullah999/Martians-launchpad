@@ -2,7 +2,7 @@ import type { NavLink } from "@/components/layout/Header";
 
 export const martiansNav: NavLink[] = [
   { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/#solutions" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Partners", href: "/partners" },
   { label: "Media", href: "/media" },
 ];

@@ -3,6 +3,8 @@ import { and, asc, count, desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { applications, mediaPosts, partners, services, settings, solutionItems, solutions } from "@/lib/db/schema";
 import { defaultContent, type SiteSettings } from "@/lib/content/types";
+import { like } from "drizzle-orm";
+import { mergeSection, type SectionKey } from "@/lib/content/sections";
 
 /** Admin read side: always fresh (no cache), includes unpublished rows. */
 
@@ -77,4 +79,20 @@ export async function applicationCounts() {
     .select({ slug: applications.solutionSlug, status: applications.reviewStatus, n: count() })
     .from(applications)
     .groupBy(applications.solutionSlug, applications.reviewStatus);
+}
+
+/** Saved value of one section merged with its defaults (fresh, no cache). */
+export async function adminSection(key: SectionKey) {
+  const db = getDb();
+  if (!db) return { value: mergeSection(key, undefined), saved: false };
+  const [row] = await db.select().from(settings).where(eq(settings.key, `section:${key}`));
+  return { value: mergeSection(key, row?.value) as Record<string, unknown>, saved: Boolean(row) };
+}
+
+/** Visibility of every saved section, for the Pages overview. */
+export async function adminSectionStates() {
+  const db = getDb();
+  if (!db) return new Map<string, boolean>();
+  const rows = await db.select().from(settings).where(like(settings.key, "section:%"));
+  return new Map(rows.map((r) => [r.key.slice("section:".length), (r.value as { visible?: boolean }).visible !== false]));
 }

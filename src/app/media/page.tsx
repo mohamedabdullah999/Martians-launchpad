@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getMediaPosts } from "@/lib/content/queries";
+import { getMediaPosts, getSection } from "@/lib/content/queries";
 import { MartiansShell } from "@/components/martians/Shell";
 import { PageHero } from "@/components/martians/PageHero";
 import { MediaCard } from "@/components/martians/MediaCard";
@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default async function MediaPage() {
-  const posts = await getMediaPosts();
+  const [posts, pages, sec] = await Promise.all([getMediaPosts(), getSection("martians.pages"), getSection("martians.media")]);
   return (
     <MartiansShell>
-      <PageHero eyebrow="Media" title="News, photos and videos from Martians" />
+      <PageHero eyebrow={sec.eyebrow} title={pages.mediaTitle} />
       <Container className="pb-28">
         {posts.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-line-strong p-10 text-center text-muted">
-            Nothing here yet. Check back soon.
+            {pages.mediaEmpty}
           </p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

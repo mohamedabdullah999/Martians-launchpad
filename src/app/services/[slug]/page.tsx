@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getService, getServices } from "@/lib/content/queries";
+import { getSection, getService, getServices } from "@/lib/content/queries";
 import { MartiansShell } from "@/components/martians/Shell";
 import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import { Prose } from "@/components/martians/Prose";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [service, all] = await Promise.all([getService(slug), getServices()]);
+  const [service, all, pages] = await Promise.all([getService(slug), getServices(), getSection("martians.pages")]);
   if (!service) notFound();
   const others = all.filter((s) => s.id !== service.id).slice(0, 3);
 
@@ -55,10 +55,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Prose text={service.details || service.summary} />
         </article>
         <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-4 self-start rounded-[24px] border border-line bg-surface p-7 lg:sticky lg:top-28">
-          <h2 className="font-display text-2xl font-bold">Need this for your company?</h2>
-          <p className="text-muted">Tell us about your project and we will get back to you.</p>
+          <h2 className="font-display text-2xl font-bold">{pages.serviceBoxTitle}</h2>
+          <p className="text-muted">{pages.serviceBoxText}</p>
           <Link href="/#contact" className={cn(buttonStyles.primary, buttonStyles.sizeMd, "self-start")}>
-            Talk to us
+            {pages.serviceBoxButton}
             <ArrowIcon />
           </Link>
         </aside>
@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {others.length > 0 && (
         <Container className="flex flex-col gap-6 pb-28">
-          <h2 className="font-display text-3xl font-bold">Other services</h2>
+          <h2 className="font-display text-3xl font-bold">{pages.otherServices}</h2>
           <ul className="grid gap-5 md:grid-cols-3">
             {others.map((s) => (
               <li key={s.id}>

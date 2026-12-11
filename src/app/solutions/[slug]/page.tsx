@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSolution, getSolutionLists, getSolutions } from "@/lib/content/queries";
+import { getSection, getSolution, getSolutionLists, getSolutions } from "@/lib/content/queries";
 import { MartiansShell } from "@/components/martians/Shell";
 import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import { Faq } from "@/components/launchpad/Faq";
@@ -31,14 +31,14 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
   const { slug } = await params;
   const s = slug === PLACEHOLDER ? null : await getSolution(slug);
   if (!s || s.status !== "live") notFound();
-  const { features, faqs } = await getSolutionLists(slug);
+  const [{ features, faqs }, pages] = await Promise.all([getSolutionLists(slug), getSection("martians.pages")]);
 
   return (
     <MartiansShell>
       <section className="relative overflow-hidden border-b border-line bg-hero text-white">
         <NetworkCanvas />
         <Container className="relative flex flex-col gap-6 pt-[160px] pb-24">
-          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">A Martians solution</span>
+          <span className="font-mono text-[13px] tracking-[0.08em] text-apply-eyebrow uppercase">{pages.solutionLabel}</span>
           {s.logoUrl && (
             // eslint-disable-next-line @next/next/no-img-element -- admin-provided logo URL
             <img src={s.logoUrl} alt="" className="h-16 w-auto self-start object-contain" />
@@ -49,16 +49,16 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           {s.tagline && <p className="font-display text-2xl text-accent">{s.tagline}</p>}
           <p className="max-w-[620px] text-[19px] leading-relaxed text-white/90">{s.summary}</p>
           <Link href="/#contact" className={cn(buttonStyles.primary, buttonStyles.sizeLg, "self-start font-bold")}>
-            Talk to us
+            {pages.serviceBoxButton}
           </Link>
         </Container>
       </section>
       {features.length > 0 && (
         <section aria-labelledby="features-title">
           <Container className="flex flex-col gap-10 py-24">
-            <Eyebrow>What you get</Eyebrow>
+            <Eyebrow>{pages.solutionFeaturesLabel}</Eyebrow>
             <SectionTitle className="-mt-6">
-              <span id="features-title">Inside {s.name}</span>
+              <span id="features-title">{pages.solutionFeatures} {s.name}</span>
             </SectionTitle>
             <ul className="grid gap-5 md:grid-cols-3">
               {features.map((f) => (

@@ -10,6 +10,7 @@ import { applications, mediaPosts, partners, services, settings, solutionItems, 
 import { tags } from "@/lib/content/queries";
 import { defaultContent } from "@/lib/content/types";
 import { itemKinds } from "@/lib/content/solution-kinds";
+import { isSectionKey, sectionDefs } from "@/lib/content/sections";
 import { adminConfigured, createSessionValue, safeEqual, SESSION_COOKIE, SESSION_TTL_MS } from "@/lib/auth/session";
 import { rateLimit } from "@/lib/rate-limit";
 import { requireAdmin } from "./guard";
@@ -88,8 +89,10 @@ export async function logout() {
 
 export async function saveSettings(_: ActionResult, form: FormData): Promise<ActionResult> {
   return run(async () => {
-    const value: Record<string, string> = {};
-    for (const key of Object.keys(defaultContent.site)) value[key] = str(form, key);
+    // Only the fields present in the form are changed (page texts moved to Pages).
+    const [current] = await db().select().from(settings).where(eq(settings.key, "site"));
+    const value: Record<string, string> = { ...defaultContent.site, ...((current?.value as Record<string, string>) ?? {}) };
+    for (const key of Object.keys(defaultContent.site)) if (form.has(key)) value[key] = str(form, key);
     if (!value.companyName) return fail("Company name is required.");
     for (const k of ["facebook", "instagram", "linkedin", "tiktok", "youtube"]) optionalUrl.parse(value[k]);
     await db()
@@ -109,6 +112,53 @@ function slugify(value: string, prefix: string) {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
   return base || `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
+}
+
+/* ---------------- Page sections ---------------- */
+
+const clip = (v: unknown, max = 4000) => String(v ?? "").slice(0, max);
+
+/** Saves one page section. The value is rebuilt from the section's definition, so only known fields are stored. */
+export async function saveSection(_: ActionResult, form: FormData): Promise<ActionResult> {
+  return run(async () => {
+    const key = str(form, "key");
+    if (!isSectionKey(key)) return fail("Unknown section.");
+    const def = sectionDefs[key];
+    let input: Record<string, unknown>;
+    try {
+      input = JSON.parse(String(form.get("value") ?? "{}"));
+    } catch {
+      return fail("Could not read the form. Reload and try again.");
+    }
+    const value: Record<string, unknown> = { visible: input.visible !== false };
+    for (const f of def.fields) value[f.name] = f.type === "toggle" ? input[f.name] === true : clip(input[f.name]);
+    for (const list of def.lists ?? []) {
+      const rows = Array.isArray(input[list.name]) ? (input[list.name] as Record<string, unknown>[]) : [];
+      const defaults = (def.defaults[list.name] as unknown[]) ?? [];
+      const kept = (list.fixed ? rows.slice(0, defaults.length) : rows.slice(0, 50)).map((row) => {
+        const out: Record<string, unknown> = { visible: row?.visible !== false };
+        for (const f of list.fields) out[f.name] = clip(row?.[f.name], 2000);
+        return out;
+      });
+      value[list.name] = kept;
+    }
+    await db()
+      .insert(settings)
+      .values({ key: `section:${key}`, value })
+      .onConflictDoUpdate({ target: settings.key, set: { value, updatedAt: new Date() } });
+    updateTag(tags.section(key));
+    return ok();
+  });
+}
+
+/** Back to the original texts for one section. */
+export async function resetSection(key: string) {
+  await run(async () => {
+    if (!isSectionKey(key)) return fail("Unknown section.");
+    await db().delete(settings).where(eq(settings.key, `section:${key}`));
+    updateTag(tags.section(key));
+    return ok();
+  });
 }
 
 /* ---------------- Services ---------------- */

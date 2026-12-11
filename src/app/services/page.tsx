@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServices } from "@/lib/content/queries";
+import { getSection, getServices } from "@/lib/content/queries";
 import { MartiansShell } from "@/components/martians/Shell";
 import { PageHero } from "@/components/martians/PageHero";
 import { ServiceCards } from "@/components/martians/sections";
@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const services = await getServices();
+  const [services, pages, sec] = await Promise.all([getServices(), getSection("martians.pages"), getSection("martians.services")]);
   return (
     <MartiansShell>
-      <PageHero eyebrow="Services" title="What we do for companies" />
+      <PageHero eyebrow={sec.eyebrow} title={pages.servicesTitle} />
       <Container className="pb-28">
         <ServiceCards services={services} />
       </Container>

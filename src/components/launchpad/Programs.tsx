@@ -1,24 +1,34 @@
 import type { Program } from "@/lib/content/types";
+import type { SectionData } from "@/lib/content/sections";
 import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
 import { ProgramApplyLink } from "./ProgramApplyLink";
 
-export function Programs({ programs, samples = true }: { programs: Program[]; samples?: boolean }) {
+export function Programs({
+  programs,
+  s,
+}: {
+  programs: Program[];
+  s: SectionData<"launchpad.programs">;
+}) {
+  if (!s.visible) return null;
   return (
-    <section id="programs" aria-labelledby="programs-title" className="bg-section-alt">
+    <section
+      id="programs"
+      aria-labelledby="programs-title"
+      className="bg-section-alt"
+    >
       <Container className="flex flex-col gap-12 py-28">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[620px] flex-col gap-3.5">
-            <Eyebrow>Learning programs</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <SectionTitle>
-              <span id="programs-title">Skills the market is hiring for</span>
+              <span id="programs-title">{s.title}</span>
             </SectionTitle>
-            <p className="text-[17px] leading-relaxed text-muted">
-              Every track mixes guided learning with real projects and ends with career preparation.
-            </p>
+            <p className="text-[17px] leading-relaxed text-muted">{s.text}</p>
           </div>
-          {samples && (
+          {s.showNote && s.note && (
             <span className="rounded-full border border-dashed border-line-strong bg-surface px-3.5 py-2 text-[13px] font-semibold">
-              Sample tracks · final programs announced soon
+              {s.note}
             </span>
           )}
         </div>
@@ -34,13 +44,20 @@ export function Programs({ programs, samples = true }: { programs: Program[]; sa
                 aria-hidden="true"
               />
               <div className="flex items-center justify-between gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-chip font-mono text-sm font-medium text-chip-text transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">
+                <span
+                  className="flex size-11 items-center justify-center rounded-xl bg-chip font-mono text-sm font-medium text-chip-text transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  aria-hidden="true"
+                >
                   {p.code}
                 </span>
-                <span className="rounded-full bg-bg-alt px-2.5 py-1 text-xs font-semibold text-muted">{p.level}</span>
+                <span className="rounded-full bg-bg-alt px-2.5 py-1 text-xs font-semibold text-muted">
+                  {p.level}
+                </span>
               </div>
               <h3 className="font-display text-[22px] font-bold">{p.name}</h3>
-              <p className="text-[15px] leading-relaxed text-muted">{p.description}</p>
+              <p className="text-[15px] leading-relaxed text-muted">
+                {p.description}
+              </p>
               <p className="text-[13px] text-muted">
                 <span className="sr-only">Skills: </span>
                 {p.skills.join(" · ")}

@@ -25,7 +25,7 @@ One website for **Martians**, the parent company. Every Martians product ("solut
 | `POST /api/applications` | Launchpad application form endpoint |
 | `GET /api/admin/applications.csv?solution=<slug>` | CSV export of one solution's applications (admin only) |
 
-**Everything visible is editable from the dashboard**, except the fixed marketing copy of the Launchpad page (how it works, internship steps, comparison table), which lives in `src/content/launchpad.ts`.
+**Everything visible is editable from the dashboard.** Lists (services, partners, solutions, programs, FAQ, media) have their own screens; every other block of both pages (hero, about, how it works, internships, why us, apply, menus, footer, inner page titles…) is a **page section** edited under Dashboard → Pages, each with a show/hide switch for the block and for every row inside it. Until the admin edits a section, its default text (in `src/lib/content/sections.ts`) is shown.
 
 ## 2. Current stack (prototype on Vercel, free tier)
 
@@ -83,6 +83,7 @@ src/
     content/queries.ts               Cached public reads (see §5)
     content/types.ts                 Content types
     content/solution-kinds.ts        Which lists a solution page has and their fields
+    content/sections.ts              Page sections: fields, lists, defaults (drives Dashboard → Pages)
     admin/actions.ts                 All dashboard writes (server actions)
     admin/queries.ts                 Dashboard reads (uncached)
     admin/guard.ts, auth/session.ts  Admin session
@@ -107,6 +108,8 @@ All tables use UUID primary keys and `created_at` / `updated_at` timestamps (Lar
 | `media_posts` | Media page | `kind` (`image`/`video`/`text`), `title`, `body`, `media_url`, `published_at`, `published` |
 | `applications` | Form submissions | `solution_slug` (which solution's form), personal + education fields, `skills` JSONB, `consent_at`, `review_status` (`new`/`contacted`/`accepted`/`declined`) |
 | `_migrations` | Applied migration files | `name`, `applied_at` |
+
+Page sections are also stored in `settings`, one row per section: key `section:<section key>` (e.g. `section:launchpad.hero`), value = `{ visible, <fields>, <lists>: [{ visible, …}] }`. Missing values fall back to the defaults in `sections.ts`; deleting the row ("Reset to default text") restores them.
 
 `settings.value` (`site`) keys: `companyName, tagline, heroEyebrow, heroTitle, heroHighlight, heroText, aboutTitle, aboutText, contactTitle, contactText, phone, whatsapp, email, address, facebook, instagram, linkedin, tiktok, youtube`.
 
@@ -151,6 +154,7 @@ Target: **Laravel 11/12 + Blade + Livewire (or Inertia/Vue) + MySQL or PostgreSQ
 | `schema.ts` tables | Eloquent models: `Setting`, `Service`, `Partner`, `Solution` (hasMany `SolutionItem`), `SolutionItem` (`$casts = ['data' => 'array']`), `MediaPost`, `Application` (`$casts = ['skills' => 'array']`) |
 | `lib/content/queries.ts` (`use cache` + tags) | `Cache::tags([...])->rememberForever()` (Redis/Memcached) or `Cache::rememberForever('services', …)` + `Cache::forget()` in model `saved`/`deleted` observers |
 | `lib/admin/actions.ts` | Filament Resources (or controllers + Form Requests) with the same validation rules |
+| `content/sections.ts` + Dashboard → Pages | A `sections` config file (PHP array with the same fields/lists/defaults) + one Filament page that builds its form from it (Repeater for lists, Toggle for visibility), saved as JSON in `settings` |
 | `proxy.ts` + `auth/session.ts` | `auth` middleware + a `users` table with an `is_admin` flag (Laravel session guard, bcrypt passwords) |
 | `api/applications/route.ts` | `ApplicationController@store` + `StoreApplicationRequest`, `throttle:5,10` middleware, honeypot field + timestamp check |
 | `rate-limit.ts` | `RateLimiter` / `throttle` middleware |
@@ -197,6 +201,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | **Dashboard → Pages**: every block of the Martians home and Launchpad page (plus menus, header buttons, inner page titles, Launchpad footer) is editable, with show/hide for each block and each row; defaults until edited; per-section reset. Menu links to hidden sections disappear; hiding the application form closes applications and switches the header button to Contact. Site settings now holds only company, contact details and social links. |
 | 2026-12-11 | Whole-page starry background on Martians and Launchpad: one fixed full-screen canvas (`SiteBackdrop`, `NetworkCanvas surface="page"`) behind fully transparent sections (`--section-alt: transparent`, owner wanted every section like the hero). Light theme draws soft blue stars (`--page-star-rgb`, `--page-star-alpha`). |
 | 2026-12-11 | Deep feature cards (Access, Candidate Readiness, featured solution card) use the robot-chip tone, gradient `#20235A → #1B1E4A` (Deep Space 30% on Ink), in both themes (`--access-bg`, `--readiness-bg`). |
 | 2026-12-11 | One orange everywhere: every orange is exactly `#FF5A1F` (the logo flame). Removed the purple/rose journey tones and blue→orange blends; journey line is blue then orange, progress bars and light-mode orange headings use `--accent`. |

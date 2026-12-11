@@ -6,42 +6,22 @@ import {
   Container,
 } from "@/components/ui/primitives";
 import { JourneyBot } from "@/components/ui/JourneyBot";
-
-const pillars = [
-  "Learn practical skills",
-  "Get job-ready",
-  "Intern on real projects",
-];
+import { shown, type SectionData } from "@/lib/content/sections";
 
 // The robot powers up step by step: standing, igniting, lifting off, flying.
-const pathSteps = [
-  {
-    title: "Learn",
-    note: "Program completed",
-    state: "done",
-    line: "bg-primary",
-  },
-  {
-    title: "Build Skills",
-    note: "3 portfolio projects",
-    state: "done",
-    line: "bg-accent",
-  },
-  {
-    title: "Get Prepared",
-    note: "Mock interview this week",
-    state: "current",
-    line: "bg-line",
-  },
-  {
-    title: "Internship",
-    note: "Real client projects at Martians",
-    state: "upcoming",
-    line: "",
-  },
+const pathLook = [
+  { state: "done", line: "bg-primary" },
+  { state: "done", line: "bg-accent" },
+  { state: "current", line: "bg-line" },
+  { state: "upcoming", line: "" },
 ] as const;
 
-export function Hero() {
+export function Hero({ s }: { s: SectionData<"launchpad.hero"> }) {
+  if (!s.visible) return null;
+  const pillars = shown(s.pillars);
+  const pathSteps = s.path
+    .map((p, i) => ({ ...p, ...pathLook[i], stage: (i + 1) as 1 | 2 | 3 | 4 }))
+    .filter((p) => p.visible);
   return (
     <section
       id="top"
@@ -50,19 +30,21 @@ export function Hero() {
       <NetworkCanvas />
       <Container className="relative flex flex-wrap items-center gap-14 pt-[168px] pb-28">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
-          <span className="hero-fade inline-flex items-center gap-2.5 self-start rounded-full border border-badge-line bg-badge px-3.5 py-2 text-sm font-medium">
-            <span
-              className="size-2 rounded-full bg-emphasis shadow-[0_0_0_4px_rgba(200, 35, 58,0.25)]"
-              aria-hidden="true"
-            />
-            Applications open
-          </span>
+          {s.showBadge && (
+            <span className="hero-fade inline-flex items-center gap-2.5 self-start rounded-full border border-badge-line bg-badge px-3.5 py-2 text-sm font-medium">
+              <span
+                className="size-2 rounded-full bg-emphasis shadow-[0_0_0_4px_rgba(200, 35, 58,0.25)]"
+                aria-hidden="true"
+              />
+              {s.badge}
+            </span>
+          )}
 
           <h1 className="font-display text-[clamp(48px,7.4vw,104px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
             <span className="hero-learn block font-medium">
-              From{" "}
+              {s.line1}{" "}
               <span className="font-extrabold text-[var(--learn-word)]">
-                Learn
+                {s.word1}
               </span>
             </span>
             <span className="flex flex-wrap items-center gap-[0.18em]">
@@ -71,15 +53,13 @@ export function Hero() {
                 aria-hidden="true"
               />
               <span className="hero-earn">
-                to <span className="text-accent">Earn</span>
+                {s.line2} <span className="text-accent">{s.word2}</span>
               </span>
             </span>
           </h1>
 
           <p className="hero-fade max-w-[560px] text-[19px] leading-relaxed text-white/95">
-            Technical courses, real career preparation, then an internship inside
-            Martians on real client projects. Prove yourself there, and we
-            recommend you to large companies.
+            {s.text}
           </p>
 
           <div className="hero-fade flex flex-wrap gap-3.5">
@@ -91,77 +71,83 @@ export function Hero() {
                 "font-bold",
               )}
             >
-              Start Your Journey
+              {s.primaryCta}
               <ArrowIcon />
             </a>
             <a
               href="#internships"
               className={cn(buttonStyles.outlineLight, buttonStyles.sizeLg)}
             >
-              Explore Opportunities
+              {s.secondaryCta}
             </a>
           </div>
 
-          <ul className="hero-fade flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-3 text-[15px] font-medium">
-            {pillars.map((p, i) => (
-              <li key={p} className="flex items-baseline gap-2">
-                <span className="font-mono text-xs opacity-75">0{i + 1}</span>
-                {p}
-              </li>
-            ))}
-          </ul>
+          {pillars.length > 0 && (
+            <ul className="hero-fade flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-3 text-[15px] font-medium">
+              {pillars.map((p, i) => (
+                <li key={i} className="flex items-baseline gap-2">
+                  <span className="font-mono text-xs opacity-75">0{i + 1}</span>
+                  {p.text}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Illustrative journey card */}
-        <div className="float-slow hidden max-w-[380px] flex-[1_1_320px] md:block">
-          <div className="hero-fade card-glow flex flex-col gap-5 rounded-3xl border border-line bg-path p-7 text-text shadow-[0_30px_60px_rgba(0,0,0,0.3)] backdrop-blur">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
-                Your path
-              </span>
-              <span className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold text-chip-text">
-                Step 3 of 4
-              </span>
-            </div>
-            <ol className="flex flex-col">
-              {pathSteps.map((s, i) => (
-                <li key={s.title} className="flex items-start gap-3.5">
-                  <span
-                    className="flex w-12 shrink-0 flex-col items-center"
-                    aria-hidden="true"
-                  >
+        {s.showCard && (
+          <div className="float-slow hidden max-w-[380px] flex-[1_1_320px] md:block">
+            <div className="hero-fade card-glow flex flex-col gap-5 rounded-3xl border border-line bg-path p-7 text-text shadow-[0_30px_60px_rgba(0,0,0,0.3)] backdrop-blur">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
+                  {s.cardLabel}
+                </span>
+                <span className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold text-chip-text">
+                  {s.cardChip}
+                </span>
+              </div>
+              <ol className="flex flex-col">
+                {pathSteps.map((step, i) => (
+                  <li key={step.stage} className="flex items-start gap-3.5">
                     <span
-                      className={cn(
-                        "flex size-12 items-center justify-center rounded-2xl",
-                        s.state === "current"
-                          ? "bg-accent-soft ring-2 ring-accent/60"
-                          : "bg-chip",
-                      )}
+                      className="flex w-12 shrink-0 flex-col items-center"
+                      aria-hidden="true"
                     >
-                      <JourneyBot
-                        stage={(i + 1) as 1 | 2 | 3 | 4}
-                        size={40}
-                        state={s.state}
-                      />
+                      <span
+                        className={cn(
+                          "flex size-12 items-center justify-center rounded-2xl",
+                          step.state === "current"
+                            ? "bg-accent-soft ring-2 ring-accent/60"
+                            : "bg-chip",
+                        )}
+                      >
+                        <JourneyBot
+                          stage={step.stage}
+                          size={40}
+                          state={step.state}
+                        />
+                      </span>
+                      {i < pathSteps.length - 1 && step.line && (
+                        <span className={cn("h-4 w-0.5", step.line)} />
+                      )}
                     </span>
-                    {s.line && <span className={cn("h-4 w-0.5", s.line)} />}
-                  </span>
-                  <span className="pt-1.5">
-                    <span className="block text-[15px] font-semibold">
-                      {s.title}
+                    <span className="pt-1.5">
+                      <span className="block text-[15px] font-semibold">
+                        {step.title}
+                      </span>
+                      <span className="block text-[13px] text-muted">
+                        {step.note}
+                      </span>
                     </span>
-                    <span className="block text-[13px] text-muted">
-                      {s.note}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="border-t border-line pt-3.5 text-xs text-muted">
-              Illustrative example of a student journey
-            </p>
+                  </li>
+                ))}
+              </ol>
+              <p className="border-t border-line pt-3.5 text-xs text-muted">
+                {s.cardNote}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
       </Container>
     </section>
   );

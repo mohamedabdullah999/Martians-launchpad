@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { adminSettings, dbReady } from "@/lib/admin/queries";
 import { saveSettings } from "@/lib/admin/actions";
-import { AdminForm, Text, TextArea } from "@/components/admin/forms";
+import Link from "next/link";
+import { AdminForm, Text } from "@/components/admin/forms";
 import { DbMissing, Grid, PageHeader, Panel } from "@/components/admin/layout";
 
 export const metadata: Metadata = { title: "Site settings" };
@@ -11,7 +12,7 @@ export default async function SettingsPage() {
   const s = await adminSettings();
   return (
     <>
-      <PageHeader title="Site settings" text="Texts and contact details used across the Martians site and every solution page." />
+      <PageHeader title="Site settings" text={<>Company name, contact details and social links used on every page. Page texts and sections are under <Link href="/admin/pages" className="font-semibold text-primary-text hover:underline">Pages</Link>.</>} />
       <AdminForm action={saveSettings} submitLabel="Save settings" className="gap-6">
         <Panel title="Company">
           <Grid>
@@ -19,22 +20,8 @@ export default async function SettingsPage() {
             <Text label="Tagline (footer)" name="tagline" defaultValue={s.tagline} />
           </Grid>
         </Panel>
-        <Panel title="Home page hero">
-          <Text label="Small label above the title" name="heroEyebrow" defaultValue={s.heroEyebrow} />
-          <Grid>
-            <Text label="Title, first line" name="heroTitle" defaultValue={s.heroTitle} />
-            <Text label="Title, highlighted line (orange)" name="heroHighlight" defaultValue={s.heroHighlight} />
-          </Grid>
-          <TextArea label="Intro text" name="heroText" defaultValue={s.heroText} />
-        </Panel>
-        <Panel title="About">
-          <Text label="About title" name="aboutTitle" defaultValue={s.aboutTitle} />
-          <TextArea label="About text" name="aboutText" defaultValue={s.aboutText} rows={5} />
-        </Panel>
         <Panel title="Contact">
           <Grid>
-            <Text label="Contact title" name="contactTitle" defaultValue={s.contactTitle} />
-            <Text label="Contact text" name="contactText" defaultValue={s.contactText} />
             <Text label="Phone" name="phone" defaultValue={s.phone} />
             <Text label="WhatsApp number" name="whatsapp" defaultValue={s.whatsapp} hint="With country code, e.g. 201012345678. Empty hides the button." />
             <Text label="Email" name="email" defaultValue={s.email} />

@@ -3,6 +3,7 @@ import { and, asc, desc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { getDb } from "@/lib/db/client";
 import { mediaPosts, partners, services, settings, solutionItems, solutions } from "@/lib/db/schema";
+import { mergeSection, type SectionData, type SectionKey } from "./sections";
 import {
   defaultContent,
   type Faq,
@@ -33,6 +34,7 @@ export const tags = {
   solutions: "solutions",
   solution: (slug: string) => `solution:${slug}`,
   media: "media",
+  section: (key: string) => `section:${key}`,
 } as const;
 
 function cached(tag: string) {
@@ -270,4 +272,26 @@ export async function getSolutionLists(slug: string): Promise<{ features: Featur
   cached(tags.solution(slug));
   const [features, faqs] = await Promise.all([getItems<Feature>(slug, "feature", []), getItems<Faq>(slug, "faq", [])]);
   return { features, faqs };
+}
+
+/** One page section (text, switches and lists edited under Dashboard → Pages), merged with its defaults. */
+export async function getSection<K extends SectionKey>(key: K): Promise<SectionData<K>> {
+  "use cache";
+  cached(tags.section(key));
+  const db = getDb();
+  if (!db) return mergeSection(key, undefined);
+  return safe(
+    `section ${key}`,
+    async () => {
+      const [row] = await db.select().from(settings).where(eq(settings.key, `section:${key}`));
+      return mergeSection(key, row?.value);
+    },
+    mergeSection(key, undefined),
+  );
+}
+
+/** Several sections at once. */
+export async function getSections<K extends SectionKey>(keys: K[]): Promise<{ [P in K]: SectionData<P> }> {
+  const values = await Promise.all(keys.map((k) => getSection(k)));
+  return Object.fromEntries(keys.map((k, i) => [k, values[i]])) as unknown as { [P in K]: SectionData<P> };
 }
