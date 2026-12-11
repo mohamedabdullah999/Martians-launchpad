@@ -28,10 +28,10 @@ export default async function PartnerPage({ params }: PageProps<"/partners/[slug
 
   return (
     <MartiansShell>
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="relative overflow-hidden border-b border-line bg-hero text-white">
         <NetworkCanvas />
-        <Container className="relative flex flex-col gap-6 pt-16 pb-16">
-          <Link href="/partners" className="self-start text-sm font-semibold text-muted hover:text-text">
+        <Container className="relative flex flex-col gap-6 pt-16 pb-20">
+          <Link href="/partners" className="self-start text-sm font-semibold text-white/80 hover:text-white">
             ← All partners
           </Link>
           {partner.logoUrl && (
@@ -43,9 +43,9 @@ export default async function PartnerPage({ params }: PageProps<"/partners/[slug
           <h1 className="font-serif text-[clamp(40px,5.6vw,76px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance">
             {partner.name}
           </h1>
-          {partner.description && <p className="max-w-[640px] text-[19px] leading-relaxed text-muted">{partner.description}</p>}
+          {partner.description && <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">{partner.description}</p>}
           {partner.websiteUrl && (
-            <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonStyles.ghost, buttonStyles.sizeMd, "self-start")}>
+            <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonStyles.outlineLight, buttonStyles.sizeMd, "self-start")}>
               Visit website ↗
             </a>
           )}

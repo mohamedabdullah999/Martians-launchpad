@@ -7,7 +7,9 @@ import { Logo } from "./Logo";
 import type { NavLink } from "./Header";
 
 const socialIcons: Record<string, ReactNode> = {
-  facebook: <path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" />,
+  facebook: (
+    <path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" />
+  ),
   instagram: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -29,7 +31,13 @@ const socialIcons: Record<string, ReactNode> = {
   ),
 };
 
-const socialKeys = ["facebook", "instagram", "linkedin", "tiktok", "youtube"] as const;
+const socialKeys = [
+  "facebook",
+  "instagram",
+  "linkedin",
+  "tiktok",
+  "youtube",
+] as const;
 
 async function CopyrightYear() {
   "use cache";
@@ -38,7 +46,15 @@ async function CopyrightYear() {
 }
 
 /** Shared footer. Contact details and social links come from the admin settings. */
-export async function Footer({ name, tagline, links }: { name?: string; tagline: ReactNode; links: NavLink[] }) {
+export async function Footer({
+  name,
+  tagline,
+  links,
+}: {
+  name?: string;
+  tagline: ReactNode;
+  links: NavLink[];
+}) {
   const site = await getSiteSettings();
   const social = socialKeys.filter((k) => site[k]);
 
@@ -48,12 +64,21 @@ export async function Footer({ name, tagline, links }: { name?: string; tagline:
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[2_1_280px] flex-col gap-3.5">
             <Logo name={name} size={28} className="text-white" />
-            <div className="max-w-[320px] text-sm leading-relaxed">{tagline}</div>
+            <div className="max-w-[320px] text-sm leading-relaxed">
+              {tagline}
+            </div>
           </div>
-          <nav aria-label="Footer" className="flex flex-[1_1_160px] flex-col gap-3 text-[15px]">
+          <nav
+            aria-label="Footer"
+            className="flex flex-[1_1_160px] flex-col gap-3 text-[15px]"
+          >
             <h2 className="font-semibold text-white">Explore</h2>
             {links.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-white">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-white"
+              >
                 {item.label}
               </Link>
             ))}
@@ -79,7 +104,16 @@ export async function Footer({ name, tagline, links }: { name?: string; tagline:
                       aria-label={k}
                       className="flex size-11 items-center justify-center rounded-xl border border-white/20 capitalize transition-colors hover:border-white/50 hover:text-white"
                     >
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                      >
                         {socialIcons[k]}
                       </svg>
                     </a>
@@ -91,7 +125,8 @@ export async function Footer({ name, tagline, links }: { name?: string; tagline:
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-[13px]">
           <span>
-            © {site.copyrightYear || <CopyrightYear />} {site.companyName}. All rights reserved.
+            © {site.copyrightYear || <CopyrightYear />} {site.companyName}. All
+            rights reserved.
           </span>
           <Link href="/privacy" className="hover:text-white">
             Privacy Policy

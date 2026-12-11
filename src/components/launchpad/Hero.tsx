@@ -2,7 +2,6 @@ import { NetworkCanvas } from "@/components/network/NetworkCanvas";
 import {
   ArrowIcon,
   buttonStyles,
-  CheckList,
   cn,
   Container,
   Eyebrow,
@@ -10,85 +9,86 @@ import {
 import { LaunchpadMark } from "@/components/brand/BrandMarks";
 import { shown, type SectionData } from "@/lib/content/sections";
 
-/** Launchpad hero, Andela style: centred serif title, checks, then a large art panel. */
-export function Hero({
-  s,
-  programNames = [],
-}: {
-  s: SectionData<"launchpad.hero">;
-  programNames?: string[];
-}) {
+export function Hero({ s }: { s: SectionData<"launchpad.hero"> }) {
   if (!s.visible) return null;
-  const pillars = shown(s.pillars).map((p) => p.text);
+  const pillars = shown(s.pillars);
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section
+      id="top"
+      className="relative overflow-hidden border-b border-line bg-hero text-white"
+    >
       <NetworkCanvas />
-      <Container className="relative flex flex-col items-center gap-7 pt-20 pb-24 text-center md:pt-24">
-        {s.showBadge && <Eyebrow className="hero-fade">{s.badge}</Eyebrow>}
+      <Container className="relative flex flex-wrap items-center gap-14 pt-20 pb-28">
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+          {s.showBadge && (
+            <Eyebrow className="hero-fade text-white">{s.badge}</Eyebrow>
+          )}
 
-        <h1 className="font-serif text-[clamp(52px,8.4vw,112px)] leading-[1.02] font-normal tracking-[-0.025em]">
-          <span className="hero-learn block">
-            {s.line1}{" "}
-            <span className="text-[var(--learn-word)]">{s.word1}</span>
-          </span>
-          <span className="hero-earn block">
-            {s.line2} <span className="text-accent-heading">{s.word2}</span>
-          </span>
-        </h1>
+          <h1 className="font-serif text-[clamp(48px,7.4vw,104px)] leading-[1.02] font-normal tracking-[-0.02em]">
+            <span className="hero-learn block">
+              {s.line1}{" "}
+              <span className="text-[var(--learn-word)]">{s.word1}</span>
+            </span>
+            <span className="flex flex-wrap items-center gap-[0.18em]">
+              <span
+                className="hero-line inline-block h-[0.09em] w-[1.4em] rounded-full bg-[linear-gradient(90deg,var(--learn-word)_0_50%,var(--accent)_50%_100%)]"
+                aria-hidden="true"
+              />
+              <span className="hero-earn">
+                {s.line2} <span className="text-accent">{s.word2}</span>
+              </span>
+            </span>
+          </h1>
 
-        <p className="hero-fade max-w-[620px] text-[18px] leading-relaxed text-muted">
-          {s.text}
-        </p>
+          <p className="hero-fade max-w-[560px] text-[19px] leading-relaxed text-white/95">
+            {s.text}
+          </p>
 
-        <CheckList items={pillars} className="hero-fade justify-center" />
+          <div className="hero-fade flex flex-wrap gap-3.5">
+            <a
+              href="#apply"
+              className={cn(
+                buttonStyles.primary,
+                buttonStyles.sizeLg,
+                "font-bold",
+              )}
+            >
+              {s.primaryCta}
+              <ArrowIcon />
+            </a>
+            <a
+              href="#internships"
+              className={cn(buttonStyles.outlineLight, buttonStyles.sizeLg)}
+            >
+              {s.secondaryCta}
+            </a>
+          </div>
 
-        <div className="hero-fade flex flex-wrap justify-center gap-3">
-          <a
-            href="#apply"
-            className={cn(buttonStyles.primary, buttonStyles.sizeLg)}
-          >
-            {s.primaryCta}
-            <ArrowIcon />
-          </a>
-          <a
-            href="#internships"
-            className={cn(buttonStyles.ghost, buttonStyles.sizeLg)}
-          >
-            {s.secondaryCta}
-          </a>
+          {pillars.length > 0 && (
+            <ul className="hero-fade flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-3 text-[15px] font-medium">
+              {pillars.map((p, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span
+                    className="size-1.5 rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
+                  {p.text}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        {/* The Launchpad mark in a large art panel; program names run along the bottom */}
+        {/* The Launchpad mark, large: the flame flickers, the eyes blink */}
         {s.showCard && (
           <div
-            className="hero-fade relative mt-10 w-full max-w-[980px]"
+            className="hero-fade hidden flex-[1_1_300px] justify-center md:flex"
             aria-hidden="true"
           >
-            <div className="panel-art flex h-[clamp(280px,34vw,400px)] items-center justify-center rounded-[20px]">
-              <LaunchpadMark
-                size={220}
-                className="hero-mark drop-shadow-[0_30px_60px_rgba(255,90,31,0.22)]"
-              />
-              {programNames.length > 0 && (
-                <div className="marquee-mask absolute inset-x-6 bottom-5 overflow-hidden">
-                  <div className="marquee gap-2.5 [--marquee-time:36s]">
-                    {[
-                      ...programNames,
-                      ...programNames,
-                      ...programNames,
-                      ...programNames,
-                    ].map((n, i) => (
-                      <span
-                        key={i}
-                        className="shrink-0 rounded-full bg-white/95 px-3.5 py-1.5 text-[13px] font-medium text-ink"
-                      >
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <LaunchpadMark
+              size={320}
+              className="hero-mark drop-shadow-[0_30px_60px_rgba(255,90,31,0.18)]"
+            />
           </div>
         )}
       </Container>

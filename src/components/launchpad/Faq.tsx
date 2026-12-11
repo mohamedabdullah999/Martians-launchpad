@@ -19,7 +19,7 @@ export function Faq({
       <div className="mx-auto flex max-w-[880px] flex-col gap-10 px-6 py-28">
         <h2
           id="faq-title"
-          className="reveal text-center font-serif text-[clamp(34px,4.4vw,56px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance"
+          className="reveal text-center font-serif text-[clamp(34px,4.2vw,56px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance"
         >
           {title}
         </h2>

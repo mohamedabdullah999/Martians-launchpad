@@ -20,7 +20,8 @@ export function SpaceBackdrop({ startId }: { startId: string }) {
     if (!backdrop || !parent || !start) return;
 
     const measure = () => {
-      const offset = start.getBoundingClientRect().top - parent.getBoundingClientRect().top;
+      const offset =
+        start.getBoundingClientRect().top - parent.getBoundingClientRect().top;
       setTop(Math.max(0, Math.round(offset)));
     };
     measure();

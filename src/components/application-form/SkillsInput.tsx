@@ -14,7 +14,14 @@ type Props = FieldA11y & {
 };
 
 /** Chip input: type a skill and press Enter or comma. Backspace removes the last chip. */
-export function SkillsInput({ value, onChange, onBlur, disabled, max = 15, ...a11y }: Props) {
+export function SkillsInput({
+  value,
+  onChange,
+  onBlur,
+  disabled,
+  max = 15,
+  ...a11y
+}: Props) {
   const [draft, setDraft] = useState("");
   const skills = value ?? [];
 
@@ -36,7 +43,9 @@ export function SkillsInput({ value, onChange, onBlur, disabled, max = 15, ...a1
     }
   };
 
-  const suggestions = SKILL_SUGGESTIONS.filter((s) => !skills.some((k) => k.toLowerCase() === s.toLowerCase())).slice(0, 6);
+  const suggestions = SKILL_SUGGESTIONS.filter(
+    (s) => !skills.some((k) => k.toLowerCase() === s.toLowerCase()),
+  ).slice(0, 6);
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -48,7 +57,10 @@ export function SkillsInput({ value, onChange, onBlur, disabled, max = 15, ...a1
       >
         <ul className="contents" aria-label="Your skills">
           {skills.map((skill) => (
-            <li key={skill} className="inline-flex items-center gap-1 rounded-full bg-chip py-1 pr-1 pl-3 text-sm font-medium text-chip-text">
+            <li
+              key={skill}
+              className="inline-flex items-center gap-1 rounded-full bg-chip py-1 pr-1 pl-3 text-sm font-medium text-chip-text"
+            >
               {skill}
               <button
                 type="button"
@@ -57,7 +69,16 @@ export function SkillsInput({ value, onChange, onBlur, disabled, max = 15, ...a1
                 className="inline-flex size-6 items-center justify-center rounded-full hover:bg-primary/20"
                 aria-label={`Remove ${skill}`}
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
                   <path d="M6 6l12 12M18 6 6 18" />
                 </svg>
               </button>
@@ -78,7 +99,9 @@ export function SkillsInput({ value, onChange, onBlur, disabled, max = 15, ...a1
             }
             onBlur();
           }}
-          placeholder={skills.length ? "Add another skill" : "Type a skill and press Enter"}
+          placeholder={
+            skills.length ? "Add another skill" : "Type a skill and press Enter"
+          }
           className="min-w-0 flex-[1_1_160px] bg-transparent px-1 py-1.5 text-base text-text outline-none placeholder:text-muted/80"
           enterKeyHint="enter"
           autoComplete="off"

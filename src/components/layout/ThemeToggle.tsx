@@ -10,7 +10,10 @@ function readTheme(): Theme {
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   return () => observer.disconnect();
 }
 
@@ -25,7 +28,11 @@ export function setTheme(theme: Theme) {
 
 export function ThemeToggle({ className }: { className?: string }) {
   // Server render assumes dark (the default); the client corrects it after hydration.
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
+  const theme = useSyncExternalStore(
+    subscribe,
+    readTheme,
+    () => "dark" as Theme,
+  );
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (

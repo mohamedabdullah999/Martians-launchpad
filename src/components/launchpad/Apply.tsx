@@ -21,8 +21,8 @@ export function Apply({
       className="bg-hero text-white"
     >
       <Container className="relative flex flex-wrap items-start gap-14 py-28">
-        <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-24">
-          <Eyebrow>{s.eyebrow}</Eyebrow>
+        <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-28">
+          <Eyebrow className="text-apply-eyebrow">{s.eyebrow}</Eyebrow>
           <h2
             id="apply-title"
             className="font-serif text-[clamp(32px,3.4vw,46px)] leading-[1.12] font-normal tracking-[-0.015em] text-balance"

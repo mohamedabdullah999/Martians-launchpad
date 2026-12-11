@@ -112,7 +112,6 @@ const defs = {
       t("secondaryCta", "Second button"),
       tg("showMissionCard", "Show the large robot illustration"),
     ],
-    lists: [{ name: "points", label: "Check points under the text", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] }],
     defaults: {
       visible: true,
       eyebrow: "Martians · Tech solutions",
@@ -122,7 +121,6 @@ const defs = {
       primaryCta: "Explore our solutions",
       secondaryCta: "Talk to us",
       showMissionCard: true,
-      points: rows([{ text: "Software for companies" }, { text: "Talent trained on real work" }, { text: "One team, one standard" }]),
     },
   },
   "martians.about": {
@@ -219,7 +217,7 @@ const defs = {
     fields: [
       tg("showBadge", "Show the badge"),
       t("badge", "Badge text"),
-      t("line1", "Title, first words", "Shown before the light blue word."),
+      t("line1", "Title, first words", "Shown before the blue word."),
       t("word1", "Blue word"),
       t("line2", "Title, words before the orange word"),
       t("word2", "Orange word"),
@@ -229,7 +227,7 @@ const defs = {
       tg("showCard", "Show the large Launchpad illustration"),
     ],
     lists: [
-      { name: "pillars", label: "Check points under the text", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] },
+      { name: "pillars", label: "Points under the buttons", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] },
     ],
     defaults: {
       visible: true,

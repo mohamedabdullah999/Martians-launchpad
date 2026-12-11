@@ -34,7 +34,7 @@ export function PixelMark({ className }: { className?: string }) {
   );
 }
 
-/** Small section label: an Andela-style chip (short uppercase text on a tinted tag). */
+/** Small section label: pixel marker + plain text (no shouty mono caps). */
 export function Eyebrow({
   children,
   className,
@@ -43,10 +43,19 @@ export function Eyebrow({
   className?: string;
 }) {
   if (!children) return null;
-  return <span className={cn("label-chip", className)}>{children}</span>;
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-2.5 text-[15px] font-semibold text-primary-text",
+        className,
+      )}
+    >
+      <PixelMark />
+      {children}
+    </span>
+  );
 }
 
-/** Big section heading in the serif face. */
 export function SectionTitle({
   children,
   className,
@@ -59,7 +68,7 @@ export function SectionTitle({
   return (
     <Tag
       className={cn(
-        "font-serif text-[clamp(34px,4.4vw,54px)] leading-[1.12] font-normal tracking-[-0.015em] text-balance",
+        "font-serif text-[clamp(34px,4.2vw,56px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance",
         className,
       )}
     >
@@ -68,141 +77,15 @@ export function SectionTitle({
   );
 }
 
-/**
- * Section opening, Andela style: label chip, serif title, short muted line.
- * Centred by default; `aside` goes under the text (a link or a button).
- */
-export function SectionHead({
-  eyebrow,
-  title,
-  text,
-  id,
-  aside,
-  align = "center",
-  className,
-}: {
-  eyebrow?: ReactNode;
-  title: ReactNode;
-  text?: ReactNode;
-  id?: string;
-  aside?: ReactNode;
-  align?: "center" | "start";
-  className?: string;
-}) {
-  const center = align === "center";
-  return (
-    <div
-      className={cn(
-        "reveal flex flex-col gap-4",
-        center
-          ? "mx-auto max-w-[760px] items-center text-center"
-          : "max-w-[720px]",
-        className,
-      )}
-    >
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <SectionTitle>
-        <span id={id}>{title}</span>
-      </SectionTitle>
-      {text ? (
-        <p className="text-[17px] leading-relaxed text-muted">{text}</p>
-      ) : null}
-      {aside ? (
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-4">
-          {aside}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-/** Text link with the small orange arrow chip after it. */
-export function ArrowLink({
-  href,
-  children,
-  className,
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        "group inline-flex items-center gap-2.5 font-medium text-accent-heading hover:underline",
-        className,
-      )}
-    >
-      {children}
-      <ChevronChip />
-    </a>
-  );
-}
-
-export function ChevronChip() {
-  return (
-    <span className="arrow-chip" aria-hidden="true">
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3.5 2 6.5 5l-3 3" />
-      </svg>
-    </span>
-  );
-}
-
-/** Row of short points with orange check marks (hero, cards). */
-export function CheckList({
-  items,
-  className,
-}: {
-  items: string[];
-  className?: string;
-}) {
-  if (items.length === 0) return null;
-  return (
-    <ul
-      className={cn(
-        "flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium",
-        className,
-      )}
-    >
-      {items.map((text, i) => (
-        <li key={i} className="flex items-center gap-2">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m3 8.5 3 3 7-7" />
-          </svg>
-          {text}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 const buttonBase =
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium transition-[transform,box-shadow,background-color,filter] duration-150 hover:-translate-y-px active:translate-y-0 disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-px active:translate-y-0 disabled:pointer-events-none disabled:opacity-60";
 
 export const buttonStyles = {
   /** Orange CTA. Always black text: white on orange fails contrast. */
-  primary: cn(buttonBase, "bg-accent text-ink hover:brightness-105"),
+  primary: cn(
+    buttonBase,
+    "bg-accent text-ink shadow-[0_0_0_2px_rgba(11,13,18,0.14),0_10px_24px_rgba(11,13,18,0.18)] hover:shadow-[0_0_0_2px_rgba(11,13,18,0.14),0_14px_28px_rgba(11,13,18,0.24)]",
+  ),
   outlineLight: cn(
     buttonBase,
     "border-[1.5px] border-white/70 text-white hover:bg-white/10",
@@ -211,9 +94,9 @@ export const buttonStyles = {
     buttonBase,
     "border-[1.5px] border-input-line text-text hover:bg-track",
   ),
-  sizeLg: "min-h-[50px] px-6 text-[16px]",
-  sizeMd: "min-h-[46px] px-5 text-[15px]",
-  sizeSm: "min-h-[40px] px-4 text-[14px]",
+  sizeLg: "min-h-[52px] px-7 text-[17px]",
+  sizeMd: "min-h-[48px] px-6 text-base",
+  sizeSm: "min-h-[44px] px-5 text-[15px]",
 };
 
 export function ArrowIcon({ className }: { className?: string }) {
@@ -232,5 +115,25 @@ export function ArrowIcon({ className }: { className?: string }) {
     >
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
+  );
+}
+
+/** Small square orange arrow chip (used by the header and its menus). */
+export function ChevronChip() {
+  return (
+    <span className="arrow-chip" aria-hidden="true">
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M3.5 2 6.5 5l-3 3" />
+      </svg>
+    </span>
   );
 }

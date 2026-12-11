@@ -73,6 +73,11 @@
   --panel-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
   --panel-line: rgba(138, 141, 220, 0.35);
   --card-glass: #ffffff;
+  --card-hover-a: rgba(42, 47, 191, 0.12);
+  --card-hover-b: rgba(138, 141, 220, 0.08);
+  --card-hover-c: rgba(255, 90, 31, 0.12);
+  --card-hover-border: rgba(255, 90, 31, 0.55);
+  --card-hover-shadow: rgba(42, 47, 191, 0.25);
   color-scheme: light;
 }
 
@@ -130,6 +135,11 @@
   --panel-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
   --panel-line: rgba(138, 141, 220, 0.28);
   --card-glass: rgba(24, 26, 31, 0.72);
+  --card-hover-a: rgba(42, 47, 191, 0.55);
+  --card-hover-b: rgba(27, 30, 74, 0.35);
+  --card-hover-c: rgba(255, 90, 31, 0.22);
+  --card-hover-border: rgba(255, 90, 31, 0.6);
+  --card-hover-shadow: rgba(42, 47, 191, 0.55);
   color-scheme: dark;
 }
 
@@ -270,11 +280,48 @@ summary::-webkit-details-marker {
    Card motion
 ------------------------------------------------------------------- */
 /* Cards: calm hover, the border turns Mars Orange */
+/* Cards: every card has a border; on hover a Martians gradient (Deep Space
+   to Orbit with a touch of Mars Orange) fades and slides in behind the
+   content, the border warms to orange and the card rises a little.
+   `translate` is used (not transform) so it doesn't fight the scroll entrance. */
 .card-lift {
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  position: relative;
+  isolation: isolate;
+  transition:
+    border-color 0.35s ease,
+    translate 0.45s var(--spring),
+    box-shadow 0.45s ease;
 }
-.card-lift:hover {
-  border-color: var(--accent);
+.card-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--card-hover-a) 0%, var(--card-hover-b) 50%, var(--card-hover-c) 100%);
+  background-size: 220% 220%;
+  background-position: 100% 100%;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    background-position 0.9s var(--ease-out, ease-out);
+}
+.card-lift:hover,
+.card-lift:focus-within {
+  border-color: var(--card-hover-border);
+  translate: 0 -4px;
+  box-shadow: 0 22px 50px -18px var(--card-hover-shadow);
+}
+.card-lift:hover::after,
+.card-lift:focus-within::after {
+  opacity: 1;
+  background-position: 0% 0%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover,
+  .card-lift:focus-within { translate: none; }
+  .card-lift::after { transition: opacity 0.2s ease; }
 }
 
 /* Staggered entrance for grids of cards (scroll-driven, falls back to visible) */

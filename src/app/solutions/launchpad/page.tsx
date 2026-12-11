@@ -133,10 +133,7 @@ export default async function LaunchpadPage() {
       <div className="relative">
         <SpaceBackdrop startId={applyOpen ? "apply" : "site-footer"} />
         <main id="main">
-          <Hero
-            s={sec["launchpad.hero"]}
-            programNames={programs.map((p) => p.name)}
-          />
+          <Hero s={sec["launchpad.hero"]} />
           <HowItWorks s={sec["launchpad.how"]} />
           <Programs programs={programs} s={sec["launchpad.programs"]} />
           <Internships s={sec["launchpad.internships"]} />
@@ -161,7 +158,7 @@ export default async function LaunchpadPage() {
           tagline={
             <>
               {sec["launchpad.footer"].slogan && (
-                <p className="font-serif text-[22px] text-white">
+                <p className="text-[22px] text-white">
                   {sec["launchpad.footer"].slogan}
                 </p>
               )}
