@@ -201,6 +201,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | Why us animations (CSS only, off with reduced motion): light running around card borders (`.border-sweep`, always on for the Access card), shine crossing the Access card, icon strokes drawing on scroll (`.icon-draw`), network nodes lighting in turn, comparison rows sliding in, row hover highlight, animated underline on the Launchpad column. Why us intro text now comes from the dashboard. |
 | 2026-12-11 | **Dashboard → Pages**: every block of the Martians home and Launchpad page (plus menus, header buttons, inner page titles, Launchpad footer) is editable, with show/hide for each block and each row; defaults until edited; per-section reset. Menu links to hidden sections disappear; hiding the application form closes applications and switches the header button to Contact. Site settings now holds only company, contact details and social links. |
 | 2026-12-11 | Whole-page starry background on Martians and Launchpad: one fixed full-screen canvas (`SiteBackdrop`, `NetworkCanvas surface="page"`) behind fully transparent sections (`--section-alt: transparent`, owner wanted every section like the hero). Light theme draws soft blue stars (`--page-star-rgb`, `--page-star-alpha`). |
 | 2026-12-11 | Deep feature cards (Access, Candidate Readiness, featured solution card) use the robot-chip tone, gradient `#20235A → #1B1E4A` (Deep Space 30% on Ink), in both themes (`--access-bg`, `--readiness-bg`). |
