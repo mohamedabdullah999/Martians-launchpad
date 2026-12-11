@@ -350,6 +350,13 @@ li:nth-child(4n + 2) > .card-lift { --float-time: 7.2s; --float-delay: -2.1s; }
 li:nth-child(4n + 3) > .card-lift { --float-time: 5.9s; --float-delay: -3.7s; }
 li:nth-child(4n + 4) > .card-lift { --float-time: 6.8s; --float-delay: -1.2s; }
 
+/* Reversed logo: in light mode the hero and footer are Deep Space blue, so
+   the blue parts of the marks turn white there (see BrandMarks.tsx). */
+[data-theme="light"] .bg-hero {
+  --mark-blue: #f3f5f9;
+  --mark-shade: #c9cbef;
+}
+
 /* Staggered entrance for grids of cards (scroll-driven, falls back to visible) */
 @keyframes card-in {
   from { opacity: 0; transform: translateY(28px) scale(0.97); }

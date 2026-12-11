@@ -5,13 +5,15 @@ import { useId } from "react";
  * - MartiansMark: "Mission Bot", the robot astronaut with a planet ring.
  * - LaunchpadMark: "Pixel Head M" lifting off, with a live pixel flame.
  * Motion is plain CSS (see "Brand marks" in globals.css) and stops with
- * prefers-reduced-motion. Colours are the fixed brand colours on purpose:
- * a logo looks the same on light and dark backgrounds.
+ * prefers-reduced-motion. Colours are the fixed brand colours, except the
+ * blue parts, which read `--mark-blue` / `--mark-shade`: on a blue surface
+ * (light-theme heroes and footers) they switch to white so the mark stays
+ * visible (the reversed logo). Orange, red and the ink visor never change.
  */
 
 const C = {
-  blue: "#2A2FBF",
-  shade: "#20238F",
+  blue: "var(--mark-blue, #2A2FBF)",
+  shade: "var(--mark-shade, #20238F)",
   ink: "#0B0D12",
   orange: "#FF5A1F",
   red: "#C8233A",
@@ -61,7 +63,7 @@ export function MartiansMark({
           y1="30"
           x2="60"
           y2="15"
-          stroke={C.blue}
+          style={{ stroke: C.blue }}
           strokeWidth="5"
           strokeLinecap="round"
         />
@@ -72,9 +74,30 @@ export function MartiansMark({
           r="6.5"
           fill={C.orange}
         />
-        <rect x="16" y="56" width="10" height="22" rx="5" fill={C.shade} />
-        <rect x="94" y="56" width="10" height="22" rx="5" fill={C.shade} />
-        <rect x="23" y="28" width="74" height="72" rx="32" fill={C.blue} />
+        <rect
+          x="16"
+          y="56"
+          width="10"
+          height="22"
+          rx="5"
+          style={{ fill: C.shade }}
+        />
+        <rect
+          x="94"
+          y="56"
+          width="10"
+          height="22"
+          rx="5"
+          style={{ fill: C.shade }}
+        />
+        <rect
+          x="23"
+          y="28"
+          width="74"
+          height="72"
+          rx="32"
+          style={{ fill: C.blue }}
+        />
         <rect x="32" y="44" width="56" height="32" rx="16" fill={C.ink} />
         <g className={a("mb-eyes")}>
           <circle cx="48.5" cy="60" r="5.5" fill="#fff" />
@@ -152,7 +175,7 @@ function Pixels({
           y={top + r}
           width="1.02"
           height="1.02"
-          fill={fill[ch]}
+          style={{ fill: fill[ch] }}
         />,
       );
     }),
