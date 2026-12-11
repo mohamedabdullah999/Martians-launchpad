@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { shown, type SectionData } from "@/lib/content/sections";
 import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
 
@@ -90,8 +91,12 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               ) : (
                 <li
                   key={card.index}
-                  className="card-in card-glow card-lift border-sweep group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
+                  className="card-in card-glow card-lift border-sweep border-sweep-on group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
+                  style={
+                    { "--fx-delay": `${card.index * -1.1}s` } as CSSProperties
+                  }
                 >
+                  <span className="card-shimmer" aria-hidden="true" />
                   <CardIcon index={card.index} />
                   <h3 className="font-display text-2xl font-bold">
                     {card.title}
