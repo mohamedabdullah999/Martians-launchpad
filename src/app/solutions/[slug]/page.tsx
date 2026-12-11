@@ -35,19 +35,19 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
 
   return (
     <MartiansShell>
-      <section className="relative overflow-hidden border-b border-line bg-hero text-white">
+      <section className="relative overflow-hidden border-b border-line">
         <NetworkCanvas />
-        <Container className="relative flex flex-col gap-6 pt-[160px] pb-24">
-          <Eyebrow className="text-apply-eyebrow">{pages.solutionLabel}</Eyebrow>
+        <Container className="relative flex flex-col gap-6 pt-16 pb-16">
+          <Eyebrow>{pages.solutionLabel}</Eyebrow>
           {s.logoUrl && (
             // eslint-disable-next-line @next/next/no-img-element -- admin-provided logo URL
             <img src={s.logoUrl} alt="" className="h-16 w-auto self-start object-contain" />
           )}
-          <h1 className="max-w-[880px] font-display text-[clamp(44px,6vw,84px)] leading-[1] font-extrabold tracking-[-0.035em] text-balance">
+          <h1 className="max-w-[880px] font-serif text-[clamp(44px,6vw,84px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance">
             {s.name}
           </h1>
-          {s.tagline && <p className="font-display text-2xl text-accent">{s.tagline}</p>}
-          <p className="max-w-[620px] text-[19px] leading-relaxed text-white/90">{s.summary}</p>
+          {s.tagline && <p className="font-serif text-2xl text-accent-heading">{s.tagline}</p>}
+          <p className="max-w-[620px] text-[19px] leading-relaxed text-muted">{s.summary}</p>
           <Link href="/#contact" className={cn(buttonStyles.primary, buttonStyles.sizeLg, "self-start font-bold")}>
             {pages.serviceBoxButton}
           </Link>
@@ -63,7 +63,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
             <ul className="grid gap-5 md:grid-cols-3">
               {features.map((f) => (
                 <li key={f.id} className="card-in card-lift flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-7">
-                  <h3 className="font-display text-xl font-bold">{f.title}</h3>
+                  <h3 className="text-xl font-semibold">{f.title}</h3>
                   <p className="leading-relaxed text-muted">{f.text}</p>
                 </li>
               ))}

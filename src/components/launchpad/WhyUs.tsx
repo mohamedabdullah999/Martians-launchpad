@@ -4,7 +4,7 @@ import {
   EducationIcon,
   PreparationIcon,
 } from "@/components/ui/CardIcons";
-import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
+import { Container, SectionHead } from "@/components/ui/primitives";
 
 const cardIcons = [EducationIcon, PreparationIcon, AccessIcon];
 
@@ -22,15 +22,14 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
     .filter((c) => c.visible);
   const rows = shown(s.rows);
   return (
-    <section aria-labelledby="why-title" className="bg-section-alt">
-      <Container className="flex flex-col gap-14 py-28">
-        <div className="reveal flex max-w-[680px] flex-col gap-3.5">
-          <Eyebrow>{s.eyebrow}</Eyebrow>
-          <SectionTitle>
-            <span id="why-title">{s.title}</span>
-          </SectionTitle>
-          <p className="text-[17px] leading-relaxed text-muted">{s.text}</p>
-        </div>
+    <section aria-labelledby="why-title">
+      <Container className="flex flex-col gap-14 py-24">
+        <SectionHead
+          eyebrow={s.eyebrow}
+          title={s.title}
+          text={s.text}
+          id="why-title"
+        />
 
         {cards.length > 0 && (
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
@@ -41,7 +40,7 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
                   className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white"
                 >
                   <CardIcon index={card.index} />
-                  <h3 className="font-display text-2xl font-bold">
+                  <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
                     {card.title}
                   </h3>
                   <p className="leading-relaxed text-white/90">{card.text}</p>
@@ -49,10 +48,10 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               ) : (
                 <li
                   key={card.index}
-                  className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
+                  className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-[var(--card-glass)] p-8 backdrop-blur-sm"
                 >
                   <CardIcon index={card.index} />
-                  <h3 className="font-display text-2xl font-bold">
+                  <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
                     {card.title}
                   </h3>
                   <p className="leading-relaxed text-muted">{card.text}</p>
@@ -63,7 +62,7 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
         )}
 
         {s.showTable && rows.length > 0 && (
-          <div className="reveal overflow-x-auto rounded-[20px] border border-line bg-surface">
+          <div className="reveal overflow-x-auto rounded-[20px] border border-line bg-[var(--card-glass)] backdrop-blur-sm">
             <table className="w-full min-w-[560px] border-collapse text-base">
               <caption className="sr-only">
                 {`${s.colLabel}: ${s.colThem} compared with ${s.colUs}`}

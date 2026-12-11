@@ -12,6 +12,14 @@ const bricolage = localFont({
   display: "swap",
 });
 
+/** Large headings: Noto Serif, the open successor of the serif Andela uses. */
+const serif = localFont({
+  src: "./fonts/NotoSerif-Variable.woff2",
+  variable: "--font-noto-serif",
+  weight: "100 900",
+  display: "swap",
+});
+
 const title = `${martians.name} | Tech solutions and talent`;
 
 export const metadata: Metadata = {
@@ -49,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="ltr"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${bricolage.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${bricolage.variable} ${serif.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

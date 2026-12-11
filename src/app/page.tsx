@@ -47,7 +47,7 @@ export default async function Home() {
 
   return (
     <MartiansShell starsFrom={sec["martians.contact"].visible ? "contact" : "site-footer"}>
-      <MartiansHero s={sec["martians.hero"]} />
+      <MartiansHero s={sec["martians.hero"]} services={services} solutions={solutions} />
       <About s={sec["martians.about"]} />
       <Services services={services} s={sec["martians.services"]} />
       <SolutionsGrid solutions={solutions} s={sec["martians.solutions"]} />

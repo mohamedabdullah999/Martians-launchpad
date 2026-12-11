@@ -52,11 +52,15 @@ const defs = {
     page: "martians",
     label: "Menu and header button",
     description: "Used on every Martians page (home, services, partners, solutions, media).",
-    fields: [t("ctaLabel", "Header button")],
+    fields: [t("ctaLabel", "Header button"), tg("showAnnouncement", "Show the announcement bar at the very top"), t("announcement", "Announcement text"), t("announcementLink", "Announcement link text"), t("announcementHref", "Announcement link address")],
     lists: [{ name: "links", label: "Menu links", itemLabel: "Link", titleField: "label", fixed: true, fields: [t("label", "Text")] }],
     defaults: {
       visible: true,
       ctaLabel: "Talk to us",
+      showAnnouncement: true,
+      announcement: "Martians Launchpad is open: courses, career preparation and internships on real projects.",
+      announcementLink: "Apply now",
+      announcementHref: "/solutions/launchpad#apply",
       links: rows([{ label: "Services" }, { label: "Solutions" }, { label: "Partners" }, { label: "Media" }]),
     },
   },
@@ -108,6 +112,7 @@ const defs = {
       t("secondaryCta", "Second button"),
       tg("showMissionCard", "Show the large robot illustration"),
     ],
+    lists: [{ name: "points", label: "Check points under the text", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] }],
     defaults: {
       visible: true,
       eyebrow: "Martians · Tech solutions",
@@ -117,6 +122,7 @@ const defs = {
       primaryCta: "Explore our solutions",
       secondaryCta: "Talk to us",
       showMissionCard: true,
+      points: rows([{ text: "Software for companies" }, { text: "Talent trained on real work" }, { text: "One team, one standard" }]),
     },
   },
   "martians.about": {
@@ -195,11 +201,15 @@ const defs = {
     page: "launchpad",
     label: "Menu and header button",
     description: "Links to hidden sections disappear by themselves.",
-    fields: [t("applyLabel", "Header button")],
+    fields: [t("applyLabel", "Header button"), tg("showAnnouncement", "Show the announcement bar at the very top"), t("announcement", "Announcement text"), t("announcementLink", "Announcement link text"), t("announcementHref", "Announcement link address")],
     lists: [{ name: "links", label: "Menu links", itemLabel: "Link", titleField: "label", fixed: true, fields: [t("label", "Text")] }],
     defaults: {
       visible: true,
       applyLabel: "Apply now",
+      showAnnouncement: true,
+      announcement: "Applications for the first Launchpad cohort are open.",
+      announcementLink: "Apply now",
+      announcementHref: "#apply",
       links: rows([{ label: "Martians" }, { label: "How it works" }, { label: "Programs" }, { label: "Internships" }, { label: "FAQ" }]),
     },
   },
@@ -209,7 +219,7 @@ const defs = {
     fields: [
       tg("showBadge", "Show the badge"),
       t("badge", "Badge text"),
-      t("line1", "Title, first words", "Shown before the blue word."),
+      t("line1", "Title, first words", "Shown before the light blue word."),
       t("word1", "Blue word"),
       t("line2", "Title, words before the orange word"),
       t("word2", "Orange word"),
@@ -219,7 +229,7 @@ const defs = {
       tg("showCard", "Show the large Launchpad illustration"),
     ],
     lists: [
-      { name: "pillars", label: "Points under the buttons", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] },
+      { name: "pillars", label: "Check points under the text", itemLabel: "Point", titleField: "text", fields: [t("text", "Text")] },
     ],
     defaults: {
       visible: true,

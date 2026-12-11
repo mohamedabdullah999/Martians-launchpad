@@ -1,8 +1,8 @@
 import type { SectionData } from "@/lib/content/sections";
 import {
+  ArrowLink,
   Container,
-  Eyebrow,
-  SectionTitle,
+  SectionHead,
   cn,
 } from "@/components/ui/primitives";
 import { JourneyBot } from "@/components/ui/JourneyBot";
@@ -24,27 +24,20 @@ export function HowItWorks({ s }: { s: SectionData<"launchpad.how"> }) {
     .filter((step) => step.visible);
   return (
     <section id="how" aria-labelledby="how-title">
-      <Container className="flex flex-col gap-14 py-28">
-        <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <div className="flex max-w-[640px] flex-col gap-3.5">
-            <Eyebrow>{s.eyebrow}</Eyebrow>
-            <SectionTitle>
-              <span id="how-title">{s.title}</span>
-              {s.subtitle && (
-                <>
-                  <br />
-                  {s.subtitle}
-                </>
-              )}
-            </SectionTitle>
-          </div>
-          <a
-            href="#apply"
-            className="font-semibold text-primary-text hover:underline"
-          >
-            {s.linkLabel}
-          </a>
-        </div>
+      <Container className="flex flex-col gap-14 py-24">
+        <SectionHead
+          eyebrow={s.eyebrow}
+          title={s.title}
+          text={s.subtitle}
+          id="how-title"
+          aside={
+            s.linkLabel ? (
+              <ArrowLink href="#apply">
+                {s.linkLabel.replace(/\s*→\s*$/, "")}
+              </ArrowLink>
+            ) : undefined
+          }
+        />
 
         <div className="relative">
           {/* Journey line fills blue → orange as it scrolls into view */}
@@ -69,7 +62,7 @@ export function HowItWorks({ s }: { s: SectionData<"launchpad.how"> }) {
                 >
                   <JourneyBot stage={stage.stage} size={64} />
                 </span>
-                <h3 className="font-display text-2xl font-bold">
+                <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
                   <span className="sr-only">Stage {stage.stage}: </span>
                   {stage.title}
                 </h3>

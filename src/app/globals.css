@@ -64,6 +64,15 @@
   --header-scrolled: rgba(255, 255, 255, 0.86);
   --header-scrolled-text: var(--ink);
   --network-start: #d9daf3;
+  /* Andela-style pieces */
+  --label-bg: #ffe6dc;
+  --label-text: #0b0d12;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --menu-bg: #ffffff;
+  --announce-bg: #0b0d12;
+  --panel-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
+  --panel-line: rgba(138, 141, 220, 0.35);
+  --card-glass: #ffffff;
   color-scheme: light;
 }
 
@@ -81,7 +90,7 @@
   /* Deep Space is too dark for small shapes on Ink; the robot uses a lighter shade */
   --bot: #5559cc;
   --accent-soft: rgba(255, 90, 31, 0.18);
-  --learn-word: var(--primary);
+  --learn-word: #8a8ddc; /* Nebula: Deep Space is too dark for thin serif text on Ink */
   --accent-chip-text: var(--accent);
   --accent-heading: var(--accent);
   --input-bg: #15171b;
@@ -113,13 +122,24 @@
   --header-scrolled: rgba(11, 13, 18, 0.82);
   --header-scrolled-text: #ffffff;
   --network-start: #8a8ddc;
+  --label-bg: rgba(255, 90, 31, 0.14);
+  --label-text: #ff8a5e;
+  --nav-bg: rgba(11, 13, 18, 0.88);
+  --menu-bg: #101218;
+  --announce-bg: #1b1e4a;
+  --panel-bg: linear-gradient(160deg, #20235a 0%, #1b1e4a 100%);
+  --panel-line: rgba(138, 141, 220, 0.28);
+  --card-glass: rgba(24, 26, 31, 0.72);
   color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  /* Andela-style type: serif for big headings, clean sans for everything else */
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), Georgia, "Times New Roman", serif;
+  --font-brand: var(--font-bricolage), var(--font-geist-sans), sans-serif; /* wordmark only */
 
   --color-primary: var(--primary);
   --color-accent: var(--accent);
@@ -166,7 +186,7 @@
 ------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -417,14 +437,10 @@ svg [class*="fx-"] { transform-box: fill-box; transition: transform 0.45s var(--
 .fx-node { fill: transparent; transition-delay: var(--d, 0s); }
 .group:hover .fx-node { fill: var(--accent); transform: scale(1.15); }
 
-/* Build: brackets open, cursor blinks */
-.group:hover .fx-br-l { transform: translateX(-1.5px); }
-.group:hover .fx-br-r { transform: translateX(1.5px); }
-.fx-slash { transform-origin: center; }
-.group:hover .fx-slash { opacity: 0; transform: scaleY(0.4); }
-.fx-cursor { opacity: 0; }
-.group:hover .fx-cursor { animation: fx-cursor 1s steps(1) 0.2s infinite; }
-@keyframes fx-cursor { 0% { opacity: 1; } 50% { opacity: 0; } }
+/* Build: the top block lifts, then drops into place */
+.fx-block { transition-timing-function: var(--spring); }
+.group:hover .fx-block { animation: fx-drop 0.7s var(--ease-out); }
+@keyframes fx-drop { 0% { transform: translateY(0); } 35% { transform: translateY(-3.5px); } 70% { transform: translateY(0.6px); } 100% { transform: translateY(0); } }
 
 /* Grow: the rocket lifts off on a pixel flame */
 .group:hover .fx-rocket { transform: translate(2px, -2px); }
@@ -445,4 +461,89 @@ svg [class*="fx-"] { transform-box: fill-box; transition: transform 0.45s var(--
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Andela-style layout pieces (2026-12-11)
+   Simple: serif headings, small label chips, split feature cards,
+   patterned art panels, logo marquee. No code symbols anywhere.
+------------------------------------------------------------------- */
+.label-chip {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  background: var(--label-bg);
+  color: var(--label-text);
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Art panel: deep space card with a hatched corner and a pixel-dot corner */
+.panel-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--panel-bg);
+}
+.panel-art::before,
+.panel-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Flipped cards mirror the corner patterns */
+.panel-art::before,
+.panel-art::after { transform: scaleX(var(--flip, 1)); }
+.panel-art::before {
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: 46%;
+  background: repeating-linear-gradient(-45deg, var(--panel-line) 0 2px, transparent 2px 9px);
+  clip-path: polygon(0 18%, 100% 100%, 0 100%);
+}
+.panel-art::after {
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  height: 58%;
+  background-image: radial-gradient(var(--panel-line) 1.2px, transparent 1.4px);
+  background-size: 7px 7px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 40%);
+}
+
+/* Small square arrow chip after text links */
+.arrow-chip {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--ink);
+  transition: transform 0.2s var(--ease-out, ease-out);
+}
+.group:hover .arrow-chip,
+a:hover > .arrow-chip { transform: translateX(3px); }
+
+/* Endless strip (logos, program names). Paused for reduced motion below. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee var(--marquee-time, 40s) linear infinite; }
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-mask:hover .marquee { animation-play-state: paused; }
+
+/* Mega menu panel opens with a short drop */
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+.menu-in { animation: menu-in 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .menu-in { animation: none; }
 }

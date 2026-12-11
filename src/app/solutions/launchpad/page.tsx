@@ -8,7 +8,7 @@ import {
   getSiteSettings,
   getSolution,
 } from "@/lib/content/queries";
-import { Header } from "@/components/layout/Header";
+import { Header, type MenuItem } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/launchpad/Hero";
 import { HowItWorks } from "@/components/launchpad/HowItWorks";
@@ -70,6 +70,35 @@ export default async function LaunchpadPage() {
     .map(({ label, href }) => ({ label, href }));
   const applyOpen = sec["launchpad.apply"].visible;
 
+  // Programs open a mega menu: up to three programs, each a column.
+  const menu: MenuItem[] = links.map((l) =>
+    l.href === "#programs" && programs.length > 0
+      ? {
+          ...l,
+          columns: programs.slice(0, 3).map((p, i) => ({
+            tag: p.level,
+            title: p.name,
+            text: p.description,
+            href: "#programs",
+            cta: "See the program",
+            art: {
+              kind: "bot" as const,
+              stage: ((i % 4) + 1) as 1 | 2 | 3 | 4,
+            },
+          })),
+          more: { label: "All programs", href: "#programs" },
+        }
+      : l,
+  );
+  const announcement =
+    head.showAnnouncement && head.announcement && applyOpen
+      ? {
+          text: head.announcement,
+          linkLabel: head.announcementLink,
+          href: head.announcementHref || "#apply",
+        }
+      : null;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -92,7 +121,8 @@ export default async function LaunchpadPage() {
       <Header
         name={launchpad.name}
         homeHref={launchpad.href}
-        links={links}
+        links={menu}
+        announcement={announcement}
         cta={
           applyOpen
             ? { label: head.applyLabel || "Apply now", href: "#apply" }
@@ -103,7 +133,10 @@ export default async function LaunchpadPage() {
       <div className="relative">
         <SpaceBackdrop startId={applyOpen ? "apply" : "site-footer"} />
         <main id="main">
-          <Hero s={sec["launchpad.hero"]} />
+          <Hero
+            s={sec["launchpad.hero"]}
+            programNames={programs.map((p) => p.name)}
+          />
           <HowItWorks s={sec["launchpad.how"]} />
           <Programs programs={programs} s={sec["launchpad.programs"]} />
           <Internships s={sec["launchpad.internships"]} />
@@ -128,7 +161,7 @@ export default async function LaunchpadPage() {
           tagline={
             <>
               {sec["launchpad.footer"].slogan && (
-                <p className="font-display text-[22px] text-white">
+                <p className="font-serif text-[22px] text-white">
                   {sec["launchpad.footer"].slogan}
                 </p>
               )}

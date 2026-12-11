@@ -3,17 +3,29 @@ import { ApplicationForm } from "@/components/application-form/ApplicationForm";
 import { Container } from "@/components/ui/primitives";
 import { shown, type SectionData } from "@/lib/content/sections";
 
-export function Apply({ fields, contact, s }: { fields: string[]; contact: string; s: SectionData<"launchpad.apply"> }) {
+export function Apply({
+  fields,
+  contact,
+  s,
+}: {
+  fields: string[];
+  contact: string;
+  s: SectionData<"launchpad.apply">;
+}) {
   if (!s.visible) return null;
   const reassurance = shown(s.points);
   return (
-    <section id="apply" aria-labelledby="apply-title" className="bg-hero text-white">
+    <section
+      id="apply"
+      aria-labelledby="apply-title"
+      className="bg-hero text-white"
+    >
       <Container className="relative flex flex-wrap items-start gap-14 py-28">
-        <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-28">
-          <Eyebrow className="text-apply-eyebrow">{s.eyebrow}</Eyebrow>
+        <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5.5 lg:sticky lg:top-24">
+          <Eyebrow>{s.eyebrow}</Eyebrow>
           <h2
             id="apply-title"
-            className="font-display text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance"
+            className="font-serif text-[clamp(32px,3.4vw,46px)] leading-[1.12] font-normal tracking-[-0.015em] text-balance"
           >
             {s.title}{" "}
             <span className="text-apply-highlight underline decoration-accent decoration-[0.08em] underline-offset-[0.14em]">
@@ -25,7 +37,10 @@ export function Apply({ fields, contact, s }: { fields: string[]; contact: strin
             <ul className="flex flex-col gap-3 text-[15px] text-apply-muted">
               {reassurance.map((r) => (
                 <li key={r.text} className="flex items-center gap-2.5">
-                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  <span
+                    className="size-1.5 rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
                   {r.text}
                 </li>
               ))}

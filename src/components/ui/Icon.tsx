@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 
 /** Icon set the admin can pick from for services. Add a key here to offer a new icon. */
 export const icons: Record<string, ReactNode> = {
-  code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+  /* key kept as "code" for saved services; drawn as a laptop (no code symbols) */
+  code: (
+    <>
+      <rect x="4" y="5" width="16" height="11" rx="1.5" />
+      <path d="M2 19h20" />
+    </>
+  ),
   pen: (
     <>
       <path d="M12 20h9" />
@@ -25,14 +31,18 @@ export const icons: Record<string, ReactNode> = {
   ),
   chart: <path d="M3 3v18h18M7 15l4-4 3 3 5-6" />,
   shield: <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />,
-  cloud: <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.5V17a2 2 0 0 0 2 2z" />,
+  cloud: (
+    <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.5V17a2 2 0 0 0 2 2z" />
+  ),
   users: (
     <>
       <circle cx="9" cy="8" r="3.5" />
       <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6" />
     </>
   ),
-  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+  phone: (
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+  ),
   mail: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -55,7 +65,15 @@ export const icons: Record<string, ReactNode> = {
 
 export const iconNames = Object.keys(icons);
 
-export function Icon({ name, size = 24, className }: { name: string; size?: number; className?: string }) {
+export function Icon({
+  name,
+  size = 24,
+  className,
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
   return (
     <svg
       className={className}

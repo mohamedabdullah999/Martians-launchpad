@@ -30,19 +30,19 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <MartiansShell>
-      <section className="relative overflow-hidden border-b border-line bg-hero text-white">
+      <section className="relative overflow-hidden border-b border-line">
         <NetworkCanvas />
-        <Container className="relative flex flex-col gap-6 pt-[150px] pb-20">
-          <Link href="/services" className="self-start text-sm font-semibold text-white/80 hover:text-white">
+        <Container className="relative flex flex-col gap-6 pt-16 pb-16">
+          <Link href="/services" className="self-start text-sm font-semibold text-muted hover:text-text">
             ← All services
           </Link>
           <span className="flex size-16 items-center justify-center rounded-2xl bg-white/10">
             <Icon name={service.icon} size={30} />
           </span>
-          <h1 className="max-w-[860px] font-display text-[clamp(40px,5.6vw,76px)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance">
+          <h1 className="max-w-[860px] font-serif text-[clamp(40px,5.6vw,76px)] leading-[1.1] font-normal tracking-[-0.015em] text-balance">
             {service.title}
           </h1>
-          {service.summary && <p className="max-w-[640px] text-[19px] leading-relaxed text-white/90">{service.summary}</p>}
+          {service.summary && <p className="max-w-[640px] text-[19px] leading-relaxed text-muted">{service.summary}</p>}
         </Container>
       </section>
 
@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Prose text={service.details || service.summary} />
         </article>
         <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-4 self-start rounded-[24px] border border-line bg-surface p-7 lg:sticky lg:top-28">
-          <h2 className="font-display text-2xl font-bold">{pages.serviceBoxTitle}</h2>
+          <h2 className="text-2xl font-semibold">{pages.serviceBoxTitle}</h2>
           <p className="text-muted">{pages.serviceBoxText}</p>
           <Link href="/#contact" className={cn(buttonStyles.primary, buttonStyles.sizeMd, "self-start")}>
             {pages.serviceBoxButton}
@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {others.length > 0 && (
         <Container className="flex flex-col gap-6 pb-28">
-          <h2 className="font-display text-3xl font-bold">{pages.otherServices}</h2>
+          <h2 className="font-serif text-4xl font-normal">{pages.otherServices}</h2>
           <ul className="grid gap-5 md:grid-cols-3">
             {others.map((s) => (
               <li key={s.id}>
@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <span className="flex size-11 items-center justify-center rounded-xl bg-chip text-chip-text">
                     <Icon name={s.icon} />
                   </span>
-                  <span className="font-display text-lg font-bold">{s.title}</span>
+                  <span className="text-lg font-semibold">{s.title}</span>
                   <span className="text-sm text-muted">{s.summary}</span>
                 </Link>
               </li>

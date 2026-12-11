@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronChip } from "@/components/ui/primitives";
+
 export const SELECT_PROGRAM_EVENT = "select-program";
 
 /** Scrolls to the form and pre-fills "field of interest" without reloading the page. */
@@ -12,16 +14,11 @@ export function ProgramApplyLink({ program }: { program: string }) {
           new CustomEvent(SELECT_PROGRAM_EVENT, { detail: program }),
         )
       }
-      className="font-semibold text-primary-text hover:underline"
+      className="group inline-flex items-center gap-2 font-medium text-accent-heading hover:underline"
       aria-label={`Apply for ${program}`}
     >
-      Apply for this track{" "}
-      <span
-        className="inline-block transition-transform duration-300 group-hover:translate-x-1"
-        aria-hidden="true"
-      >
-        →
-      </span>
+      Apply for this track
+      <ChevronChip />
     </a>
   );
 }

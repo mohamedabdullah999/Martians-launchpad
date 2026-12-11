@@ -44,10 +44,10 @@ export function MediaCard({ post }: { post: MediaPost }) {
           <video src={post.mediaUrl} controls preload="metadata" className="aspect-video w-full bg-black" />
         ))}
       <div className="flex flex-1 flex-col gap-2.5 p-6">
-        <span className="font-mono text-xs tracking-[0.06em] text-muted uppercase">
+        <span className="text-[13px] text-muted">
           {post.kind} · <time dateTime={post.publishedAt}>{dateFmt.format(new Date(post.publishedAt))}</time>
         </span>
-        <h3 className="font-display text-xl font-bold">{post.title}</h3>
+        <h3 className="text-xl font-semibold">{post.title}</h3>
         {post.body && <p className="leading-relaxed whitespace-pre-line text-muted">{post.body}</p>}
       </div>
     </article>

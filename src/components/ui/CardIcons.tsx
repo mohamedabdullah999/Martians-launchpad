@@ -6,7 +6,12 @@
 
 type Props = { size?: number; color?: string; className?: string };
 
-function Frame({ size = 36, color = "currentColor", className, children }: Props & { children: React.ReactNode }) {
+function Frame({
+  size = 36,
+  color = "currentColor",
+  className,
+  children,
+}: Props & { children: React.ReactNode }) {
   return (
     <svg
       className={`icon-draw overflow-visible ${className ?? ""}`}
@@ -42,7 +47,11 @@ export function EducationIcon(p: Props) {
 export function PreparationIcon(p: Props) {
   return (
     <Frame {...p}>
-      <path className="fx-handle" pathLength={1} d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path
+        className="fx-handle"
+        pathLength={1}
+        d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+      />
       <rect pathLength={1} x="3" y="7" width="18" height="13" rx="2" />
       <path className="fx-lid" pathLength={1} d="M3 13h18" />
     </Frame>
@@ -54,7 +63,11 @@ export function AccessIcon(p: Props) {
   return (
     <Frame {...p}>
       <path pathLength={1} d="M7 15.5l3.5-2.5M13.8 10.8 17 8.5" />
-      <path className="fx-signal" pathLength={1} d="M7 15.5l3.5-2.5M13.8 10.8 17 8.5" />
+      <path
+        className="fx-signal"
+        pathLength={1}
+        d="M7 15.5l3.5-2.5M13.8 10.8 17 8.5"
+      />
       <circle className="fx-node" cx="5" cy="17" r="2.5" />
       <circle className="fx-node [--d:0.12s]" cx="12" cy="12" r="2" />
       <circle className="fx-node [--d:0.24s]" cx="19" cy="7" r="2.5" />
@@ -62,14 +75,21 @@ export function AccessIcon(p: Props) {
   );
 }
 
-/** Code: the brackets open and a cursor blinks between them. */
-export function CodeIcon(p: Props) {
+/** Build: three blocks; on hover the top block drops into place. */
+export function BuildIcon(p: Props) {
   return (
     <Frame {...p}>
-      <path className="fx-br-l" pathLength={1} d="m8 7-5 5 5 5" />
-      <path className="fx-br-r" pathLength={1} d="m16 7 5 5-5 5" />
-      <path className="fx-slash" pathLength={1} d="m14 4-4 16" />
-      <rect className="fx-cursor" x="11.2" y="8" width="1.6" height="8" rx="0.4" fill="var(--accent)" stroke="none" />
+      <rect pathLength={1} x="3" y="14" width="8" height="7" rx="1.2" />
+      <rect pathLength={1} x="13" y="14" width="8" height="7" rx="1.2" />
+      <rect
+        className="fx-block"
+        pathLength={1}
+        x="8"
+        y="4"
+        width="8"
+        height="7"
+        rx="1.2"
+      />
     </Frame>
   );
 }
@@ -79,12 +99,30 @@ export function RocketIcon(p: Props) {
   return (
     <Frame {...p}>
       <g className="fx-rocket">
-        <path pathLength={1} d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-        <path pathLength={1} d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" />
+        <path
+          pathLength={1}
+          d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"
+        />
+        <path
+          pathLength={1}
+          d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"
+        />
         <g className="fx-flame" stroke="none" shapeRendering="crispEdges">
-          <rect x="4.5" y="15.5" width="2.2" height="2.2" fill="var(--accent)" />
+          <rect
+            x="4.5"
+            y="15.5"
+            width="2.2"
+            height="2.2"
+            fill="var(--accent)"
+          />
           <rect x="3" y="17.7" width="2.2" height="2.2" fill="var(--accent)" />
-          <rect x="1.6" y="19.9" width="2.2" height="2.2" fill="var(--emphasis)" />
+          <rect
+            x="1.6"
+            y="19.9"
+            width="2.2"
+            height="2.2"
+            fill="var(--emphasis)"
+          />
         </g>
       </g>
     </Frame>

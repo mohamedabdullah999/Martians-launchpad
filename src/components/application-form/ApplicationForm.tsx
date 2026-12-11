@@ -214,7 +214,7 @@ export function ApplicationForm({ fields, contact }: { fields: string[]; contact
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 className="font-display text-[28px] font-bold">Application received</h3>
+        <h3 className="font-serif text-[28px] font-normal">Application received</h3>
         <p className="max-w-[480px] leading-relaxed text-muted">
           Thank you. Our team will review your application and contact you by phone, WhatsApp or email at{" "}
           <strong className="text-text">{phase.email}</strong>.
@@ -247,7 +247,7 @@ export function ApplicationForm({ fields, contact }: { fields: string[]; contact
             <span className="sr-only">Step {step + 1} of 3: </span>
             {STEPS[step]}
           </h3>
-          <span className="font-mono text-[13px] text-muted" aria-hidden="true">
+          <span className="text-[13px] text-muted" aria-hidden="true">
             Step {step + 1} of 3
           </span>
         </div>
