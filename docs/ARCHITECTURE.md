@@ -75,7 +75,7 @@ src/
     application-form/  The 3-step application form
     network/     Animated network background (canvas, no library)
     brand/       Animated logos (MartiansMark, LaunchpadMark)
-    ui/          Primitives, icons, robot illustration, card glow, skip link
+    ui/          Primitives, icons, acted-out card icons (CardIcons), robot illustration, skip link
   config/brand.ts         Martians + Launchpad names, slugs, descriptions
   content/launchpad.ts    Fixed Launchpad copy
   lib/
@@ -201,6 +201,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | Crafted card hover motion (`src/components/ui/CardIcons.tsx` + "Card icons" CSS): each icon acts out its meaning on hover (cap tips and tassel swings, briefcase opens, a signal runs through the network, code brackets open with a blinking cursor, rocket lifts off on the pixel flame) and a thin orange line draws across the card's top edge (`.card-fx`). Spring easing, hover-only, off with reduced motion. Applied to Why us and About cards. |
 | 2026-12-11 | **Anti-template design pass.** Removed effects that read as generic AI design: cursor-following glow (`CardGlow` deleted), border light sweep and shine on cards, floating cards, animated table underline; card hover is now just an orange border. Fake dashboard cards in both heroes replaced by the large animated brand marks (section toggles renamed; `missionLabel/missionNext` and the Launchpad `path` list removed). Section labels are a pixel marker from the Launchpad logo + plain text (`Eyebrow`, `PixelMark`) instead of uppercase mono; hero pill badges became the same label. Services show as an editorial list (icon, name, line, arrow) instead of a card grid. |
 | 2026-12-11 | The Access card effects (always-on border light + shine) now run on every Why us card and the About cards of the Martians home, each offset in time (`--fx-delay`) so they don't move in sync. |
 | 2026-12-11 | Footer copyright year is a site setting (`copyrightYear`, default 2027; empty = current year). Removed the 01/02/03 step numbers from the Launchpad hero points, How it works and Internships (orange dots on the hero points instead). |

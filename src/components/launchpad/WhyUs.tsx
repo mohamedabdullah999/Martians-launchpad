@@ -1,57 +1,17 @@
 import { shown, type SectionData } from "@/lib/content/sections";
+import {
+  AccessIcon,
+  EducationIcon,
+  PreparationIcon,
+} from "@/components/ui/CardIcons";
 import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
 
-// pathLength=1 lets CSS "draw" each stroke as the card scrolls in (.icon-draw).
-const cardIcons = [
-  <>
-    <path key="a" pathLength={1} d="M2 8l10-5 10 5-10 5z" />
-    <path key="b" pathLength={1} d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
-  </>,
-  <>
-    <rect key="a" pathLength={1} x="3" y="7" width="18" height="13" rx="2" />
-    <path
-      key="b"
-      pathLength={1}
-      d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"
-    />
-  </>,
-  <>
-    <path key="d" pathLength={1} d="M7 15.5l3.5-2.5M13.8 10.8 17 8.5" />
-    {/* the three nodes light up one after another, like a signal passing through */}
-    <circle key="a" className="node-pulse" cx="5" cy="17" r="2.5" />
-    <circle
-      key="c"
-      className="node-pulse [animation-delay:0.4s]"
-      cx="12"
-      cy="12"
-      r="2"
-    />
-    <circle
-      key="b"
-      className="node-pulse [animation-delay:0.8s]"
-      cx="19"
-      cy="7"
-      r="2.5"
-    />
-  </>,
-];
+const cardIcons = [EducationIcon, PreparationIcon, AccessIcon];
 
 function CardIcon({ index }: { index: number }) {
+  const Glyph = cardIcons[index] ?? EducationIcon;
   return (
-    <svg
-      className="icon-draw transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6"
-      width="36"
-      height="36"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={index === 2 ? "var(--access-icon)" : "var(--primary-text)"}
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {cardIcons[index]}
-    </svg>
+    <Glyph color={index === 2 ? "var(--access-icon)" : "var(--primary-text)"} />
   );
 }
 
@@ -78,9 +38,8 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               card.index === 2 ? (
                 <li
                   key={card.index}
-                  className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white"
+                  className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-transparent [background:var(--access-bg)] p-8 text-white"
                 >
-                  
                   <CardIcon index={card.index} />
                   <h3 className="font-display text-2xl font-bold">
                     {card.title}
@@ -90,9 +49,8 @@ export function WhyUs({ s }: { s: SectionData<"launchpad.why"> }) {
               ) : (
                 <li
                   key={card.index}
-                  className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
+                  className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-8"
                 >
-                  
                   <CardIcon index={card.index} />
                   <h3 className="font-display text-2xl font-bold">
                     {card.title}

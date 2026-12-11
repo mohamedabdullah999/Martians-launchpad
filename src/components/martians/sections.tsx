@@ -11,6 +11,7 @@ import {
 import { Icon } from "@/components/ui/Icon";
 import { JourneyBot } from "@/components/ui/JourneyBot";
 import { MartiansMark } from "@/components/brand/BrandMarks";
+import { CodeIcon, RocketIcon } from "@/components/ui/CardIcons";
 import type {
   MediaPost,
   Partner,
@@ -62,8 +63,14 @@ export function MartiansHero({ s }: { s: SectionData<"martians.hero"> }) {
 
         {/* The Martians mark, large and alive */}
         {s.showMissionCard && (
-          <div className="hero-fade hidden flex-[1_1_300px] justify-center md:flex" aria-hidden="true">
-            <MartiansMark size={360} className="hero-mark drop-shadow-[0_30px_70px_rgba(42,47,191,0.45)]" />
+          <div
+            className="hero-fade hidden flex-[1_1_300px] justify-center md:flex"
+            aria-hidden="true"
+          >
+            <MartiansMark
+              size={360}
+              className="hero-mark drop-shadow-[0_30px_70px_rgba(42,47,191,0.45)]"
+            />
           </div>
         )}
       </Container>
@@ -72,6 +79,13 @@ export function MartiansHero({ s }: { s: SectionData<"martians.hero"> }) {
 }
 
 const missionIcons = ["code", "rocket", "users", "chart"];
+
+/** First two highlight cards get acted-out icons (build, grow); others use the static set. */
+function MissionIcon({ index }: { index: number }) {
+  if (index === 0) return <CodeIcon size={24} />;
+  if (index === 1) return <RocketIcon size={24} />;
+  return <Icon name={missionIcons[index % missionIcons.length]} />;
+}
 
 export function About({ s }: { s: SectionData<"martians.about"> }) {
   if (!s.visible) return null;
@@ -93,11 +107,10 @@ export function About({ s }: { s: SectionData<"martians.about"> }) {
             {missions.map((m, i) => (
               <li
                 key={i}
-                className="card-in card-lift group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
+                className="card-in card-lift card-fx group relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border border-line bg-surface p-7"
               >
-                
-                <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-transform duration-300 group-hover:-rotate-6">
-                  <Icon name={missionIcons[i % missionIcons.length]} />
+                <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text">
+                  <MissionIcon index={i} />
                 </span>
                 <h3 className="font-display text-2xl font-bold">{m.title}</h3>
                 <p className="leading-relaxed text-muted">{m.text}</p>
@@ -123,8 +136,12 @@ export function ServiceCards({ services }: { services: Service[] }) {
             <span className="flex size-12 items-center justify-center rounded-xl bg-chip text-chip-text transition-colors group-hover:bg-accent group-hover:text-ink md:size-14">
               <Icon name={s.icon} />
             </span>
-            <h3 className="font-display text-2xl font-bold tracking-[-0.01em] md:text-[28px]">{s.title}</h3>
-            <p className="col-start-2 leading-relaxed text-muted md:col-start-3 md:row-start-1">{s.summary}</p>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.01em] md:text-[28px]">
+              {s.title}
+            </h3>
+            <p className="col-start-2 leading-relaxed text-muted md:col-start-3 md:row-start-1">
+              {s.summary}
+            </p>
             <span
               className="col-start-3 row-start-1 text-2xl transition-transform duration-300 group-hover:translate-x-1.5 md:col-start-4"
               aria-hidden="true"
