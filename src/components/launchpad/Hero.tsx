@@ -25,7 +25,7 @@ const pathSteps = [
     title: "Build Skills",
     note: "3 portfolio projects",
     state: "done",
-    line: "bg-linear-to-b from-primary to-accent",
+    line: "bg-accent",
   },
   {
     title: "Get Prepared",
@@ -67,7 +67,7 @@ export function Hero() {
             </span>
             <span className="flex flex-wrap items-center gap-[0.18em]">
               <span
-                className="hero-line inline-block h-[0.09em] w-[1.4em] rounded-full bg-linear-to-r from-[var(--learn-word)] to-accent"
+                className="hero-line inline-block h-[0.09em] w-[1.4em] rounded-full bg-[linear-gradient(90deg,var(--learn-word)_0_50%,var(--accent)_50%_100%)]"
                 aria-hidden="true"
               />
               <span className="hero-earn">

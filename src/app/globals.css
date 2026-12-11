@@ -16,8 +16,6 @@
   --emphasis: #c8233a; /* Flare Red */
   --ink: #0b0d12;
   /* Journey blends (primary → accent) */
-  --journey-1: #703d8a;
-  --journey-2: #c34e4c;
   /* Hero title: "Learn" in brand blue, "Earn" in Mars Orange */
   --learn-word: #b8baf0; /* light mode: hero background is the brand blue itself */
 
@@ -35,7 +33,7 @@
   --bot: var(--primary);
   --accent-soft: #ffdbce;
   --accent-chip-text: #0b0d12;
-  --accent-heading: #b23f16;
+  --accent-heading: var(--accent); /* one orange everywhere: the logo flame #FF5A1F */
   --input-bg: #ffffff;
   --input-line: #d5d9e2;
   --prefix-bg: #f7f8fb;
@@ -48,7 +46,7 @@
   --path-bg: rgba(255, 255, 255, 0.96);
   --readiness-bg: var(--ink);
   --readiness-check: var(--accent);
-  --readiness-fill: linear-gradient(90deg, var(--primary), var(--accent));
+  --readiness-fill: var(--accent);
   --avatar-bg: var(--primary);
   --access-bg: var(--ink);
   --access-icon: var(--accent);
@@ -118,8 +116,6 @@
   --color-accent: var(--accent);
   --color-emphasis: var(--emphasis);
   --color-ink: var(--ink);
-  --color-journey-1: var(--journey-1);
-  --color-journey-2: var(--journey-2);
 
   --color-bg: var(--bg);
   --color-bg-alt: var(--bg-alt);
@@ -260,7 +256,7 @@ summary::-webkit-details-marker {
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
     color-mix(in srgb, var(--accent) 14%, transparent),
-    color-mix(in srgb, var(--primary) 10%, transparent) 40%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 40%,
     transparent 70%
   );
 }
@@ -278,7 +274,7 @@ summary::-webkit-details-marker {
 .card-lift:hover {
   transform: translateY(-6px);
   box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--primary) 45%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-color: var(--accent);
 }
 
 /* Gentle float for the hero journey card */

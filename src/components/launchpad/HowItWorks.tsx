@@ -4,7 +4,8 @@ import { JourneyBot } from "@/components/ui/JourneyBot";
 
 // Each stage moves one step from blue (learn) to orange (earn),
 // and the robot powers up: standing, igniting, lifting off, flying.
-const ringStyles = ["border-primary", "border-journey-1", "border-journey-2", "border-accent"];
+// Blue while learning, Mars Orange (#FF5A1F, the logo flame) from preparation to lift-off.
+const ringStyles = ["border-primary", "border-primary", "border-accent", "border-accent"];
 
 export function HowItWorks() {
   return (
@@ -27,7 +28,7 @@ export function HowItWorks() {
         <div className="relative">
           {/* Journey line fills blue → orange as it scrolls into view */}
           <div className="absolute top-[46px] right-12 left-12 hidden h-1 overflow-hidden rounded-full bg-track md:block" aria-hidden="true">
-            <div className="journey-fill size-full rounded-full bg-linear-to-r from-primary to-accent" />
+            <div className="journey-fill size-full rounded-full bg-[linear-gradient(90deg,var(--primary)_0_50%,var(--accent)_50%_100%)]" />
           </div>
           <ol className="relative flex flex-wrap gap-8">
             {journey.map((stage, i) => (

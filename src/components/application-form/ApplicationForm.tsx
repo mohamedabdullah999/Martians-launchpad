@@ -252,7 +252,7 @@ export function ApplicationForm({ fields, contact }: { fields: string[]; contact
           </span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true">
-          <div className="h-full rounded-full bg-linear-to-r from-primary to-accent transition-[width] duration-300" style={{ width: progress }} />
+          <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: progress }} />
         </div>
       </div>
 

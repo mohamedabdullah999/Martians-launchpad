@@ -197,6 +197,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | One orange everywhere: every orange is exactly `#FF5A1F` (the logo flame). Removed the purple/rose journey tones and blue→orange blends; journey line is blue then orange, progress bars and light-mode orange headings use `--accent`. |
 | 2026-12-11 | Martians home hero title smaller (`clamp(36px, 4.2vw, 60px)`) so it sits on two bold lines on desktop. |
 | 2026-12-05 | Launchpad landing page, application form, Neon DB, Basic Auth admin |
 | 2026-12-08 | New identity colours (Deep Space #2A2FBF, Mars Orange #FF5A1F), robot journey steps, card animations |
