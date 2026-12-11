@@ -197,7 +197,7 @@ Export from Neon with `pg_dump --data-only --inserts` (or the CSV export per tab
 
 | Date | Change |
 |---|---|
-| 2026-12-11 | Whole-page starry background on Martians and Launchpad: one fixed full-screen canvas (`SiteBackdrop`, `NetworkCanvas surface="page"`) behind transparent sections; alternate sections use a light tint (`--section-alt`). Light theme draws soft blue stars (`--page-star-rgb`, `--page-star-alpha`). |
+| 2026-12-11 | Whole-page starry background on Martians and Launchpad: one fixed full-screen canvas (`SiteBackdrop`, `NetworkCanvas surface="page"`) behind fully transparent sections (`--section-alt: transparent`, owner wanted every section like the hero). Light theme draws soft blue stars (`--page-star-rgb`, `--page-star-alpha`). |
 | 2026-12-11 | Deep feature cards (Access, Candidate Readiness, featured solution card) use the robot-chip tone, gradient `#20235A → #1B1E4A` (Deep Space 30% on Ink), in both themes (`--access-bg`, `--readiness-bg`). |
 | 2026-12-11 | One orange everywhere: every orange is exactly `#FF5A1F` (the logo flame). Removed the purple/rose journey tones and blue→orange blends; journey line is blue then orange, progress bars and light-mode orange headings use `--accent`. |
 | 2026-12-11 | Martians home hero title smaller (`clamp(36px, 4.2vw, 60px)`) so it sits on two bold lines on desktop. |

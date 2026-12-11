@@ -42,7 +42,7 @@
   --page-network: #8a8ddc;
   --page-star-rgb: 42, 47, 191;
   --page-star-alpha: 0.35;
-  --section-alt: rgba(42, 47, 191, 0.035);
+  --section-alt: transparent;
   --success: #157f3b;
   --track: #eef0f5;
   --hero-bg: var(--primary);
@@ -91,7 +91,7 @@
   --page-network: #8a8ddc;
   --page-star-rgb: 255, 255, 255;
   --page-star-alpha: 0.85;
-  --section-alt: rgba(255, 255, 255, 0.025);
+  --section-alt: transparent;
   --success: #5ee08f;
   --track: rgba(255, 255, 255, 0.1);
   --hero-bg: var(--ink);
