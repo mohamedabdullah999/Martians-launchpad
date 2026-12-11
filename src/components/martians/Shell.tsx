@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CardGlow } from "@/components/ui/CardGlow";
 import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
+import { SiteBackdrop } from "@/components/network/SiteBackdrop";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { martiansCta, martiansNav } from "./nav";
 
@@ -24,6 +25,7 @@ export async function MartiansShell({
     <>
       <SkipLink />
       <CardGlow />
+      <SiteBackdrop />
       <Header name={site.companyName} links={martiansNav} cta={martiansCta} />
       <div className="relative">
         <SpaceBackdrop startId={starsFrom} />

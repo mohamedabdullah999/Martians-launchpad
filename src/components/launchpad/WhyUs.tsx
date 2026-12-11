@@ -4,7 +4,7 @@ import { Container, Eyebrow, SectionTitle } from "@/components/ui/primitives";
 
 export function WhyUs() {
   return (
-    <section aria-labelledby="why-title" className="bg-bg-alt">
+    <section aria-labelledby="why-title" className="bg-section-alt">
       <Container className="flex flex-col gap-14 py-28">
         <div className="reveal flex max-w-[680px] flex-col gap-3.5">
           <Eyebrow>Why choose us</Eyebrow>

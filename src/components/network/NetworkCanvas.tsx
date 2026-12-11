@@ -20,24 +20,47 @@ import { useEffect, useRef } from "react";
  *  - a field of small twinkling stars behind the network
  */
 
-type Node = { x: number; y: number; vx: number; vy: number; r: number; hub: boolean };
+type Node = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  hub: boolean;
+};
 /** Background star: fixed position, twinkles on its own rhythm. */
-type Star = { x: number; y: number; r: number; base: number; phase: number; speed: number };
+type Star = {
+  x: number;
+  y: number;
+  r: number;
+  base: number;
+  phase: number;
+  speed: number;
+};
 
 type Props = {
   /** "hero": full energy. "calm": fewer, slower nodes for secondary sections. */
   variant?: "hero" | "calm";
+  /** "hero": drawn on the hero colour (white stars). "page": drawn on the page background (theme-aware stars). */
+  surface?: "hero" | "page";
   className?: string;
 };
 
 const LINK_DISTANCE = 150;
 
-function parseColor(value: string, fallback: [number, number, number]): [number, number, number] {
+function parseColor(
+  value: string,
+  fallback: [number, number, number],
+): [number, number, number] {
   const v = value.trim();
   const hex = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
   if (hex) {
     let h = hex[1];
-    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    if (h.length === 3)
+      h = h
+        .split("")
+        .map((c) => c + c)
+        .join("");
     const n = parseInt(h, 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
@@ -49,7 +72,11 @@ function parseColor(value: string, fallback: [number, number, number]): [number,
   return fallback;
 }
 
-export function NetworkCanvas({ variant = "hero", className }: Props) {
+export function NetworkCanvas({
+  variant = "hero",
+  surface = "hero",
+  className,
+}: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -59,7 +86,9 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     if (!ctx) return;
 
     const calm = variant === "calm";
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     const rtl = document.documentElement.dir === "rtl";
 
@@ -73,11 +102,25 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     let started = false;
     let start: [number, number, number] = [214, 228, 255];
     let end: [number, number, number] = [255, 90, 31];
+    let starRgb = "255,255,255";
+    let starAlpha = 1;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const readColors = () => {
       const s = getComputedStyle(document.documentElement);
-      start = parseColor(s.getPropertyValue("--network-start"), start);
+      const page = surface === "page";
+      start = parseColor(
+        s.getPropertyValue(page ? "--page-network" : "--network-start"),
+        start,
+      );
+      if (page) {
+        starRgb = s.getPropertyValue("--page-star-rgb").trim() || "255,255,255";
+        starAlpha =
+          Number.parseFloat(s.getPropertyValue("--page-star-alpha")) || 1;
+      } else {
+        starRgb = "255,255,255";
+        starAlpha = 1;
+      }
       end = parseColor(s.getPropertyValue("--accent"), end);
     };
 
@@ -97,7 +140,13 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
     };
 
     const makeStars = () => {
-      const count = Math.max(40, Math.min(calm ? 160 : 220, Math.round((width * height) / (calm ? 9000 : 6500))));
+      const count = Math.max(
+        40,
+        Math.min(
+          calm ? 160 : 220,
+          Math.round((width * height) / (calm ? 9000 : 6500)),
+        ),
+      );
       stars = Array.from({ length: count }, () => {
         const big = Math.random() < 0.08;
         return {
@@ -164,8 +213,10 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
       for (const st of stars) {
-        const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.phase);
-        ctx.fillStyle = `rgba(255,255,255,${(st.base * tw).toFixed(3)})`;
+        const tw = reduceMotion
+          ? 1
+          : 0.55 + 0.45 * Math.sin(time * st.speed + st.phase);
+        ctx.fillStyle = `rgba(${starRgb},${(st.base * tw * starAlpha).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
@@ -213,7 +264,8 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       raf = requestAnimationFrame(loop);
     };
     const play = () => {
-      if (reduceMotion || raf || !visible || document.hidden || !started) return;
+      if (reduceMotion || raf || !visible || document.hidden || !started)
+        return;
       raf = requestAnimationFrame(loop);
     };
     const pause = () => {
@@ -244,7 +296,10 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       readColors();
       draw();
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     const section = canvas.parentElement;
     const onMove = (e: PointerEvent) => {
@@ -278,7 +333,13 @@ export function NetworkCanvas({ variant = "hero", className }: Props) {
       section?.removeEventListener("pointermove", onMove);
       section?.removeEventListener("pointerleave", onLeave);
     };
-  }, [variant]);
+  }, [variant, surface]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 block size-full ${className ?? ""}`} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 block size-full ${className ?? ""}`}
+    />
+  );
 }

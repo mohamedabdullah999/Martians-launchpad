@@ -12,6 +12,7 @@ import { WhyUs } from "@/components/launchpad/WhyUs";
 import { Faq } from "@/components/launchpad/Faq";
 import { Apply } from "@/components/launchpad/Apply";
 import { SpaceBackdrop } from "@/components/network/SpaceBackdrop";
+import { SiteBackdrop } from "@/components/network/SiteBackdrop";
 import { CardGlow } from "@/components/ui/CardGlow";
 import { SkipLink } from "@/components/ui/SkipLink";
 
@@ -45,6 +46,7 @@ export default async function LaunchpadPage() {
     <>
       <SkipLink />
       <CardGlow />
+      <SiteBackdrop />
       <Header name={launchpad.name} homeHref={launchpad.href} links={[...nav]} cta={{ label: "Apply now", href: "#apply" }} />
       {/* The network background continues from the application form to the end of the page */}
       <div className="relative">

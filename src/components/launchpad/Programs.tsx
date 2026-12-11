@@ -4,7 +4,7 @@ import { ProgramApplyLink } from "./ProgramApplyLink";
 
 export function Programs({ programs, samples = true }: { programs: Program[]; samples?: boolean }) {
   return (
-    <section id="programs" aria-labelledby="programs-title" className="bg-bg-alt">
+    <section id="programs" aria-labelledby="programs-title" className="bg-section-alt">
       <Container className="flex flex-col gap-12 py-28">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[620px] flex-col gap-3.5">

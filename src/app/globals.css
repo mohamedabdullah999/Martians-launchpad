@@ -38,6 +38,11 @@
   --input-line: #d5d9e2;
   --prefix-bg: #f7f8fb;
   --error: #b42318;
+  /* Starry page background (light theme: soft blue stars on white) */
+  --page-network: #8a8ddc;
+  --page-star-rgb: 42, 47, 191;
+  --page-star-alpha: 0.35;
+  --section-alt: rgba(42, 47, 191, 0.035);
   --success: #157f3b;
   --track: #eef0f5;
   --hero-bg: var(--primary);
@@ -83,6 +88,10 @@
   --input-line: rgba(255, 255, 255, 0.18);
   --prefix-bg: #1f2025;
   --error: #ff7a7a;
+  --page-network: #8a8ddc;
+  --page-star-rgb: 255, 255, 255;
+  --page-star-alpha: 0.85;
+  --section-alt: rgba(255, 255, 255, 0.025);
   --success: #5ee08f;
   --track: rgba(255, 255, 255, 0.1);
   --hero-bg: var(--ink);
@@ -134,6 +143,7 @@
   --color-input-line: var(--input-line);
   --color-prefix: var(--prefix-bg);
   --color-error: var(--error);
+  --color-section-alt: var(--section-alt);
   --color-success: var(--success);
   --color-track: var(--track);
   --color-hero: var(--hero-bg);

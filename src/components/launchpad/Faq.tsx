@@ -10,7 +10,7 @@ export function Faq({
   ctaLabel?: string;
 }) {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-bg-alt">
+    <section id="faq" aria-labelledby="faq-title" className="bg-section-alt">
       <div className="mx-auto flex max-w-[880px] flex-col gap-10 px-6 py-28">
         <h2 id="faq-title" className="reveal text-center font-display text-[clamp(34px,4.2vw,56px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance">
           Questions before you apply

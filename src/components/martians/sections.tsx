@@ -135,7 +135,7 @@ export function Services({ services }: { services: Service[] }) {
   const featured = services.filter((s) => s.featured);
   if (featured.length === 0) return null;
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-bg-alt">
+    <section id="services" aria-labelledby="services-title" className="bg-section-alt">
       <Container className="flex flex-col gap-12 py-28">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[720px] flex-col gap-4">
@@ -279,7 +279,7 @@ export function PartnerGrid({ partners, detailed = false }: { partners: Partner[
 export function PartnersSection({ partners, email }: { partners: Partner[]; email: string }) {
   const featured = partners.filter((p) => p.featured);
   return (
-    <section id="partners" aria-labelledby="partners-title" className="bg-bg-alt">
+    <section id="partners" aria-labelledby="partners-title" className="bg-section-alt">
       <Container className="flex flex-col gap-10 py-24">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-[640px] flex-col gap-4">
